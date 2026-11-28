@@ -1,0 +1,151 @@
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+e.g., [Blitz, Huij and Martens, 2011]): 51
+Ri(t) = αi + β1,i MKT(t) + β2,i SMB(t) + β3,i HML(t) + ϵi(t) (278)
+The regression is run over a 36-month period [Blitz, Huij and Martens, 2011] (with
+the 1-month skip period) to estimate the regression coeﬃcients αi, β1,i, β2,i, β3,i.
+Once the coeﬃcients are estimated, the residuals can be computed for the 12-month
+formation period (again, with the 1-month skip period):
+ϵi(t) = Ri(t)− β1,i MKT(t)− β2,i SMB(t)− β3,i HML(t) (279)
+Note that αi is not included in this computation of the residuals for the 12-month
+formation period as αi was computed for the 36-month period. These residuals
+ϵi(t) are then used to compute, e.g., the risk-adjusted residual returns ˜Rrisk.adj
+i (here
+S = 1 and T = 12; the holding period typically is 1 month, but can be longer):
+ϵmean
+i = 1
+T
+S+T−1∑
+t=S
+ϵi(t) (280)
+˜Rrisk.adj
+i = ϵmean
+i
+˜σi
+(281)
+˜σ2
+i = 1
+T− 1
+S+T−1∑
+t=S
+(ϵi(t)− ϵmean
+i )2 (282)
+E.g., a dollar-neutral portfolio can be constructed by buying stocks in the top decile
+by ˜Rrisk.adj
+i , and shorting stocks in the bottom decile (with (non)uniform weights).
+3.8 Strategy: Pairs trading
+This dollar-neutral strategy amounts to identifying a pair of historically highly corre-
+lated stocks (call them stock A and stock B) and, when a mispricing (i.e., a deviation
+from the high historical correlation) occurs, shorting the “rich” stock and buying
+the “cheap” stock. This is an example of a mean-reversion strategy. Let PA(t1) and
+PB(t1) be the prices of stock A and stock B at time t1, and let PA(t2) and PB(t2)
+be the prices of stock A and stock B at a later time t2. All prices are fully adjusted
+for any splits and dividends. The corresponding returns (from t1 to t2) are
+RA = PA(t2)
+PA(t1)− 1 (283)
+RB = PB(t2)
+PB(t1)− 1 (284)
+51 For some additional literature related to the residual momentum strategy, see, e.g., [Blitzet al,
+2013], [Chang et al , 2016], [Chaves, 2012], [Chuang, 2015], [Grundy and Martin, 2001], [Gutierrez
+and Prinsky, 2007], [H¨ uhn and Scholz, 2017], [Huij and Lansdorp, 2017], [Van Oord, 2016].
+45
+Electronic copy available at: https://ssrn.com/abstract=3247865
+
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+Since typically these returns are small, we can use an alternative deﬁnition:
+RA = ln
+( PA(t2)
+PA(t1)
+)
+(285)
+RB = ln
+( PB(t2)
+PB(t1)
+)
+(286)
+Next, let ˜RA and ˜RB be the demeaned returns:
+R = 1
+2 (RA + RB) (287)
+˜RA = RA− R (288)
+˜RB = RB− R (289)
+where R is the mean return. A stock is “rich” if its demeaned return is positive,
+and it is “cheap” if its demeaned return is negative. The numbers of shares QA, QB
+to short/buy are ﬁxed by the total desired dollar investment I (Eq. (290)) and the
+requirement of dollar-neutrality (Eq. (291)):
+PA |QA| + PB |QB| = I (290)
+PA QA + PB QB = 0 (291)
+where PA, PB are the stock prices at the timet∗ the position is established (t∗≥ t2).52
+3.9 Strategy: Mean-reversion – single cluster
+This is a generalization of the pairs trading strategy to N > 2 stocks that are
+historically highly correlated (e.g., stocks belonging to the same industry or sector).
+Let Ri, i = 1, . . . , N, be the returns for these N stocks:
+Ri = ln
+( Pi(t2)
+Pi(t1)
+)
+(292)
+R = 1
+N
+N∑
+i=1
+Ri (293)
+˜Ri = Ri− R (294)
+52 For some literature on pairs trading, see, e.g., [Bogomolov, 2013], [Bowen and Hutchinson,
+2016], [Bowen, Hutchinson and O’Sullivan, 2010], [Caldeira and Moura, 2013], [Chen et al , 2017],
+[Do and Faﬀ, 2010], [Do and Faﬀ, 2012], [Elliott, Van Der Hoek and Malcolm, 2005], [Engle and
+Granger, 1987], [Gatev, Goetzmann and Rouwenhorst, 2006], [Huck, 2009], [Huck, 2015], [Huck
+and Afawubo, 2014], [Jacobs and Weber, 2015], [Kakushadze, 2015b], [Kim, 2011], [Kishore, 2012],
+[Krauss, 2017], [Krauss and St¨ ubinger, 2017], [Liew and Wu, 2013], [Lin, McCrae and Gulati,
+2006], [Liu, Chang and Geman, 2017], [Miao, 2014], [Perlin, 2009], [Pizzutilo, 2013], [Rad, Low
+and Faﬀ, 2016], [St¨ ubinger and Bredthauer, 2017], [St¨ ubinger and Endres, 2017], [Vaitonis and
+Masteika, 2016], [Vidyamurthy, 2004], [Xie et al , 2014], [Yoshikawa, 2017], [Zeng and Lee, 2014].
+46
+Electronic copy available at: https://ssrn.com/abstract=3247865
+
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+Following the pairs trading intuition, we can short stocks with positive ˜Ri and buy
+stocks with negative ˜Ri. We have the following conditions:
+N∑
+i=1
+Pi |Qi| = I (295)
+N∑
+i=1
+Pi Qi = 0 (296)
+Here: I is the total desired dollar investment; Eq. (296) is the dollar-neutrality
+constraint; Qi < 0 for short-sales; Qi > 0 for buys; Pi are the prices at the time
+the position is established. We have 2 equations and N > 2 unknowns. A simple
+prescription (which is one out of myriad possibilities) for specifying Qi is to have
+the dollar positions Di = Pi Qi proportional to the demeaned returns:
+Di =−γ ˜Ri (297)
+where γ > 0 (recall that we short ˜Ri > 0 stocks and buy ˜Ri < 0 stocks). Then Eq.
+(296) is automatically satisﬁed, while Eq. (295) ﬁxes γ:
+γ = I
+∑N
+i=1
+⏐⏐⏐˜Ri
+⏐⏐⏐
+(298)
+3.9.1 Strategy: Mean-reversion – multiple clusters
+The mean-reversion strategy of Subsection 3.9 can be readily generalized to the case
+where we have K > 1 clusters such that stocks within each cluster are historically
+highly correlated.53 We can simply treat clusters independently from each other and
+construct a mean-reversion strategy following the above procedure in each cluster.
+Then, e.g., we can allocate investments to these K independent strategies uniformly.
+There is a neat way of treating all clusters in a “uniﬁed” fashion using a linear
+regression. Let the K clusters be labeled by A = 1, . . . , K. Let Λ iA be an N× K
+matrix such that if the stock labeled by i (i = 1 , . . . , N) belongs to the cluster
+labeled by A, then Λ iA = 1; otherwise, Λ iA = 0. We will assume that each and
+every stock belongs to one and only one cluster (so there are no empty clusters):
+NA =
+N∑
+i=1
+ΛiA > 0 (299)
+N =
+K∑
+A=1
+NA (300)
+53 E.g., these clusters can correspond to sectors, such as energy, technology, healthcare, etc.
+47
+Electronic copy available at: https://ssrn.com/abstract=3247865

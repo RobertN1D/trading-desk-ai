@@ -1,0 +1,153 @@
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+3.20 Strategy: Alpha combos
+With technological advances – hardware becoming cheaper and more powerful – it
+is now possible to data mine hundreds of thousands and even millions of alphas
+using machine learning methods. Here the term “alpha” – following common trader
+lingo – generally means any reasonable “expected return” that one may wish to
+trade on and is not necessarily the same as the “academic” alpha. 67 In practice,
+often the detailed information about how alphas are constructed may not even be
+available, e.g., the only data available could be the position data, so “alpha” then is
+a set of instructions to achieve certain stock (or some other instrument) holdings by
+some times t1, t2, . . . Also, “machine learning” here refers to sophisticated methods
+that go beyond single-stock methods such as those discussed in Subsection 3.17
+and involve cross-sectional analyses based on price-volume as well as other types
+of data (e.g., market cap, some other fundamental data such as earnings, industry
+classiﬁcation data, sentiment data, etc.) for a large number of stocks (typically, a
+few thousand and up). 101 explicit examples of such quantitative trading alphas
+are given in [Kakushadze, 2016]. 68 The ﬂipside is that these ubiquitous alphas are
+faint, ephemeral and cannot be traded on their own as any proﬁt on paper would be
+eaten away by trading costs. To mitigate this, one combines a large number of such
+alphas and trades the so-combined “mega-alpha”. Hence “alpha combo” strategies.
+This is not critical, but for deﬁniteness let us assume that all alphas trade the
+same underlying instruments, even more concretely, the same universe of (say, 2,500)
+most liquid U.S. stocks. Each alpha produces desired holdings for this trading
+universe. What we need is the weights with which to combine individual alphas,
+whose number N can be large (in hundreds of thousands or even millions). 69 Here
+long-horizon institutional traders (mutual funds, pension funds, etc.), whose outlook can be months
+or years and who are not concerned about a few pennies’ worth of diﬀerence in the execution price on
+short horizons (i.e., this is only “short-term dumb” order ﬂow). For a more detailed discussion, see,
+e.g., [Kakushadze, 2015d], [Lo, 2008]. For some literature on high frequency trading and market-
+making, see, e.g., [Aldridge, 2013], [Anand and Venkataraman, 2016], [Avellaneda and Stoikov,
+2008], [Baron et al , 2014], [Benos et al , 2017], [Benos and Sagade, 2016], [Biais and Foucault,
+2014], [Biais, Foucault and Moinas, 2014], [Bowen, Hutchinson and O’Sullivan, 2010], [Bozdoget al,
+2011], [Brogaard and Garriott, 2018], [Brogaard et al, 2015], [Brogaard, Hendershott and Riordan,
+2014], [Budish, Cramton and Shim, 2015], [Carrion, 2013], [Carrion and Kolay, 2017], [Easley,
+L´ opez de Prado and O’Hara, 2011], [Easley, L´ opez de Prado and O’Hara, 2012], [Egginton, Van
+Ness and Van Ness, 2016], [Hagstr¨ omer and Nord´ en, 2013], [Hagstr¨ omer, Nord´ en and Zhang,
+2014], [Harris and Namvar, 2016], [Hasbrouck and Saar, 2013], [Hendershott, Jones and Menkveld,
+2011], [Hendershott, Jones and Menkveld, 2013], [Hendershott and Riordan, 2013], [Hirschey, 2018],
+[Holden and Jacobsen, 2014], [Jarrow and Protter, 2012], [Khandani and Lo, 2011], [Kirilenko et
+al, 2017], [Korajczyk and Murphy, 2017], [Kozhan and Tham, 2012], [Li et al , 2014], [Madhavan,
+2012], [Menkveld, 2013], [Menkveld, 2016], [Muthuswamy et al , 2011], [O’Hara, 2015], [Pagnotta
+and Philippon, 2012], [Riordan and Storkenmaier, 2012], [Van Kervel and Menkveld, 2017].
+67 By “academic” alpha we mean Jensen’s alpha [Jensen, 1968] or a similar performance index.
+68 This is a secretive ﬁeld, so literature on this subject is very scarce. Also see, e.g., [Kakushadze
+and Tulchinsky, 2016], [Tulchinsky et al , 2015].
+69 Note that N here refers to the number of alphas, not the number of underlying stocks.
+59
+Electronic copy available at: https://ssrn.com/abstract=3247865
+
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+is a procedure for ﬁxing the alpha weights wi, i = 1 , . . . , N [Kakushadze and Yu,
+2017b] (also see [Kakushadze and Yu, 2018a]):
+• 1) Start with a time series of realized alpha returns70 Ris, i = 1, . . . , N, s =
+1, . . . , M + 1.
+• 2) Calculate the serially demeaned returns Xis = Ris− 1
+M+1
+∑M+1
+s=1 Ris.
+• 3) Calculate sample variances of alpha returns 71 σ2
+i = 1
+M
+∑M+1
+s=1 X2
+is.
+• 4) Calculate the normalized demeaned returns Yis = Xis/σi.
+• 5) Keep only the ﬁrst M columns in Yis: s = 1, . . . , M.
+• 6) Cross-sectionally demean Yis: Λis = Yis− 1
+N
+∑N
+j=1 Yjs.
+• 7) Keep only the ﬁrst M− 1 columns in Λis: s = 1, . . . , M− 1.
+• 8) Take the expected alpha returns Ei and normalize them: ˜Ei = Ei/σi. One
+(but by far not the only) way of computing expected alpha returns is via d-day
+moving averages (note that d need not be the same as T ):
+Ei = 1
+d
+d∑
+s=1
+Ris (360)
+• 9) Calculate the residuals ˜εi of the regression (without the intercept and with
+unit weights) of ˜Ei over Λis.
+• 10) Set the alpha portfolio weights to wi = η˜εi/σi.
+• 11) Set the normalization coeﬃcient η such that∑N
+i=1|wi| = 1.
+3.21 A few comments
+We end this section with a few comments on some of the stock trading strategies dis-
+cussed above. First, single-stock technical analysis strategies (i.e., those based solely
+on single-stock as opposed to cross-sectional data) such as those based on moving
+averages, support and resistance, channel and even single-stock KNN, are deemed
+“unscientiﬁc” by many professionals and academics. On the face of it, “fundamen-
+tally” speaking (not to be confused with fundamental analysis), there is no reason
+why, say, a short moving average crossing a long moving average should have any
+forecasting power.72 This is not to say that moving averages are “unscientiﬁc” or
+that they should not be used. After all, e.g., trend following/momentum strategies
+are based on moving averages, i.e., the expected returns are computed via moving
+averages. However, looking at a large cross-section of stocks brings in a statistical
+element into the game. Mean-reversion is expected to work because stocks are ex-
+pected to be correlated if they belong to the same industries, etc. This relates back
+70 Here s = 1,...,T =M + 1 labels the times ts, where, as before, t1 corresponds to the most
+recent time (albeit the time direction is not crucial below), and the alpha returns are Ris =Ri(ts).
+Typically, the alpha returns are computed daily, from close to close.
+71 Their normalization is immaterial in what follows.
+72 Arguendo, the momentum eﬀect may appear to provide a basis for such forecasting power in
+some cases. However, then one could argue, e.g., that these are momentum strategies in disguise.
+60
+Electronic copy available at: https://ssrn.com/abstract=3247865
+
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+to fundamental analysis and – even more importantly – to the investors’ perception
+of how stock prices/returns “should” behave based on the companies’ fundamentals.
+However, here too it is important to keep in mind that the stock market – an imper-
+fect man-made construct – is not governed by laws of nature the same way as, say,
+the motion of planets in the solar system is governed by fundamental laws of gravity
+(see, e.g., [Kakushadze, 2015d]). The markets behave the way they do because their
+participants behave in certain ways, which are sometimes irrational and certainly
+not always eﬃcient. In this regard, the key diﬀerence between technical analysis
+strategies and statistical arbitrage strategies is that the latter are based on certain
+perceptions trickled down from longer holding horizons (fundamental analysis based
+strategies) to shorter horizons (statistical arbitrage) further enhanced by statistics,
+i.e., the fact that these strategies are based on a large number of stocks whose
+properties are further “stratiﬁed” according to some statistical and other features.
+This brings us to the second point relating to precisely these “stratiﬁcations” in
+the context of statistical arbitrage. Thus, in Subsection 3.10 we can use a binary
+industry classiﬁcation matrix as the loadings matrix Ω iA. Such industry classi-
+ﬁcations are based on pertinent fundamental/economic data, such as companies’
+products and services, revenue sources, suppliers, competitors, partners, etc. They
+are essentially independent of the pricing data and, if well-built, tend to be rather
+stable out-of-sample as companies seldom jump industries. However, binary classi-
+ﬁcations can also be built based purely on pricing data, via clustering algorithms
+(see, e.g., [Kakushadze and Yu, 2016b]). Alternatively, the matrix Ω iA can be non-
+binary and built using, say, principal components (see, e.g., [Kakushadze and Yu,
+2017a]). Some of the columns of Ω iA can be based on longer-horizon style risk fac-
+tors such as value, growth, size, momentum, liquidity and volatility (see, e.g., [Ang
+et al, 2006], [Anson, 2013], [Asness, 1995], [Asness et al, 2001], [Asness, Porter and
+Stevens, 2000], [Banz, 1981], [Basu, 1977], [Fama and French, 1992], [Fama and
+French, 1993], [Haugen, 1995], [Jegadeesh and Titman, 1993], [Lakonishok, Shleifer
+and Vishny, 1994], [Liew and Vassalou, 2000], [P´ astor and Stambaugh, 2003], [Sc-
+holes and Williams, 1977]), 73 or shorter-horizon style factors [Kakushadze, 2015c].
+4 Exchange-traded funds (ETFs)
+4.1 Strategy: Sector momentum rotation
+Empirical evidence suggests that the momentum eﬀect exists not only for individual
+stocks but also for sectors and industries.74 A sector momentum rotation strategy is
+73 For (il)liquidity related considerations, also see, e.g., [Amihud, 2002].
+74 For some pertinent literature, see, e.g., [Cavaglia and Vadim, 2002], [Conover et al , 2008],
+[Doeswijk and Vliet, 2011], [Dolvin and Kirby, 2011], [Gao and Ren, 2015], [Hong, Torous and
+Valkanov, 2007], [Levis and Liodakis, 1999], [Moskowitz and Grinblatt, 1999], [O’Neal, 2000],
+[Sefton and Scowcroft, 2005], [Simpson and Grossman, 2016], [Sorensen and Burke, 1986], [Stoval,
+1996], [Swinkels, 2002], [Szakmary and Zhou, 2015], [Wang et al , 2017].
+61
+Electronic copy available at: https://ssrn.com/abstract=3247865

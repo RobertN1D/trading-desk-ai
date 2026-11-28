@@ -1,0 +1,5 @@
+# Flask health/ticks server (any OS for stub; Windows for real MT5).
+flask>=3.0,<4
+
+# Windows-only — install separately beside MT5 terminal:
+#   pip install MetaTrader5

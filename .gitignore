@@ -1,0 +1,15 @@
+/target
+**/target
+/data
+**/*.sqlite3
+**/*.sqlite3-*
+.DS_Store
+.env
+.env.*
+*.pdb
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+.venv/
+venv/

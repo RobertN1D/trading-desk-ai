@@ -1,0 +1,78 @@
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+Adrian, T. and Wu, H. (2010) The Term Structure of Inﬂation Expectations.
+Federal Reserve Bank of New York Staﬀ Reports , No. 362. Available online:
+https://www.newyorkfed.org/medialibrary/media/research/staff_
+reports/sr362.pdf.
+Agapova, A. (2011a) Conventional mutual funds versus exchange-traded funds.
+Journal of Financial Markets 14(2): 323-343.
+Agapova, A. (2011b) The Role of Money Market Mutual Funds in Mutual
+Fund Families. Journal of Applied Finance 21(1): 87-102.
+Agarwal, V., Fung, W.H., Loon, Y.C. and Naik, N.Y. (2011) Risk and return
+in convertible arbitrage: Evidence from the convertible bond market. Journal
+of Empirical Finance 18(2): 175-194.
+Ahmadi, H.Z., Sharp, P.A. and Walther, C.H. (1986) The eﬀectiveness of
+futures and options in hedging currency risk. In: Fabozzi, F. (ed.) Advances
+in Futures and Options Research , Vol. 1, Part B. Greenwich, CT: JAI Press,
+Inc., pp. 171-191.
+Ahmerkamp, J.D. and Grant, J. (2013) The Returns to Carry and Momentum
+Strategies. Working Paper. Available online: https://ssrn.com/abstract=
+2227387.
+Ahn, D.-H., Boudoukh, J., Richardson, M. and Whitelaw, R.F. (2002) Partial
+adjustment or stale prices? Implications from stock index and futures return
+autocorrelations. Review of Financial Studies 15(2): 655-689.
+Ahn, D.-H., Conrad, J. and Dittmar, R. (2003) Risk Adjustment and Trading
+Strategies. Review of Financial Studies 16(2): 459-485.
+Ai, H. and Bansal, R. (2016) Risk Preferences and the Macro Announcement
+Premium. Working Paper. Available online: https://ssrn.com/abstract=
+2827445.
+Aiba, Y. and Hatano, N. (2006) A microscopic model of triangular arbitrage.
+Physica A: Statistical Mechanics and its Applications 371(2): 572-584.
+Aiba, Y., Hatano, N., Takayasu, H., Marumo, K. and Shimizu, T. (2002)
+Triangular arbitrage as an interaction among foreign exchange rates. Physica
+A: Statistical Mechanics and its Applications 310(3-4): 467-479.
+Aiba, Y., Hatano, N., Takayasu, H., Marumo, K. and Shimizu, T. (2003)
+Triangular arbitrage and negative auto-correlation of foreign exchange rates.
+Physica A: Statistical Mechanics and its Applications 324(1-2): 253-257.
+135
+Electronic copy available at: https://ssrn.com/abstract=3247865
+
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+¨Aij¨ o, J. (2008) Implied volatility term structure linkages between VDAX,
+VSMI and VSTOXX volatility indices. Global Finance Journal 18(3): 290-
+302.
+A¨ ıt-Sahalia, Y. and Duarte, J. (2003) Nonparametric option pricing under
+shape restrictions. Journal of Econometrics 116(1-2): 9-47.
+A¨ ıt-Sahalia, Y., Karaman, M. and Mancini, L. (2015) The Term Structure of
+Variance Swaps and Risk Premia. Working Paper. Available online: https:
+//ssrn.com/abstract=2136820.
+Akram, Q.F., Rime, D. and Sarno, L. (2008) Arbitrage in the foreign exchange
+market: Turning on the microscope. Journal of International Economics 76(2):
+237-253.
+Alaminos, D., del Castillo, A. and Fern´ andez, M. ´A. (2016) A Global Model
+for Bankruptcy Prediction. PLoS ONE 11(11): e0166693.
+Alaton, P., Djehiche, B. and Stillberger, D. (2010) On modelling and pricing
+weather derivatives. Applied Mathematical Finance 9(1): 1-20.
+Albeverio, S., Steblovskaya, V. and Wallbaum, K. (2013) Investment instru-
+ments with volatility target mechanism. Quantitative Finance 13(10): 1519-
+1528.
+Albrecht, P. (1985) A note on immunization under a general stochastic equi-
+librium model of the term structure. Insurance: Mathematics and Economics
+4(4): 239-244.
+Aldohni, A.K. (2013) Loan Sharks v. Short-term Lenders: How Do the Law
+and Regulators Draw the Line? Journal of Law and Society 40(3): 420-449.
+Aldridge, I. (2013) High-Frequency Trading: A Practical Guide to Algorithmic
+Strategies and Trading Systems. (2nd ed.) Hoboken, NJ: John Wiley & Sons,
+Inc.
+Aldridge, I. (2016) ETFs, High-Frequency Trading, and Flash Crashes. Jour-
+nal of Portfolio Management 43(1): 17-28.
+Alessandretti, L., ElBahrawy, A., Aiello, L.M. and Baronchelli, A. (2018) Ma-
+chine Learning the Cryptocurrency Market. Working Paper. Available online:
+https://arxiv.org/pdf/1805.08550.pdf.
+Alexander, C. and Korovilas, D. (2012) Understanding ETNs on VIX Futures.
+Working Paper. Available online: https://ssrn.com/abstract=2043061.
+Alexander, G.J. and Resnick, B.G. (1985) Using linear and goal programming
+to immunize bond portfolios. Journal of Banking & Finance 9(1): 35-54.
+136
+Electronic copy available at: https://ssrn.com/abstract=3247865

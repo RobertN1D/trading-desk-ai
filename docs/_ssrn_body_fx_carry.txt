@@ -1,0 +1,151 @@
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+an annual basis (see, e.g., [Baxter and King, 1999] for more detail). So, for monthly
+data, which is what is usually used in this context, n = 12. The estimation period
+usually spans several years (of monthly data). Once S∗(t) is determined, two moving
+averages MA(T1) and MA( T2), T1 < T 2, are calculated based on S∗(t). Then, as
+before, MA(T1) > MA(T2) is a buy signal, and MA( T1) < MA(T2) is a sell signal.
+8.2 Strategy: Carry trade
+Pursuant to “Uncovered Interest Rate Parity” (UIRP), excess interest earned in
+one country compared with another country due to a diﬀerential between risk-free
+interest rates in these countries would be precisely oﬀset by depreciation in the FX
+rate between their currencies:
+(1 + rd) = Et(S(t + T ))
+S(t) (1 + rf) (440)
+Here: rd is the domestic interest rate; rf is the foreign interest rate; both rd and rf
+are assumed to be constant over the compounding period T ; S(t) is the spot FX rate
+at time t, which is the worth of 1 unit of the foreign currency in units of the domestic
+currency; and Et(S(t + T )) is the future (at time t + T ) spot FX rate expected at
+time t.141 UIRP does not always hold, giving rise to trading opportunities – which
+are not risk-free arbitrage opportunities (see below). Thus, UIRP implies that high
+interest rate currencies should depreciate w.r.t. low interest rate currencies, whereas
+empirically on average the opposite tends to transpire, i.e., such currencies tend to
+appreciate (somewhat). 142 So, the basic carry strategy amounts to writing (i.e.,
+selling) forwards on currencies that are at a forward premium, i.e., the forward FX
+rate F (t, T) exceeds the spot FX rate S(t), and buying forwards on currencies that
+are at a forward discount, i.e., the forward FX rate F (t, T) is lower than the spot
+FX rate S(t).143 The forward FX rate is given by 144
+F (t, T) = S(t) 1 + rd
+1 + rf
+(441)
+141 Thus, 1 USD invested at timet in a risk-free asset in the U.S. would be forth (1 +rd) USD at
+timet +T . Alternatively, 1 USD would buy 1/S(t) JPY at time t, which sum could be invested in
+a risk-free asset in Japan at time t, which would be worth (1/S(t))× (1 +rf) JPY at time t +T ,
+which in turn could be expected to be exchanged for ( Et(S(t +T ))/S(t))× (1 +rf) USD at time
+t +T . Requiring that the U.S. and Japan investments yield the same return gives Eq. (440).
+142 This is known as “forward premium/discount anomaly/puzzle” or “Fama puzzle”. For some
+literature on UIRP and related topics, see, e.g., [Anker, 1999], [Ayuso and Restoy, 1996], [Bac-
+chetta and van Wincoop, 2006], [Bacchetta and van Wincoop, 2010], [Baillie and Osterberg,
+2000], [Bekaert, Wei and Xing, 2007], [Beyaert, Garc´ ıa-Solanes, and P´ erez-Castej´ on, 2007], [Bil-
+son, 1981], [Chaboud and Wright, 2005], [Engel, 1996], [Fama, 1984], [Frachot, 1996], [Froot and
+Thaler, 1990], [Hansen and Hodrick, 1980], [Harvey, 2015], [Hodrick, 1987], [Ilut, 2012], [Lewis,
+1995], [Lustig and Verdelhan, 2007], [Mark and Wu, 2001], [Roll and Yan, 2008].
+143 Ignoring transaction costs, this is equivalent to borrowing (lending) low (high) interest rate
+currencies without hedging the FX rate risk.
+144 This is known as “Covered Interest Rate Parity” (CIRP). Note that, assuming Eq. (441)
+holds (see below), when UIRP (i.e., Eq. (440)) does not hold, F (t,T )̸=Et(S(t +T )).
+86
+Electronic copy available at: https://ssrn.com/abstract=3247865
+
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+As mentioned above, the carry strategy 145 is not without risks: this trade can gen-
+erate losses if the borrowed (lent) currency suddenly appreciates (depreciates) w.r.t.
+its counterpart, i.e., it is exposed to the FX rate risk. On the other hand, if we borrow
+the low interest rate currency with the maturity date T , invest the funds in the high
+interest rate currency, and hedge this position with a forward contract to exchange
+the high interest rate currency for the low interest rate currency at maturity T (so
+we can cover the loan), ignoring the transaction costs (and other subtleties such as
+taxes, etc.), this is a risk-free position and any gains therefrom would amount to
+risk-free arbitrage. Hence Eq. (441), which is a no-risk-free-arbitrage condition. 146
+8.2.1 Strategy: High-minus-low carry
+The carry strategy discussed above can be applied to individual foreign currencies.
+It can also be applied cross-sectionally, to multiple foreign currencies. Let s(t) =
+ln(S(t)) (log spot FX rate) and f(t, T) = ln( F (t, T)) (log forward FX rate). The
+forward discount D(t, T) is deﬁned as
+D(t, T) = s(t)− f(t, T) (442)
+Pursuant to CIRP, Eq. (441), we have
+D(t, T) = ln
+(1 + rf
+1 + rd
+)
+≈ rf− rd (443)
+For a positive forward discount, we buy a forward (i.e., borrow the domestic cur-
+rency and invest in the foreign currency), and the higher the forward discount,
+the more proﬁtable the strategy. For a negative forward discount, we sell a for-
+ward (i.e., borrow the foreign currency and invest in the domestic currency), and
+the lower the forward discount, the more proﬁtable the strategy. So, we can con-
+struct a cross-sectional trade (including a zero-cost, i.e., dollar-neutral trade – see,
+e.g., [Lustig, Roussanov and Verdelhan, 2011]) by buying forwards on currencies in
+some top quantile 147 by forward discount and selling forwards on currencies in the
+corresponding bottom quantile. The forwards can, e.g., be one-month forwards.
+145 For some literature on currency carry trades and related topics, see, e.g., [Bakshi and Panay-
+otov, 2013], [Brunnermeier, Nagel and Pedersen, 2008], [Burnside et al , 2011], [Burnside, Eichen-
+baum and Rebelo, 2007], [Burnside, Eichenbaum and Rebelo, 2008], [Clarida, Davis and Pedersen,
+2009], [Deardorﬀ, 1979], [Doskov and Swinkels, 2015], [Hau, 2014], [Jurek, 2014], [Lustig, Roussanov
+and Verdelhan, 2011], [Lustig, Roussanov and Verdelhan, 2014], [Olmo and Pilbeam, 2009], [Ready,
+Roussanov and Ward, 2017], [Rhee and Chang, 1992].
+146 Nonetheless, deviations from CIRP (i.e., Eq. (441)) do occur, which gives rise to covered
+interest arbitrage. See, e.g., [Akram, Rime and Sarno, 2008], [Avdjiev et al , 2016], [Baba and
+Packer, 2009], [Boulos and Swanson, 1994], [Clinton, 1988], [Coﬀey, Hrung and Sarkar, 2009],
+[Cosandier and Lang, 1981], [Du, Tepper and Verdelhan, 2018], [Duﬃe, 2017], [Frenkel and Levich,
+1975], [Frenkel and Levich, 1981], [Liao, 2016], [Mancini-Griﬀoli and Ranaldo, 2011], [Popper,
+1993], [Rime, Schrimpf and Syrstad, 2017].
+147 Unlike stocks, that number in thousands, there is a limited number of currencies to play with.
+Therefore, one does not necessarily have the luxury of taking top and bottom deciles by forward
+discount. So, this quantile can be a half, a third, etc., depending on the number of currencies.
+87
+Electronic copy available at: https://ssrn.com/abstract=3247865
+
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+8.3 Strategy: Dollar carry trade
+This strategy is based on the average cross-sectional forward discount D(t, T) (see,
+e.g., [Lustig, Roussanov and Verdelhan, 2014]) for a basket of N foreign currencies:
+D(t, T) = 1
+N
+N∑
+i=1
+Di(t, T) (444)
+where Di(t, T) is the forward discount for the currency labeled byi = 1, . . . , N. This
+strategy then goes long (short), with equal weights, all N foreign currency forwards
+when D(t, T) is positive (negative), where T can be 1 , 2, 3, 6, 12 months. Empirical
+evidence suggests that this strategy relates to the state of the U.S. economy, to wit,
+when the U.S. economy is weak, the average forward discount tends to be positive.148
+8.4 Strategy: Momentum & carry combo
+This is a combination of the momentum strategy (Subsection 8.1) 149 and the carry
+strategy (Subsection 8.2), or their variations. There is a variety of ways these
+strategies can be combined (including an equally weighted combo, or some ideas
+discussed in, e.g., Subsection 3.6 and Subsection 4.6). A simple combination is based
+on minimizing the variance of the combo strategy using the sample covariance matrix
+of historical returns R1(ts) and R2(ts) of the two strategies (see, e.g., [Olszweski and
+Zhou, 2013]). Let (here Var and Cor are serial variance and correlation, respectively)
+σ2
+1 = Var(R1(ts)) (445)
+σ2
+2 = Var(R2(ts)) (446)
+ρ = Cor(R1(ts), R2(ts)) (447)
+Then minimizing the historical variance of the combined returnR(ts) ﬁxes the strat-
+egy weights w1 and w2:
+R(ts) = w1 R1(ts) + w2 R2(ts) (448)
+w1 + w2 = 1 (449)
+Var(R(ts))→ min (450)
+w1 = σ2
+2− σ1σ2ρ
+σ2
+1 + σ2
+2− 2σ1σ2ρ (451)
+w2 = σ2
+1− σ1σ2ρ
+σ2
+1 + σ2
+2− 2σ1σ2ρ (452)
+148 See, e.g., [Cooper and Priestley, 2008], [Joslin and Konchitchki, 2018], [Joslin, Priebsch and
+Singleton, 2014], [Lustig, Roussanov and Verdelhan, 2014], [Stambaugh, 1988], [Tille, Stoﬀels and
+Gorbachev, 2001].
+149 For additional literature on FX momentum strategies and related topics, see, e.g., [Ac-
+cominotti and Chambers, 2014], [Ahmerkamp and Grant, 2013], [Burnside, Eichenbaum and
+Rebelo, 2011], [Chiang and Jiang, 1995], [Grobys, Heinonen and Kolari, 2016], [Menkhoﬀ et al ,
+2012], [Okunev and White, 2003], [Serban, 2010].
+88
+Electronic copy available at: https://ssrn.com/abstract=3247865

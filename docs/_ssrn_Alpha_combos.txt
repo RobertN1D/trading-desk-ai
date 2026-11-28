@@ -1,0 +1,86 @@
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+3.15 Strategy: Channel . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+3.16 Strategy: Event-driven – M&A . . . . . . . . . . . . . . . . . . . . . 52
+3.17 Strategy: Machine learning – single-stock KNN . . . . . . . . . . . . 53
+3.18 Strategy: Statistical arbitrage – optimization . . . . . . . . . . . . . . 55
+3.18.1 Dollar-neutrality . . . . . . . . . . . . . . . . . . . . . . . . . 56
+3.19 Strategy: Market-making . . . . . . . . . . . . . . . . . . . . . . . . . 58
+3.20 Strategy: Alpha combos . . . . . . . . . . . . . . . . . . . . . . . . . 59
+3.21 A few comments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 60
+4 Exchange-traded funds (ETFs) 61
+4.1 Strategy: Sector momentum rotation . . . . . . . . . . . . . . . . . . 61
+4.1.1 Strategy: Sector momentum rotation with MA ﬁlter . . . . . . 62
+4.1.2 Strategy: Dual-momentum sector rotation . . . . . . . . . . . 62
+4.2 Strategy: Alpha rotation . . . . . . . . . . . . . . . . . . . . . . . . . 63
+4.3 Strategy: R-squared . . . . . . . . . . . . . . . . . . . . . . . . . . . 63
+4.4 Strategy: Mean-reversion . . . . . . . . . . . . . . . . . . . . . . . . . 64
+4.5 Strategy: Leveraged ETFs (LETFs) . . . . . . . . . . . . . . . . . . . 64
+4.6 Strategy: Multi-asset trend following . . . . . . . . . . . . . . . . . . 65
+5 Fixed Income 66
+5.1 Generalities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 66
+5.1.1 Zero-coupon bonds . . . . . . . . . . . . . . . . . . . . . . . . 66
+5.1.2 Bonds with coupons . . . . . . . . . . . . . . . . . . . . . . . 66
+5.1.3 Floating rate bonds . . . . . . . . . . . . . . . . . . . . . . . . 67
+5.1.4 Swaps . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 67
+5.1.5 Duration and convexity . . . . . . . . . . . . . . . . . . . . . . 68
+5.2 Strategy: Bullets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 69
+5.3 Strategy: Barbells . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 69
+5.4 Strategy: Ladders . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 70
+5.5 Strategy: Bond immunization . . . . . . . . . . . . . . . . . . . . . . 70
+5.6 Strategy: Dollar-duration-neutral butterﬂy . . . . . . . . . . . . . . . 71
+5.7 Strategy: Fifty-ﬁfty butterﬂy . . . . . . . . . . . . . . . . . . . . . . 72
+5.8 Strategy: Regression-weighted butterﬂy . . . . . . . . . . . . . . . . . 72
+5.8.1 Strategy: Maturity-weighted butterﬂy . . . . . . . . . . . . . . 73
+5.9 Strategy: Low-risk factor . . . . . . . . . . . . . . . . . . . . . . . . . 73
+5.10 Strategy: Value factor . . . . . . . . . . . . . . . . . . . . . . . . . . 73
+5.11 Strategy: Carry factor . . . . . . . . . . . . . . . . . . . . . . . . . . 74
+5.12 Strategy: Rolling down the yield curve . . . . . . . . . . . . . . . . . 74
+5.13 Strategy: Yield curve spread (ﬂatteners & steepeners) . . . . . . . . . 75
+5.14 Strategy: CDS basis arbitrage . . . . . . . . . . . . . . . . . . . . . . 75
+5.15 Strategy: Swap-spread arbitrage . . . . . . . . . . . . . . . . . . . . . 76
+3
+Electronic copy available at: https://ssrn.com/abstract=3247865
+
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+6 Indexes 76
+6.1 Generalities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 76
+6.2 Strategy: Cash-and-carry arbitrage . . . . . . . . . . . . . . . . . . . 77
+6.3 Strategy: Dispersion trading in equity indexes . . . . . . . . . . . . . 77
+6.3.1 Strategy: Dispersion trading – subset portfolio . . . . . . . . . 78
+6.4 Strategy: Intraday arbitrage between index ETFs . . . . . . . . . . . 79
+6.5 Strategy: Index volatility targeting with risk-free asset . . . . . . . . 80
+7 Volatility 80
+7.1 Generalities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 80
+7.2 Strategy: VIX futures basis trading . . . . . . . . . . . . . . . . . . . 81
+7.3 Strategy: Volatility carry with two ETNs . . . . . . . . . . . . . . . . 82
+7.3.1 Strategy: Hedging short VXX with VIX futures . . . . . . . . 82
+7.4 Strategy: Volatility risk premium . . . . . . . . . . . . . . . . . . . . 83
+7.4.1 Strategy: Volatility risk premium with Gamma hedging . . . . 83
+7.5 Strategy: Volatility skew – long risk reversal . . . . . . . . . . . . . . 84
+7.6 Strategy: Volatility trading with variance swaps . . . . . . . . . . . . 84
+8 Foreign Exchange (FX) 85
+8.1 Strategy: Moving averages with HP ﬁlter . . . . . . . . . . . . . . . . 85
+8.2 Strategy: Carry trade . . . . . . . . . . . . . . . . . . . . . . . . . . . 86
+8.2.1 Strategy: High-minus-low carry . . . . . . . . . . . . . . . . . 87
+8.3 Strategy: Dollar carry trade . . . . . . . . . . . . . . . . . . . . . . . 88
+8.4 Strategy: Momentum & carry combo . . . . . . . . . . . . . . . . . . 88
+8.5 Strategy: FX triangular arbitrage . . . . . . . . . . . . . . . . . . . . 89
+9 Commodities 89
+9.1 Strategy: Roll yields . . . . . . . . . . . . . . . . . . . . . . . . . . . 89
+9.2 Strategy: Trading based on hedging pressure . . . . . . . . . . . . . . 90
+9.3 Strategy: Portfolio diversiﬁcation with commodities . . . . . . . . . . 90
+9.4 Strategy: Value . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 90
+9.5 Strategy: Skewness premium . . . . . . . . . . . . . . . . . . . . . . . 91
+9.6 Strategy: Trading with pricing models . . . . . . . . . . . . . . . . . 91
+10 Futures 92
+10.1 Strategy: Hedging risk with futures . . . . . . . . . . . . . . . . . . . 92
+10.1.1 Strategy: Cross-hedging . . . . . . . . . . . . . . . . . . . . . 93
+10.1.2 Strategy: Interest rate risk hedging . . . . . . . . . . . . . . . 93
+10.2 Strategy: Calendar spread . . . . . . . . . . . . . . . . . . . . . . . . 94
+10.3 Strategy: Contrarian trading (mean-reversion) . . . . . . . . . . . . . 95
+10.3.1 Strategy: Contrarian trading – market activity . . . . . . . . . 95
+10.4 Strategy: Trend following (momentum) . . . . . . . . . . . . . . . . . 96
+4
+Electronic copy available at: https://ssrn.com/abstract=3247865

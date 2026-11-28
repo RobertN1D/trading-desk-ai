@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shadow Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg0: #06090d;
+      --bg1: #0b1118;
+      --panel: rgba(14, 20, 28, 0.92);
+      --panel-solid: #0e141c;
+      --line: rgba(120, 145, 165, 0.14);
+      --line-strong: rgba(120, 145, 165, 0.28);
+      --text: #e8eef4;
+      --muted: #7d8f9f;
+      --faint: #536270;
+      --gold: #c9a227;
+      --gold-soft: rgba(201, 162, 39, 0.14);
+      --good: #2fbf7a;
+      --good-soft: rgba(47, 191, 122, 0.12);
+      --bad: #e35d5d;
+      --bad-soft: rgba(227, 93, 93, 0.12);
+      --warn: #d4a017;
+      --info: #3db8c9;
+      --sans: "Sora", "Segoe UI", sans-serif;
+      --mono: "IBM Plex Mono", Consolas, monospace;
+      --radius: 10px;
+      --shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      color: var(--text);
+      font-family: var(--sans);
+      background:
+        radial-gradient(1200px 600px at 12% -10%, rgba(61, 184, 201, 0.08), transparent 55%),
+        radial-gradient(900px 500px at 90% 0%, rgba(201, 162, 39, 0.07), transparent 50%),
+        linear-gradient(180deg, var(--bg1) 0%, var(--bg0) 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    }
+    .shell {
+      position: relative; z-index: 1;
+      max-width: 1400px; margin: 0 auto;
+      padding: 0.75rem 0.9rem 1.1rem;
+    }
+
+    /* —— header —— */
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding: 0.55rem 0.7rem; margin-bottom: 0.65rem;
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+      backdrop-filter: blur(10px); box-shadow: var(--shadow);
+      animation: rise 0.45s ease-out both;
+    }
+    .brand {
+      display: flex; align-items: baseline; gap: 0.45rem;
+      font-size: 1.05rem; font-weight: 700; letter-spacing: -0.03em; white-space: nowrap;
+    }
+    .brand .mark {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 1.55rem; height: 1.55rem; border-radius: 6px;
+      background: linear-gradient(135deg, #e0b93a, #9a7414);
+      color: #14110a; font-size: 0.72rem; font-weight: 700; letter-spacing: 0;
+    }
+    .brand b { color: var(--gold); font-weight: 700; }
+    .brand .tag {
+      font-family: var(--mono); font-size: 0.58rem; font-weight: 500;
+      color: var(--faint); letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: flex-end; }
+    .pill {
+      font-family: var(--mono); font-size: 0.62rem; padding: 0.2rem 0.42rem;
+      border: 1px solid var(--line); color: var(--muted);
+      background: rgba(8, 12, 16, 0.55); border-radius: 999px;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .pill.on { color: var(--good); border-color: rgba(47,191,122,.4); background: var(--good-soft); }
+    .pill.warn { color: var(--warn); border-color: rgba(212,160,23,.35); background: rgba(212,160,23,.08); }
+    .pill.gold { color: var(--gold); border-color: rgba(201,162,39,.45); background: var(--gold-soft); }
+    .pill.never { color: var(--info); border-color: rgba(61,184,201,.35); }
+    .pill.live { color: var(--good); border-color: rgba(47,191,122,.45); background: var(--good-soft); }
+    .pill.pulse { animation: pulse 1.4s ease-in-out infinite; }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* —— layout —— */
+    .row { display: grid; gap: 0.55rem; margin-bottom: 0.55rem; }
+    .row.top { grid-template-columns: 1.05fr 1.35fr 1fr; }
+    .row.mid { grid-template-columns: 0.85fr 1.25fr 1.1fr; }
+    .row.phys { grid-template-columns: 1.15fr 1fr 0.85fr; }
+    .row.bot { grid-template-columns: 1.15fr 0.85fr; }
+    @media (max-width: 1100px) {
+      .row.top, .row.mid, .row.phys, .row.bot { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 0.55rem 0.65rem; min-width: 0;
+      box-shadow: var(--shadow); backdrop-filter: blur(8px);
+      animation: rise 0.5s ease-out both;
+    }
+    .row.top .panel:nth-child(1) { animation-delay: 0.04s; }
+    .row.top .panel:nth-child(2) { animation-delay: 0.08s; }
+    .row.top .panel:nth-child(3) { animation-delay: 0.12s; }
+    .row.mid .panel { animation-delay: 0.14s; }
+    .row.phys .panel { animation-delay: 0.18s; }
+    .row.bot .panel { animation-delay: 0.22s; }
+
+    .panel h2 {
+      margin: 0 0 0.4rem; font-family: var(--mono); font-size: 0.58rem;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); font-weight: 500;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .panel h2::before {
+      content: ""; width: 0.35rem; height: 0.35rem; border-radius: 50%;
+      background: var(--gold); box-shadow: 0 0 8px rgba(201,162,39,.55); flex-shrink: 0;
+    }
+    .hint { color: var(--muted); font-size: 0.68rem; margin: 0 0 0.35rem; line-height: 1.35; }
+
+    /* —— PnL hero —— */
+    .pnl-block {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 0.65rem;
+    }
+    .pnl {
+      font-family: var(--mono); font-size: 1.85rem; font-weight: 600; line-height: 1;
+      letter-spacing: -0.02em; transition: color 0.25s;
+    }
+    .pnl.pos { color: var(--good); text-shadow: 0 0 24px rgba(47,191,122,.25); }
+    .pnl.neg { color: var(--bad); text-shadow: 0 0 24px rgba(227,93,93,.22); }
+    #eqsvg {
+      width: 200px; height: 48px; flex-shrink: 0;
+      border-radius: 6px; background: rgba(0,0,0,.22); border: 1px solid var(--line);
+    }
+    .meta {
+      display: flex; flex-wrap: wrap; gap: 0.35rem 0.7rem;
+      font-family: var(--mono); font-size: 0.66rem; color: var(--muted); margin-top: 0.35rem;
+    }
+    .meta b { color: var(--text); font-weight: 500; }
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; margin-top: 0.45rem;
+    }
+    .stat {
+      padding: 0.35rem 0.4rem; border-radius: 7px;
+      background: rgba(0,0,0,.22); border: 1px solid var(--line);
+    }
+    .stat .k {
+      font-family: var(--mono); font-size: 0.52rem; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--faint);
+    }
+    .stat .v {
+      font-family: var(--mono); font-size: 0.78rem; color: var(--text); margin-top: 0.1rem;
+    }
+
+    /* —— tables —— */
+    table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 0.68rem; }
+    th, td {
+      text-align: left; padding: 0.28rem 0.3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04); white-space: nowrap;
+    }
+    th {
+      color: var(--faint); font-weight: 500; font-size: 0.55rem;
+      text-transform: uppercase; letter-spacing: 0.08em; position: sticky; top: 0;
+      background: var(--panel-solid); z-index: 1;
+    }
+    tbody tr { transition: background 0.15s; }
+    tbody tr:hover td { background: rgba(255,255,255,0.025); }
+    td.wrap { white-space: normal; max-width: 18rem; }
+    .side-buy { color: var(--good); font-weight: 500; }
+    .side-sell { color: var(--bad); font-weight: 500; }
+    .muted { color: var(--muted); }
+    tr.pick td { background: var(--gold-soft); }
+    tr.pick td:first-child { box-shadow: inset 3px 0 0 var(--gold); }
+
+    .bar-wrap { display: flex; align-items: center; gap: 0.3rem; min-width: 4.8rem; }
+    .bar {
+      height: 0.32rem; flex: 1; background: rgba(255,255,255,0.05);
+      border-radius: 99px; overflow: hidden;
+    }
+    .bar > i {
+      display: block; height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, #a88418, var(--gold));
+    }
+    .rank { color: var(--muted); width: 1.15rem; display: inline-block; }
+    .rank.one { color: var(--gold); font-weight: 600; }
+
+    /* —— open / flat —— */
+    .open-line {
+      font-family: var(--mono); font-size: 0.72rem; line-height: 1.45; color: var(--text);
+    }
+    .open-line.flat {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 3.2rem; color: var(--faint); letter-spacing: 0.06em;
+      border: 1px dashed var(--line); border-radius: 8px; background: rgba(0,0,0,.15);
+    }
+    .open-card {
+      padding: 0.45rem 0.5rem; border-radius: 8px; margin-bottom: 0.35rem;
+      background: rgba(0,0,0,.2); border: 1px solid var(--line-strong);
+    }
+    .open-card:last-of-type { margin-bottom: 0; }
+    .note { font-size: 0.66rem; color: var(--muted); margin-top: 0.25rem; line-height: 1.4; }
+    .note.warn-note {
+      margin-top: 0.4rem; padding: 0.35rem 0.45rem; border-radius: 7px;
+      background: rgba(61,184,201,.06); border: 1px solid rgba(61,184,201,.18);
+      color: #9ec8d1; font-family: var(--mono); font-size: 0.62rem;
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 0.22rem; margin-top: 0.4rem; }
+    .chip {
+      font-family: var(--mono); font-size: 0.55rem; padding: 0.12rem 0.32rem;
+      border: 1px solid var(--line); color: var(--muted); border-radius: 999px;
+      background: rgba(0,0,0,.18);
+    }
+    .chip.on {
+      color: var(--gold); border-color: rgba(201,162,39,.5);
+      background: var(--gold-soft);
+    }
+
+    footer {
+      margin-top: 0.45rem; padding: 0.45rem 0.65rem;
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--panel); font-family: var(--mono); font-size: 0.58rem; color: var(--muted);
+      display: flex; justify-content: space-between; gap: 0.65rem; flex-wrap: wrap;
+      animation: rise 0.55s ease-out 0.25s both;
+    }
+    .scroll {
+      max-height: 12.5rem; overflow: auto;
+      scrollbar-width: thin; scrollbar-color: rgba(125,143,159,.35) transparent;
+    }
+    .scroll.tall { max-height: 10.5rem; }
+    .scroll.short { max-height: 9rem; }
+    .scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .scroll::-webkit-scrollbar-thumb {
+      background: rgba(125,143,159,.35); border-radius: 99px;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <span class="mark">SD</span>
+        <span><b>Shadow</b> Desk</span>
+        <span class="tag">paper · adaptive</span>
+      </div>
+      <div class="pills">
+        <span class="pill gold" id="mode">shadow</span>
+        <span class="pill" id="feed">feed —</span>
+        <span class="pill" id="mt5">mt5 —</span>
+        <span class="pill live pulse" id="alive">● live</span>
+        <span class="pill" id="cycle">c0</span>
+        <span class="pill" id="strats">0 arms</span>
+        <span class="pill" id="warm">brain cold</span>
+        <span class="pill" id="eqpill">eq —</span>
+        <span class="pill" id="bocpd">BOCPD —</span>
+        <span class="pill never">orders NEVER</span>
+      </div>
+    </header>
+
+    <section class="row top">
+      <div class="panel">
+        <h2>Session P/L</h2>
+        <div class="pnl-block">
+          <div class="pnl" id="pnl">+$0.00</div>
+          <svg id="eqsvg" viewBox="0 0 180 42" aria-hidden="true"></svg>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><div class="k">Realized</div><div class="v" id="realized">+$0.00</div></div>
+          <div class="stat"><div class="k">Floating</div><div class="v" id="floating">+$0.00</div></div>
+          <div class="stat"><div class="k">Closed</div><div class="v" id="closedn">0</div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Best-of-best race</h2>
+        <p class="hint" id="racehint">Mesh scores arms each cycle. Ladder fills free slots under diversity caps.</p>
+        <div class="scroll short" id="race"></div>
+        <div class="note" id="note"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Open · live manage</h2>
+        <div class="open-line flat" id="open">FLAT</div>
+        <div class="meta">
+          <span>survive <b id="survive">—</b></span>
+        </div>
+        <div class="note" id="manage"></div>
+      </div>
+    </section>
+
+    <section class="row mid">
+      <div class="panel">
+        <h2>Tape</h2>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Sym</th><th>Bid</th><th>Ask</th><th>Spr</th></tr></thead>
+            <tbody id="ticks"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Organism</h2>
+        <div class="meta" style="margin-top:0">
+          <span>WR <b id="learnwr">—</b></span>
+          <span>E[x] <b id="learnexp">—</b></span>
+          <span>n <b id="learntrades">0</b></span>
+          <span>regime <b id="learnregime">—</b></span>
+          <span>η <b id="learneta">—</b></span>
+          <span>Brier <b id="learnbrier">—</b></span>
+          <span>eqs <b id="learneqs">—</b></span>
+          <span>batch <b id="learnbatch">—</b></span>
+          <span>UCB <b id="learnucb">—</b></span>
+          <span>Kelly <b id="learnkelly">—</b></span>
+          <span>Φ live <b id="learnphantoms">0</b></span>
+        </div>
+        <div class="note warn-note" id="funnel">funnel —</div>
+        <div class="note" id="idlehist"></div>
+        <div class="note" id="learnnote">booting…</div>
+        <div class="scroll tall" style="margin-top:0.35rem">
+          <table>
+            <thead><tr><th>Cell</th><th>W</th><th>Hedge</th><th>Brier</th><th>n</th><th>Last</th></tr></thead>
+            <tbody id="learncells"></tbody>
+          </table>
+        </div>
+        <div class="chips" id="roster"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Blotter · actual vs hold</h2>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>When</th><th>Arm</th><th>Sym</th><th>Side</th><th>Actual</th><th>Would</th><th>Regret</th><th>Why</th></tr></thead>
+            <tbody id="blotter"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="row phys">
+      <div class="panel">
+        <h2>Chrono-resonance</h2>
+        <div class="scroll short">
+          <table>
+            <thead><tr><th>Sym</th><th>Hurst</th><th>Coh Φ</th><th>Hawkes</th><th>Tox</th><th>Regime</th></tr></thead>
+            <tbody id="physics"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Causal manifold</h2>
+        <div class="scroll short">
+          <table>
+            <thead><tr><th>Channel</th><th>Lag</th><th>ρ</th><th>Target</th><th>z</th></tr></thead>
+            <tbody id="causal"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Exit arena</h2>
+        <div class="scroll short">
+          <table>
+            <thead><tr><th>Policy</th><th>W</th><th>Avg Net</th><th>Eval</th></tr></thead>
+            <tbody id="arena"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="row bot">
+      <div class="panel">
+        <h2>Proposal journal</h2>
+        <div class="scroll tall">
+          <table>
+            <thead><tr><th>Cyc</th><th>Arm</th><th>Sym</th><th>Side</th><th>Status</th><th>EV</th><th>p̂</th><th>Out</th></tr></thead>
+            <tbody id="proposals"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Recent notes</h2>
+        <div class="scroll tall" id="narratives"></div>
+      </div>
+    </section>
+
+    <footer>
+      <span>shadow only · no MT5 orders · adaptive G/L</span>
+      <span id="archline">archive —</span>
+      <span id="watchline">watchlist —</span>
+    </footer>
+  </div>
+
+  <script>
+    const fmt = (n, d = 2) => Number.isFinite(Number(n)) ? Number(n).toFixed(d) : '—';
+    const money = (n) => {
+      const v = Number(n) || 0;
+      return (v >= 0 ? '+' : '') + '$' + v.toFixed(2);
+    };
+    const text = (v) => {
+      if (v == null) return '—';
+      if (typeof v === 'string' || typeof v === 'number') return String(v);
+      if (typeof v === 'object' && typeof v[0] === 'string' && String(v[0]).length > 1) return String(v[0]);
+      return String(v);
+    };
+    const px = (symbol, n) => {
+      const s = text(symbol);
+      if (s === 'EURUSD' || s === 'GBPUSD') return fmt(n, 5);
+      if (s === 'USDJPY' || s === '.DXA-') return fmt(n, 3);
+      if (s === 'XAUUSD' || s === 'XAGUSD' || s === 'UKOIL.sp') return fmt(n, 3);
+      return fmt(n, 5);
+    };
+    const sideClass = (side) => String(side).toUpperCase().includes('SELL') ? 'side-sell' : 'side-buy';
+    const shortWhen = (s) => {
+      const t = text(s);
+      if (!t || t === '—') return '—';
+      const m = t.match(/(\d{2}:\d{2}:\d{2})/);
+      return m ? m[1] : t.slice(-8);
+    };
+    const toneMoney = (el, n) => {
+      if (!el) return;
+      el.textContent = money(n);
+      el.style.color = (Number(n) || 0) >= 0 ? 'var(--good)' : 'var(--bad)';
+    };
+
+    async function tick() {
+      try {
+        const r = await fetch('/api/desk');
+        const d = await r.json();
+        document.getElementById('mode').textContent = d.trading_mode || 'shadow';
+        document.getElementById('feed').textContent = 'feed ' + (d.feed_source || '—');
+        const mt5 = document.getElementById('mt5');
+        mt5.textContent = 'mt5 ' + (d.mt5_connected ? 'live' : 'no');
+        mt5.className = 'pill ' + (d.mt5_connected ? 'on' : 'warn');
+        document.getElementById('cycle').textContent = 'c' + (d.cycle || 0);
+        const alive = document.getElementById('alive');
+        if (alive) {
+          alive.textContent = '● c' + (d.cycle || 0) + ' · ' + new Date().toLocaleTimeString();
+          alive.className = 'pill live pulse';
+        }
+        const armN = d.strategy_count || (d.strategies || []).length || 0;
+        document.getElementById('strats').textContent = armN + ' arms';
+        document.getElementById('watchline').textContent = 'watch ' + ((d.watchlist || []).join(' · ') || '—');
+        document.getElementById('archline').textContent =
+          'archive ticks ' + (d.archive_ticks || 0)
+          + ' · sig ' + (d.archive_signals || 0)
+          + ' · trades ' + (d.archive_trades || 0)
+          + ' · parts ' + (d.archive_parts || 0)
+          + (d.archive_pending ? ' · pend ' + d.archive_pending : '')
+          + ' · disk ' + (d.archive_disk_parts || 0) + 'p/'
+          + Math.round((d.archive_disk_bytes || 0) / 1024) + 'KiB'
+          + ' · lag ' + (d.latency_max_ms || 0) + 'ms'
+          + ' · def ' + (d.defense_state || 'normal')
+          + ((d.fill_rejects || 0) > 0 ? ' · fill✗' + d.fill_rejects : '');
+
+        const pnl = document.getElementById('pnl');
+        pnl.textContent = money(d.total_pnl_usd);
+        pnl.className = 'pnl ' + ((d.total_pnl_usd || 0) >= 0 ? 'pos' : 'neg');
+        toneMoney(document.getElementById('realized'), d.realized_pnl_usd);
+        toneMoney(document.getElementById('floating'), d.floating_pnl_usd);
+        let edgeGl = '';
+        if (d.open_view && d.open_view.target_profit_usd != null) {
+          const g = Number(d.open_view.target_profit_usd);
+          const l = Number(d.open_view.max_loss_usd);
+          if (isFinite(g) && isFinite(l)) {
+            edgeGl = ' · edge G/L $' + g.toFixed(2) + '/$' + l.toFixed(2);
+          }
+        }
+
+        const scores = d.scores || [];
+        const top = scores[0];
+        const maxS = Math.max(...scores.map(s => Number(s.score) || 0), 0.001);
+        const openN = Number(d.open_count || 0);
+        const maxOpen = Number(d.max_open_positions || 1);
+        const freeSlots = Math.max(0, maxOpen - openN);
+        const gap = scores.length >= 2
+          ? ((Number(scores[0].score) || 0) - (Number(scores[1].score) || 0))
+          : 0;
+        document.getElementById('racehint').textContent =
+          scores.length + ' scored · open ' + openN + '/' + maxOpen +
+          ' · free ' + freeSlots +
+          (scores.length >= 2 ? (' · #1 leads by ' + gap.toFixed(3)) : '') +
+          ' · ladder fills free slots (diversity caps apply)';
+
+        document.getElementById('race').innerHTML = scores.length
+          ? `<table>
+              <thead><tr><th>#</th><th>Arm</th><th>Sym</th><th>Side</th><th>Conf</th><th>Score</th><th></th></tr></thead>
+              <tbody>${scores.slice(0, 10).map((s, i) => {
+                const sc = Number(s.score) || 0;
+                const pct = Math.max(4, Math.round(100 * sc / maxS));
+                const tag = i === 0 ? ' <span class="muted">TOP</span>'
+                  : (i < Math.max(freeSlots, 1) ? ' <span class="muted">LADDER</span>' : '');
+                return `<tr class="${i === 0 ? 'pick' : ''}">
+                  <td><span class="rank${i === 0 ? ' one' : ''}">${i + 1}</span></td>
+                  <td>${text(s.strategy)}${tag}</td>
+                  <td><b>${text(s.symbol)}</b></td>
+                  <td class="${sideClass(s.side)}">${text(s.side)}</td>
+                  <td>${fmt(s.confidence, 3)}</td>
+                  <td>${fmt(sc, 3)}</td>
+                  <td><div class="bar-wrap"><div class="bar"><i style="width:${pct}%"></i></div></div></td>
+                </tr>`;
+              }).join('')}</tbody>
+            </table>`
+          : '<span class="muted">no arms clearing gates</span>';
+
+        const L0 = d.learn;
+        const idleWhy = L0 && L0.learning_note ? text(L0.learning_note) : '';
+        document.getElementById('note').textContent =
+          [d.feed_note, idleWhy].filter(Boolean).join(' · ') || '';
+
+        const winnerName = top && top.strategy;
+        document.getElementById('roster').innerHTML = (d.strategies || []).map(name =>
+          `<span class="chip${name === winnerName || (winnerName && String(winnerName).startsWith(name)) ? ' on' : ''}">${name}</span>`
+        ).join('') || '';
+
+        document.getElementById('ticks').innerHTML = (d.ticks || []).map(t =>
+          `<tr><td><b>${text(t.symbol)}</b></td><td>${px(t.symbol, t.bid)}</td><td>${px(t.symbol, t.ask)}</td><td>${fmt(t.spread, 5)}</td></tr>`
+        ).join('') || '<tr><td colspan="4" class="muted">—</td></tr>';
+
+        const rows = d.blotter || [];
+        document.getElementById('closedn').textContent = String(rows.length);
+        const eqSvg = document.getElementById('eqsvg');
+        if (eqSvg) {
+          const ordered = rows.slice().reverse();
+          let cum = 0;
+          const pts = [0];
+          for (const r of ordered) { cum += Number(r.pnl_usd) || 0; pts.push(cum); }
+          if (pts.length >= 2) {
+            const minV = Math.min(...pts, 0);
+            const maxV = Math.max(...pts, 0.01);
+            const span = Math.max(maxV - minV, 0.1);
+            const w = 180, h = 40;
+            const coords = pts.map((v, idx) => {
+              const x = (idx / (pts.length - 1)) * w;
+              const y = h - ((v - minV) / span) * (h - 6) - 3;
+              return `${x.toFixed(1)},${y.toFixed(1)}`;
+            }).join(' ');
+            const zeroY = (h - ((0 - minV) / span) * (h - 6) - 3).toFixed(1);
+            const col = cum >= 0 ? '#2fbf7a' : '#e35d5d';
+            const fillPts = `0,${h} ${coords} ${w},${h}`;
+            eqSvg.innerHTML =
+              `<defs><linearGradient id="eqg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${col}" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="${col}" stop-opacity="0"/>
+              </linearGradient></defs>`
+              + `<polygon fill="url(#eqg)" points="${fillPts}"/>`
+              + `<line x1="0" y1="${zeroY}" x2="${w}" y2="${zeroY}" stroke="#2a3540" stroke-dasharray="2,2"/>`
+              + `<polyline fill="none" stroke="${col}" stroke-width="1.8" stroke-linejoin="round" points="${coords}"/>`;
+          } else {
+            eqSvg.innerHTML = `<line x1="0" y1="21" x2="180" y2="21" stroke="#2a3540" stroke-dasharray="2,2"/>`;
+          }
+        }
+        const eqPill = document.getElementById('eqpill');
+        if (eqPill) {
+          eqPill.textContent = 'eq $' + fmt(d.account_equity || 0, 2);
+        }
+        document.getElementById('blotter').innerHTML = rows.slice(0, 20).map(t => {
+          const st = text(t.would_have_status);
+          const would = t.would_have_pnl == null
+            ? (st === 'n/a' ? '—' : '…')
+            : money(t.would_have_pnl) + (st === 'tracking' ? '…' : '');
+          const regret = t.regret_usd == null ? '—' : money(t.regret_usd);
+          const regretCol = t.regret_usd == null ? 'var(--muted)'
+            : (t.regret_usd > 0.12 ? 'var(--warn)' : t.regret_usd < -0.12 ? 'var(--good)' : 'var(--muted)');
+          return `<tr>
+            <td>${shortWhen(t.closed_at)}</td>
+            <td>${text(t.strategy)}</td>
+            <td><b>${text(t.symbol)}</b></td>
+            <td class="${sideClass(t.side)}">${text(t.side)}</td>
+            <td style="color:${t.pnl_usd >= 0 ? 'var(--good)' : 'var(--bad)'}">${money(t.pnl_usd)}</td>
+            <td title="${st}">${would}</td>
+            <td style="color:${regretCol}">${regret}</td>
+            <td>${text(t.exit_reason)}</td>
+          </tr>`;
+        }).join('') || '<tr><td colspan="8" class="muted">none yet</td></tr>';
+
+        const openEl = document.getElementById('open');
+        const openList = (d.opens && d.opens.length) ? d.opens
+          : (d.open_view ? [d.open_view] : []);
+        if (openList.length) {
+          openEl.className = 'open-line';
+          openEl.innerHTML = openList.map(o => {
+            const u = Number(o.unrealized_pnl_usd) || 0;
+            return `<div class="open-card">
+              <div><b>${text(o.strategy)}</b> · <b>${text(o.symbol)}</b> ·
+                <span class="${sideClass(o.side)}">${text(o.side)}</span></div>
+              <div class="muted">${px(o.symbol, o.entry)} → TP ${px(o.symbol, o.take_profit)} / SL ${px(o.symbol, o.stop_loss)}</div>
+              <div style="color:${u >= 0 ? 'var(--good)' : 'var(--bad)'};font-weight:600;margin-top:0.15rem">${money(u)}</div>
+            </div>`;
+          }).join('') + `<div class="muted" style="margin-top:0.3rem">${openList.length}/${Number(d.max_open_positions || openList.length)} open</div>`;
+          const focus = d.open_view || openList[0];
+          document.getElementById('survive').textContent = fmt((focus.survive_prob || 0) * 100, 0) + '%';
+          document.getElementById('manage').textContent = text(focus.manage_note || '');
+        } else {
+          openEl.className = 'open-line flat';
+          openEl.textContent = 'FLAT';
+          document.getElementById('survive').textContent = '—';
+          document.getElementById('manage').textContent = '';
+        }
+
+        const L = d.learn;
+        const warmEl = document.getElementById('warm');
+        if (L && L.warm) {
+          warmEl.textContent = 'brain warm';
+          warmEl.className = 'pill on';
+        } else {
+          warmEl.textContent = 'brain cold';
+          warmEl.className = 'pill warn';
+        }
+        const fOpps = d.funnel_opps || 0;
+        const fSig = d.funnel_signals || 0;
+        const fRank = d.funnel_ranked || 0;
+        const fIdle = text(d.funnel_idle_reason || (L && L.last_idle_reason) || '');
+        const fStrat = d.funnel_strategy_signals || 0;
+        const fMesh = d.funnel_mesh_signals || 0;
+        document.getElementById('funnel').textContent =
+          'funnel opps ' + fOpps + ' → strat ' + fStrat + ' · mesh ' + fMesh
+          + ' → signals ' + fSig + ' → ranked ' + fRank
+          + (fIdle ? ' · idle: ' + fIdle : (fOpps > 0 && fSig === 0 ? ' · idle: quiet tape / mom floor' : ''))
+          + edgeGl;
+        if ((d.persist_errors || 0) > 0) {
+          document.getElementById('archline').textContent +=
+            ' · PERSIST ERR ' + d.persist_errors + ' ' + text(d.persist_last_error || '');
+        }
+        if (L) {
+          const counts = L.idle_reason_counts || {};
+          const hist = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6)
+            .map(([k, v]) => k + '=' + v).join(' · ');
+          document.getElementById('idlehist').textContent = hist ? 'idle why · ' + hist : '';
+          document.getElementById('learnnote').textContent = text(L.learning_note);
+          document.getElementById('learnwr').textContent = fmt((L.global_win_rate || 0) * 100, 0) + '%';
+          document.getElementById('learnexp').textContent = money(L.global_expectancy);
+          document.getElementById('learntrades').textContent =
+            String(L.global_trades || 0) + ' · p' + String(L.proposal_count || 0)
+            + ' · Φ' + String(L.phantom_resolved || 0);
+          document.getElementById('learnphantoms').textContent = String(L.active_phantoms || 0);
+          document.getElementById('learnregime').textContent = text(L.regime || '—');
+          document.getElementById('learneta').textContent = fmt(L.meta_eta, 3);
+          document.getElementById('learnbrier').textContent = fmt(L.ewma_brier, 3);
+          document.getElementById('learneqs').textContent =
+            String(L.equations_learned || 0)
+            + ' soft' + String(L.soft_equations || 0)
+            + '/hard' + String(L.hard_fills || 0)
+            + ' r' + (L.soft_hard_ratio != null ? Number(L.soft_hard_ratio).toFixed(1) : '—')
+            + (L.heal_count != null ? ' heal' + L.heal_count : '')
+            + ((L.quarantined || []).length ? ' Q' + L.quarantined.length : '');
+          document.getElementById('learnbatch').textContent = String(L.batch_updates_cycle || 0);
+          const metaBits = [];
+          if (L.family_masses && typeof L.family_masses === 'object') {
+            const topF = Object.entries(L.family_masses).sort((a,b)=>b[1]-a[1]).slice(0,3)
+              .map(([k,v]) => k + '=' + Number(v).toFixed(2)).join(' ');
+            if (topF) metaBits.push('fam ' + topF);
+          }
+          if (Array.isArray(L.overconfident_flags) && L.overconfident_flags.length) {
+            metaBits.push('overconf ' + L.overconfident_flags.slice(0,3).join(','));
+          }
+          if (L.exit_hints && typeof L.exit_hints === 'object') {
+            const eh = L.exit_hints;
+            metaBits.push('exit stale≥' + (eh.stale_floor_secs || '—')
+              + 's metalN=' + fmt(eh.metal_noise_floor, 2));
+          }
+          if (Array.isArray(L.reliability_curve) && L.reliability_curve.length) {
+            metaBits.push('calib n' + L.reliability_curve.length);
+          }
+          if (metaBits.length) {
+            const note = document.getElementById('learnnote');
+            if (note && !String(note.textContent || '').includes('fam ')) {
+              note.textContent = text(L.learning_note || '') + ' · ' + metaBits.join(' · ');
+            }
+          }
+          const topU = (L.top_explore || [])[0];
+          document.getElementById('learnucb').textContent = topU ? fmt(topU.bonus, 3) : fmt(L.exploration_strength, 3);
+          document.getElementById('learnkelly').textContent = fmt(L.kelly_fraction, 2);
+          document.getElementById('learncells').innerHTML = (L.top_cells || []).slice(0, 8).map(c =>
+            `<tr><td>${text(c.key)}</td><td>${fmt(c.weight, 2)}</td><td>${fmt(c.hedge_weight, 2)}</td><td>${fmt(c.ewma_brier, 3)}</td><td>${c.trades}/${c.proposals || 0}</td><td style="color:${c.last_pnl>=0?'var(--good)':'var(--bad)'}">${money(c.last_pnl)}</td></tr>`
+          ).join('') || '<tr><td colspan="6" class="muted">—</td></tr>';
+
+          const props = (L.recent_proposals || []).slice(0, 18);
+          document.getElementById('proposals').innerHTML = props.map(p => {
+            const m = p.math || {};
+            const pHat = m.calibrated_p != null ? m.calibrated_p : m.survive0;
+            const out = p.outcome_pnl == null ? (p.selected ? 'shadow' : '…') : money(p.outcome_pnl);
+            return `<tr class="${p.selected ? 'pick' : ''}">
+              <td>${p.cycle}</td>
+              <td>${text(p.strategy)}</td>
+              <td><b>${text(p.symbol)}</b></td>
+              <td class="${sideClass(p.side)}">${text(p.side)}</td>
+              <td>${text(p.status)}</td>
+              <td>${fmt(m.expected_value_usd, 2)}</td>
+              <td>${fmt((pHat || 0) * 100, 0)}%</td>
+              <td>${out}</td>
+            </tr>`;
+          }).join('') || '<tr><td colspan="8" class="muted">—</td></tr>';
+
+          document.getElementById('narratives').innerHTML = props.slice(0, 10).map(p =>
+            `<div class="note" style="margin:0 0 0.4rem;border-bottom:1px solid rgba(255,255,255,0.05);padding-bottom:0.35rem">
+              <b style="color:var(--text)">${text(p.strategy)}</b>
+              <span class="muted"> ${text(p.symbol)}</span>
+              <div style="margin-top:0.15rem">${text(p.narrative)}</div>
+            </div>`
+          ).join('') || '<span class="muted">—</span>';
+
+          const bocpdEl = document.getElementById('bocpd');
+          if (bocpdEl) {
+            const cp = Number(L.cp_prob || 0) * 100;
+            const fe = Number(L.free_energy || 0);
+            bocpdEl.textContent = 'BOCPD r' + (L.cp_run_length || 0) + ' cp' + cp.toFixed(0) + '% F' + fe.toFixed(2);
+            bocpdEl.className = 'pill ' + (cp >= 45 ? 'warn' : 'on');
+          }
+
+          const physEl = document.getElementById('physics');
+          if (physEl) {
+            const rs = L.resonance_states || [];
+            physEl.innerHTML = rs.map(r => {
+              const h = Number(r.hurst || 0.5);
+              const coh = Number(r.coherence || 0);
+              const tox = Number(r.toxicity || 0);
+              const hCol = h > 0.55 ? 'var(--good)' : h < 0.45 ? 'var(--info)' : 'var(--muted)';
+              const tag = r.martingale_trap ? '<span style="color:var(--warn)">MARTINGALE</span>'
+                : tox > 0.72 ? '<span style="color:var(--bad)">TOXIC</span>'
+                : h > 0.55 && coh > 0.3 ? '<span style="color:var(--good)">LAMINAR</span>'
+                : h < 0.45 ? '<span style="color:var(--info)">SPRING</span>' : '<span class="muted">NEUTRAL</span>';
+              return `<tr>
+                <td><b>${text(r.symbol)}</b></td>
+                <td style="color:${hCol}">${fmt(h, 2)}</td>
+                <td>${coh >= 0 ? '+' : ''}${fmt(coh, 2)}</td>
+                <td>${fmt(r.hawkes_ratio, 2)}×</td>
+                <td style="color:${tox > 0.65 ? 'var(--bad)' : 'var(--muted)'}">${fmt(tox * 100, 0)}%</td>
+                <td>${tag}</td>
+              </tr>`;
+            }).join('') || '<tr><td colspan="6" class="muted">warming tape…</td></tr>';
+          }
+
+          const causalEl = document.getElementById('causal');
+          if (causalEl) {
+            const edges = L.causal_edges || [];
+            const echoes = {};
+            for (const ec of (L.causal_echoes || [])) { echoes[ec.symbol] = ec; }
+            causalEl.innerHTML = edges.slice(0, 8).map(e => {
+              const ec = echoes[e.follower] || {};
+              const ez = Number(ec.echo_z || 0);
+              const rCol = e.rho >= 0 ? 'var(--good)' : 'var(--bad)';
+              const zCol = Math.abs(ez) >= 0.5 ? 'var(--gold)' : 'var(--muted)';
+              return `<tr>
+                <td>${text(e.leader)} → <b>${text(e.follower)}</b></td>
+                <td>L${e.lag}</td>
+                <td style="color:${rCol}">${e.rho >= 0 ? '+' : ''}${fmt(e.rho, 2)}</td>
+                <td>${text(e.follower)}</td>
+                <td style="color:${zCol}">${ez >= 0 ? '+' : ''}${fmt(ez, 2)}σ</td>
+              </tr>`;
+            }).join('') || '<tr><td colspan="5" class="muted">discovering lead-lag edges…</td></tr>';
+          }
+
+          const arenaEl = document.getElementById('arena');
+          if (arenaEl) {
+            const ar = L.exit_arena || [];
+            arenaEl.innerHTML = ar.map((p, idx) =>
+              `<tr class="${idx === 0 ? 'pick' : ''}">
+                <td>${idx === 0 ? '★ ' : ''}${text(p.policy)}</td>
+                <td>${fmt(p.weight, 2)}</td>
+                <td style="color:${p.avg_net_usd >= 0 ? 'var(--good)' : 'var(--bad)'}">${money(p.avg_net_usd)}</td>
+                <td>${p.plays || 0}</td>
+              </tr>`
+            ).join('') || '<tr><td colspan="4" class="muted">awaiting closes…</td></tr>';
+          }
+        }
+      } catch (e) {
+        document.getElementById('note').textContent = 'poll failed: ' + e;
+      }
+    }
+    tick();
+    setInterval(tick, 500);
+  </script>
+</body>
+</html>

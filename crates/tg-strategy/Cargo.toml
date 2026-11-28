@@ -1,0 +1,12 @@
+[package]
+name = "tg-strategy"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Professional multi-strategy scalp brain for the shadow desk"
+
+[dependencies]
+tg-core = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+tracing = { workspace = true }

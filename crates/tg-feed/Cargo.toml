@@ -1,0 +1,14 @@
+[package]
+name = "tg-feed"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Market feed ingest (stub / sidecar HTTP client)"
+
+[dependencies]
+tg-core = { workspace = true }
+chrono = { workspace = true }
+tracing = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+ureq = { workspace = true }

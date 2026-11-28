@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MT5 Scalp Desk — Complete System Guide</title>
+<style>
+:root {
+  --bg: #0c1014;
+  --panel: #141a20;
+  --line: #2a3540;
+  --text: #e8eef3;
+  --muted: #8a9aa8;
+  --gold: #c4a35a;
+  --good: #3ecf8e;
+  --code-bg: #0a0e12;
+  --sans: "Segoe UI", system-ui, sans-serif;
+  --mono: "Cascadia Code", "Consolas", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--sans); line-height: 1.55; font-size: 15px;
+}
+.layout { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+nav {
+  position: sticky; top: 0; height: 100vh; overflow: auto;
+  background: var(--panel); border-right: 1px solid var(--line);
+  padding: 1.1rem 0.9rem 2rem;
+}
+nav .brand { font-weight: 700; color: var(--gold); margin-bottom: 0.35rem; font-size: 0.95rem; }
+nav .sub { color: var(--muted); font-size: 0.75rem; margin-bottom: 1rem; }
+nav a {
+  display: block; color: var(--muted); text-decoration: none;
+  font-size: 0.78rem; padding: 0.28rem 0.35rem; border-radius: 4px;
+  line-height: 1.3;
+}
+nav a:hover { color: var(--text); background: #1a222a; }
+main { padding: 1.5rem 2rem 3rem; max-width: 920px; }
+h1 { font-size: 1.85rem; margin: 0 0 0.75rem; letter-spacing: -0.02em; }
+h2 {
+  font-size: 1.25rem; margin: 2.2rem 0 0.75rem; padding-top: 0.5rem;
+  border-top: 1px solid var(--line); color: var(--gold);
+}
+h3 { font-size: 1.05rem; margin: 1.4rem 0 0.5rem; color: var(--text); }
+p { margin: 0.55rem 0; color: #d5dee6; }
+ul, ol { margin: 0.4rem 0 0.8rem 1.2rem; color: #d5dee6; }
+li { margin: 0.25rem 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 1.5rem 0; }
+a { color: var(--gold); }
+code {
+  font-family: var(--mono); font-size: 0.86em;
+  background: var(--code-bg); padding: 0.1rem 0.35rem; border-radius: 3px;
+  border: 1px solid var(--line);
+}
+pre {
+  background: var(--code-bg); border: 1px solid var(--line);
+  border-radius: 6px; padding: 0.85rem 1rem; overflow: auto;
+}
+pre code { border: 0; padding: 0; background: transparent; font-size: 0.8rem; }
+.table-wrap { overflow: auto; margin: 0.75rem 0 1.1rem; border: 1px solid var(--line); border-radius: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+th, td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { background: #1a222a; color: var(--muted); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+tr:last-child td { border-bottom: 0; }
+strong { color: var(--text); }
+.footer {
+  margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.8rem;
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  nav { position: relative; height: auto; max-height: 40vh; }
+  main { padding: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav>
+    <div class="brand">N1D Shadow Desk</div>
+    <div class="sub">Complete system guide</div>
+    <a href="#table-of-contents">Table of contents</a>
+<a href="#1-what-this-system-is-and-is-not">1. What this system is (and is not)</a>
+<a href="#2-north-star-safety-invariants">2. North star &amp; safety invariants</a>
+<a href="#3-architecture-crate-map">3. Architecture &amp; crate map</a>
+<a href="#4-data-plane-ticks-sidecar-latency">4. Data plane: ticks, sidecar, latency</a>
+<a href="#5-one-poll-cycle-step-by-step">5. One poll cycle, step by step</a>
+<a href="#6-scanner-opportunities">6. Scanner &amp; opportunities</a>
+<a href="#7-strategies-micro-horizon-mesh">7. Strategies &amp; micro-horizon mesh</a>
+<a href="#8-adaptive-edge-gl-sizing">8. Adaptive edge (G/L sizing)</a>
+<a href="#9-adaptivebrain-how-it-learns">9. AdaptiveBrain — how it learns</a>
+<a href="#10-hard-vs-soft-authority-critical">10. Hard vs soft authority (critical)</a>
+<a href="#11-ranking-best-of-best-challenger">11. Ranking, best-of-best, challenger</a>
+<a href="#12-entry-gates-approve-entry">12. Entry gates (`approve_entry`)</a>
+<a href="#13-risk-exposure-defense">13. Risk, exposure, defense</a>
+<a href="#14-shadow-execution-exits">14. Shadow execution &amp; exits</a>
+<a href="#15-would-have-regret-ope">15. Would-have / regret (OPE)</a>
+<a href="#16-self-heal-self-improve">16. Self-heal &amp; self-improve</a>
+<a href="#17-heartbeat-strategy">17. Heartbeat strategy</a>
+<a href="#18-persistence-checkpoint-resume">18. Persistence, checkpoint, resume</a>
+<a href="#19-dashboard-api">19. Dashboard &amp; API</a>
+<a href="#20-research-offline-tools">20. Research &amp; offline tools</a>
+<a href="#21-config-knobs-current-defaults">21. Config knobs (current defaults)</a>
+<a href="#22-operational-runbook">22. Operational runbook</a>
+<a href="#23-lessons-learned-session-evidence">23. Lessons learned (session evidence)</a>
+<a href="#24-glossary">24. Glossary</a>
+  </nav>
+  <main>
+    <h1 id='mt5-scalp-desk-complete-system-guide'>MT5 Scalp Desk — Complete System Guide</h1>
+
+<p><strong>Audience:</strong> operators, researchers, and future-you who need <em>everything</em> in one place: how the desk runs, how it learns, how it heals, how exits work, what is hard vs soft, and what is deliberately <em>not</em> live trading.</p>
+
+<p><strong>Companion docs (deeper math / agenda):</strong></p>
+
+<div class='table-wrap'><table>
+<tr><th>Doc</th><th>Focus</th></tr>
+<tr><td><a href="./DESK_SYSTEM_GUIDE.md"><code>DESK_SYSTEM_GUIDE.md</code></a></td><td>Earlier full capability overview</td></tr>
+<tr><td><a href="./PROBABILITIES_BEST_OF_BEST.md"><code>PROBABILITIES_BEST_OF_BEST.md</code></a></td><td>Calibration, selection, PBO</td></tr>
+<tr><td><a href="./LEARNING_META_LEARNING_MATH.md"><code>LEARNING_META_LEARNING_MATH.md</code></a></td><td>Hedge, Bayes, meta-η theory</td></tr>
+<tr><td><a href="./TRADING_STRATEGIES_FULL_MATH.md"><code>TRADING_STRATEGIES_FULL_MATH.md</code></a></td><td>Strategy math encyclopedia</td></tr>
+<tr><td><a href="./RESEARCH_IMPROVEMENT_AGENDA.md"><code>RESEARCH_IMPROVEMENT_AGENDA.md</code></a></td><td>Measurement / OOS backlog</td></tr>
+<tr><td><a href="./windows-local-run.md"><code>windows-local-run.md</code></a></td><td>Windows + MT5 sidecar ops</td></tr>
+<tr><td><strong>This file + HTML twin</strong></td><td>End-to-end narrative including <strong>heal / self-improve</strong></td></tr>
+</table></div>
+
+<p><strong>HTML twin:</strong> open <a href="./SYSTEM_COMPLETE_GUIDE.html"><code>SYSTEM_COMPLETE_GUIDE.html</code></a> in a browser for a navigable, styled copy of this guide.</p>
+
+<p><strong>Dashboard:</strong> http://127.0.0.1:8790/  </p>
+<p><strong>Config:</strong> <code>config/desk.toml</code>  </p>
+<p><strong>State:</strong> <code>%LOCALAPPDATA%\mt5-scalp-desk\</code></p>
+
+<hr/>
+
+<h2 id='table-of-contents'>Table of contents</h2>
+
+<ol><li><a href="#1-what-this-system-is-and-is-not">What this system is (and is not)</a></li><li><a href="#2-north-star--safety-invariants">North star &amp; safety invariants</a></li><li><a href="#3-architecture--crate-map">Architecture &amp; crate map</a></li><li><a href="#4-data-plane-ticks-sidecar-latency">Data plane: ticks, sidecar, latency</a></li><li><a href="#5-one-poll-cycle-step-by-step">One poll cycle, step by step</a></li><li><a href="#6-scanner--opportunities">Scanner &amp; opportunities</a></li><li><a href="#7-strategies--micro-horizon-mesh">Strategies &amp; micro-horizon mesh</a></li><li><a href="#8-adaptive-edge-gl-sizing">Adaptive edge (G/L sizing)</a></li><li><a href="#9-adaptivebrain--how-it-learns">AdaptiveBrain — how it learns</a></li><li><a href="#10-hard-vs-soft-authority-critical">Hard vs soft authority (critical)</a></li><li><a href="#11-ranking-best-of-best-challenger">Ranking, best-of-best, challenger</a></li><li><a href="#12-entry-gates-approve_entry">Entry gates (<code>approve_entry</code>)</a></li><li><a href="#13-risk-exposure-defense">Risk, exposure, defense</a></li><li><a href="#14-shadow-execution--exits">Shadow execution &amp; exits</a></li><li><a href="#15-would-have--regret-ope">Would-have / regret (OPE)</a></li><li><a href="#16-self-heal--self-improve">Self-heal &amp; self-improve</a></li><li><a href="#17-heartbeat-strategy">Heartbeat strategy</a></li><li><a href="#18-persistence-checkpoint-resume">Persistence, checkpoint, resume</a></li><li><a href="#19-dashboard--api">Dashboard &amp; API</a></li><li><a href="#20-research--offline-tools">Research &amp; offline tools</a></li><li><a href="#21-config-knobs-current-defaults">Config knobs (current defaults)</a></li><li><a href="#22-operational-runbook">Operational runbook</a></li><li><a href="#23-lessons-learned-session-evidence">Lessons learned (session evidence)</a></li><li><a href="#24-glossary">Glossary</a></li></ol>
+
+<hr/>
+
+<h2 id='1-what-this-system-is-and-is-not'>1. What this system is (and is not)</h2>
+
+<h3 id='is'>Is</h3>
+
+<p>A <strong>shadow-only multi-symbol scalp research desk</strong>:</p>
+
+<ul><li>Watches real (or synthetic) ticks.</li><li>Runs a <strong>named strategy roster</strong> plus a <strong>micro-horizon mesh</strong> (many short-horizon arms).</li><li>Ranks every proposal with a learning organism called <strong>AdaptiveBrain</strong>.</li><li>May open <strong>at most one</strong> hypothetical shadow position.</li><li>Manages exits with adaptive dollar targets, costs, fill realism, and path survival.</li><li>Learns from hard closes (Bayes authority) and soft phantoms (Hedge teaching only).</li><li><strong>Heals itself</strong> when stuck (meta-label freeze, death spirals, exit mismatch, calib rot).</li><li>Persists firehose archives + checkpoints for offline research.</li></ul>
+
+<h3 id='is-not'>Is not</h3>
+
+<ul><li>A live autotrader. <strong>No MT5 orders</strong> on the default path.</li><li>A guarantee of profit. Markets are non-stationary; edges decay.</li><li>A system where “soft equations learned” means “ready for live.” Soft count can explode while hard fills lose money.</li></ul>
+
+<hr/>
+
+<h2 id='2-north-star-safety-invariants'>2. North star &amp; safety invariants</h2>
+
+<ol><li>Get <strong>honest</strong> shadow fills (spread costs, miss-TP, latency, exposure).</li><li>Prove <strong>net</strong> expectancy out-of-sample after costs.</li><li>Only then discuss demo / tiny live — and even then <strong>I1 gates never unlock live by themselves</strong>.</li></ol>
+
+<p><strong>Invariants:</strong></p>
+
+<div class='table-wrap'><table>
+<tr><th>Rule</th><th>Why</th></tr>
+<tr><td><code>trading_mode = &quot;shadow&quot;</code> default</td><td>No broker I/O</td></tr>
+<tr><td>Live mode rejected at startup</td><td>Hard lock</td></tr>
+<tr><td>Sidecar has only <code>/health</code>, <code>/subscribe</code>, <code>/ticks</code></td><td>No order surface</td></tr>
+<tr><td>API has no place-order routes</td><td>Dashboard is read-only</td></tr>
+<tr><td>Max lot <code>0.01</code></td><td>Notional cap</td></tr>
+<tr><td>R ≥ 1</td><td>Never risk more than reward budget</td></tr>
+<tr><td>One open max</td><td>Concurrency deferred until OOS edge</td></tr>
+<tr><td>Soft ≠ hard</td><td>Phantoms cannot alone quarantine or open</td></tr>
+</table></div>
+
+<p>Idle is the default. Shadow capital moves only when near-sure <strong>entry gates</strong> clear.</p>
+
+<hr/>
+
+<h2 id='3-architecture-crate-map'>3. Architecture &amp; crate map</h2>
+
+<pre><code class='lang-'>MT5 (terminal logged in)
+   │
+   ▼
+Python sidecar :8765  ── /health /subscribe /ticks ──► SidecarFeed
+                                                      │
+StubFeed / ReplayFeed (TG_REPLAY) ────────────────────┤
+                                                      ▼
+                                               tg-engine (poll loop)
+                                                      │
+         ┌──────────────┬──────────────┬──────────────┼──────────────┐
+         ▼              ▼              ▼              ▼              ▼
+     tg-scanner    tg-strategy    tg-learn      tg-risk/exp     tg-exec
+     (opps)        + mesh         AdaptiveBrain  defense        ShadowExecution
+                                                      │
+                              ┌───────────────────────┼───────────────────────┐
+                              ▼                       ▼                       ▼
+                         tg-persist              checkpoint              tg-api :8790
+                         archive+SQLite          + runtime               dashboard</code></pre>
+
+<div class='table-wrap'><table>
+<tr><th>Crate</th><th>Role</th></tr>
+<tr><td><strong>tg-core</strong></td><td>Domain types, <code>DeskConfig</code>, adaptive edge math, costs, symbol specs</td></tr>
+<tr><td><strong>tg-feed</strong></td><td>Sidecar / stub / replay tick sources</td></tr>
+<tr><td><strong>tg-scanner</strong></td><td>Rel-spread + confidence opportunities; window mom + σ</td></tr>
+<tr><td><strong>tg-strategy</strong></td><td>Named roster + <code>MicroHorizonMesh</code></td></tr>
+<tr><td><strong>tg-learn</strong></td><td>AdaptiveBrain: Hedge, Bayes, meta-η, UCB, regime, Kelly, phantoms, <strong>heal</strong></td></tr>
+<tr><td><strong>tg-allocator</strong></td><td>Slot/size only — <strong>does not rank</strong></td></tr>
+<tr><td><strong>tg-risk</strong></td><td>R, lot, daily loss, exposure, defense/halt</td></tr>
+<tr><td><strong>tg-exec</strong></td><td>Shadow book, exits, costs, fill model, would-have tracks</td></tr>
+<tr><td><strong>tg-persist</strong></td><td>Lean SQLite + ZSTD archive streams</td></tr>
+<tr><td><strong>tg-api</strong></td><td>HTML dashboard + <code>/api/desk</code> + <code>/health</code></td></tr>
+<tr><td><strong>tg-engine</strong></td><td>Orchestrates the poll loop</td></tr>
+<tr><td><strong>bridge/python_sidecar</strong></td><td>MetaTrader5 tick bridge</td></tr>
+</table></div>
+
+<hr/>
+
+<h2 id='4-data-plane-ticks-sidecar-latency'>4. Data plane: ticks, sidecar, latency</h2>
+
+<h3 id='sidecar'>Sidecar</h3>
+
+<ul><li>Process: <code>bridge/python_sidecar/sidecar.py</code></li><li>Port: <code>127.0.0.1:8765</code></li><li>When MT5 is up: <code>&quot;mode&quot;:&quot;mt5&quot;,&quot;mt5_connected&quot;:true</code></li><li>Watchlist subscribed from <code>config/desk.toml</code> <code>[universe].symbols</code></li></ul>
+
+<h3 id='latency-freshness-important'>Latency / freshness (important)</h3>
+
+<p>Exchange timestamps can be <strong>ahead</strong> of local (broker clock) or one symbol can lag badly (historically <code>.DXA-</code> ~20+ minutes).</p>
+
+<p><strong>Policy (current engine):</strong></p>
+
+<ul><li>Compute lag per tick: <code>max(0, ts_local − ts_exch)</code>.</li><li>If lag ≤ <code>latency.max_lag_ms</code> (2500) <strong>or</strong> lag ≥ 1 hour (treat as clock skew), tick is <strong>fresh</strong>.</li><li><strong>Drop only stale symbols</strong> from the scanner snapshot.</li><li>Whole-feed idle <code>stale_feed</code> only if <em>every</em> tick fails freshness.</li></ul>
+
+<p>This fixed a bug where one lagged index symbol zeroed <strong>all</strong> opportunities.</p>
+
+<hr/>
+
+<h2 id='5-one-poll-cycle-step-by-step'>5. One poll cycle, step by step</h2>
+
+<p>Every cycle (~hundreds of ms depending on poll):</p>
+
+<ol><li><strong>Pull ticks</strong> from feed; optionally build M1 bars.</li><li><strong>Freshness filter</strong> — drop lagged symbols for scanning.</li><li><strong>Heal tick</strong> — <code>brain.tick_cycle</code>; may run <code>heal_and_improve</code>; push <code>ExitPolicyHints</code> into exec.</li><li><strong>Archive ticks</strong>; resolve phantoms / would-haves; manage open shadow vs ticks.</li><li><strong>Scan</strong> → <code>Opportunity[]</code> (or empty → idle <code>no scanner opportunities</code>).</li><li><strong>Strategies + mesh</strong> emit <code>Signal[]</code> on each opp.</li><li><strong>Rank</strong> via AdaptiveBrain → scored list; optional challenger explore.</li><li><strong>Best-of-best</strong> — ladder fills free slots under diversity caps; exceptional switch when full.</li><li><strong><code>approve_entry</code></strong> — near-sure gates (see §12).</li><li><strong>Risk / exposure / defense</strong> — lot, R, daily loss, metals/FX/DXY, score bump.</li><li><strong>Shadow open</strong> (if all clear) or <strong>note_idle_skip</strong> with reason.</li><li><strong>Learn</strong> — batch soft phantoms; hard learn on close.</li><li><strong>Publish</strong> snapshot to dashboard; periodically save checkpoint + runtime.</li></ol>
+
+<p>Funnel telemetry on the UI:  </p>
+<p><code>opps → strategy emits · mesh emits → signals → ranked · idle: &lt;reason&gt;</code></p>
+
+<hr/>
+
+<h2 id='6-scanner-opportunities'>6. Scanner &amp; opportunities</h2>
+
+<p><code>ConfidenceScanner::scan_stateful</code>:</p>
+
+<ul><li>Relative spread vs a ceiling derived from <code>min_reward_to_spread</code>.</li><li>Poll-to-poll momentum and <strong>~8s window momentum</strong> (<code>momentum_secs</code>).</li><li>Optional <code>sigma_per_sec</code> from the mid ring (never invents quiet σ).</li><li>Confidence ≈ <code>0.52 + 0.40×spread_score + mom_boost</code>.</li><li>Rejects if confidence <code>&lt; scalp.min_confidence</code> (0.65).</li></ul>
+
+<p>Strategies and ranking prefer <strong>window mom</strong> over fragile ~500ms poll deltas (A1 anti-overfit).</p>
+
+<hr/>
+
+<h2 id='7-strategies-micro-horizon-mesh'>7. Strategies &amp; micro-horizon mesh</h2>
+
+<h3 id='named-roster-examples'>Named roster (examples)</h3>
+
+<div class='table-wrap'><table>
+<tr><th>Arm</th><th>Intent</th></tr>
+<tr><td><code>impulse-m1</code></td><td>Follow short thrust</td></tr>
+<tr><td><code>mean-revert-scalp</code></td><td>Fade extension</td></tr>
+<tr><td><code>micro-breakout</code></td><td>Tight spread + mom spike</td></tr>
+<tr><td><code>metal-pulse</code></td><td>Metals pulse</td></tr>
+<tr><td><code>twin-tick</code></td><td>Twin directional ticks</td></tr>
+<tr><td><code>heartbeat</code></td><td>Proper high/low vs personal average beat (§17)</td></tr>
+<tr><td><code>vol-squeeze</code>, <code>range-fade</code>, <code>session-drift</code>, …</td><td>Family specialists</td></tr>
+</table></div>
+
+<h3 id='micro-horizon-mesh'>Micro-horizon mesh</h3>
+
+<p>When <code>brain.micro_horizons_enable = true</code>:</p>
+
+<ul><li>Families: <code>mh-impulse</code>, <code>mh-fade</code>, <code>mh-breakout</code>, <code>mh-squeeze</code>, <code>mh-burst</code>, <code>mh-twin</code></li><li>Horizons (current config): <strong><code>30, 45, 60, 90, 120, 180</code> seconds</strong></li><li>Sub-30s horizons were <strong>removed</strong> after hard blotter showed cost &gt; edge on <code>@5/@10/@15</code></li><li>Code still <strong>demotes</strong> any re-enabled <code>&lt;30s</code> arm in ranking (<code>×0.55</code>)</li></ul>
+
+<p>Arms look like <code>mh-fade@90s</code>. Mesh uses σ-adaptive mom floors: quiet tape relaxes toward <code>0.6×</code> base; noisy tape tightens to <code>1.8×</code>; flat tape emits <strong>0</strong>.</p>
+
+<hr/>
+
+<h2 id='8-adaptive-edge-gl-sizing'>8. Adaptive edge (G/L sizing)</h2>
+
+<p>Fixed <code>$2</code> is <strong>legacy fallback</strong> only (<code>scalp.target_*</code> when adaptive edge off).</p>
+
+<p>With <code>[adaptive_edge] enabled</code>:</p>
+
+<div class='table-wrap'><table>
+<tr><th>Symbol</th><th>Meaning</th></tr>
+<tr><td><strong>L</strong></td><td>Risk dollars from cost cover × noise σ × equity % — clamped</td></tr>
+<tr><td><strong>G</strong></td><td>Reward = <code>L × R</code>, R in <code>[reward_risk_base, reward_risk_max]</code></td></tr>
+<tr><td><strong>Geometry</strong></td><td>SL/TP pads from dollar budgets via symbol tick value</td></tr>
+<tr><td><strong>Soft bank</strong></td><td>Early bank near <code>soft_bank_frac × G</code></td></tr>
+<tr><td><strong>Scale-out</strong></td><td>Optional ~½ at <code>scale_out_frac × G</code></td></tr>
+<tr><td><strong>Expand</strong></td><td>High path survival can extend TP so winners aren’t clipped at a fixed dollar</td></tr>
+</table></div>
+
+<hr/>
+
+<h2 id='9-adaptivebrain-how-it-learns'>9. AdaptiveBrain — how it learns</h2>
+
+<p>The brain is a <strong>multiplicative-weights / Hedge organism</strong> with Bayesian win-rate cells, calibration tracking, and meta learning-rate control.</p>
+
+<h3 id='cell-hierarchy'>Cell hierarchy</h3>
+
+<ul><li><strong>Global</strong> ledger</li><li><strong>Strategy</strong> cells (<code>impulse-m1</code>, <code>mh-impulse@30s</code>, …)</li><li><strong>Symbol</strong> cells (<code>EURUSD</code>, …)</li><li><strong>Pair</strong> cells (<code>strategy|symbol</code>)</li></ul>
+
+<p>Micro-horizon arms also blend <strong>family</strong> keys (<code>mh-impulse@30s</code> → family <code>mh-impulse</code>) so strength transfers across horizons.</p>
+
+<h3 id='what-updates-on-a-hard-close-observe-close'>What updates on a hard close (<code>observe_close</code>)</h3>
+
+<ol><li>Increment <code>hard_fills</code>.</li><li>Use <strong>net</strong> PnL when costs are charged.</li><li>Update strategy / symbol / pair cells: trades, wins, EWMA PnL/EV, Hedge weight, Brier, high-conf loss streak.</li><li>Update global ledger.</li><li>Update <strong>confidence-bucket</strong> hits/trials (<strong>hard only</strong>).</li><li>Adapt <strong>meta-η</strong> (faster when surprise high).</li><li>Push a <code>HardCloseFact</code> into heal’s rolling window; may trigger heal on large losses.</li></ol>
+
+<h3 id='soft-phantom-learning'>Soft / phantom learning</h3>
+
+<ul><li>Proposals that don’t open are tracked as <strong>phantoms</strong> and resolved against future tape.</li><li>Soft batch learning runs every cycle on the mesh firehose.</li><li>Soft strength is <strong>damped</strong> while <code>hard_fills &lt; soft_damp_when_hard_below</code> (currently <strong>40</strong>).</li><li>Soft outcomes update Hedge teaching paths but <strong>must not</strong> move hard calibration / meta-label buckets / quarantine alone.</li></ul>
+
+<h3 id='meta-η'>Meta-η</h3>
+
+<ul><li>Floor / ceiling / base from config (<code>meta_eta_*</code>).</li><li>Bumps up when high-confidence losses or surprise occur.</li><li>Anneals toward base when calibration is stable.</li><li>Heal can <strong>pull η toward base</strong> when calib is rotten.</li></ul>
+
+<h3 id='regime'>Regime</h3>
+
+<p>Quiet / trend / chop (when <code>regime_enable</code>) reweights momentum vs mean-revert families.</p>
+
+<h3 id='fractional-kelly'>Fractional Kelly</h3>
+
+<p>Produces a <strong>size hint</strong> ≤ 1; lot still capped at <code>0.01</code>.</p>
+
+<hr/>
+
+<h2 id='10-hard-vs-soft-authority-critical'>10. Hard vs soft authority (critical)</h2>
+
+<div class='table-wrap'><table>
+<tr><th>Authority</th><th>Source</th><th>May do</th><th>Must not do alone</th></tr>
+<tr><td><strong>Hard</strong></td><td>Shadow closes (net PnL)</td><td>Bayes trades/wins, hard Brier, hard calib_err, meta-label buckets, heal quarantines</td><td>—</td></tr>
+<tr><td><strong>Soft</strong></td><td>Phantoms, would-have regret, soft batch</td><td>Teach Hedge weights (when not soft-cold)</td><td>Open the door; freeze meta-label; ECE quarantine</td></tr>
+</table></div>
+
+<p><strong>Soft-poison incident (historical):</strong> phantoms once incremented meta-label confidence buckets → ~50k “trials” at conf≈0.9 with terrible hit rate → permanent refuse. <strong>Fix:</strong> conf buckets are hard-only; restore auto-resets if trials dwarf hard fills.</p>
+
+<p><strong>Soft / hard ratio</strong> on the dashboard is a health metric: huge soft with tiny hard = cosplay, not edge.</p>
+
+<hr/>
+
+<h2 id='11-ranking-best-of-best-challenger'>11. Ranking, best-of-best, challenger</h2>
+
+<p><code>rank_signals</code> builds a learned score from:</p>
+
+<ul><li>Confidence, speed (est secs), EV, cell EV</li><li>Hedge weight, calibration trust <code>(1 − γ·Brier)</code></li><li>Regime family multiplier</li><li>Tape agreement / streak terms</li><li>UCB explore bonus (only after <code>min_hard_trades_for_rank</code> hard samples on that pair)</li><li>Demotions: HC loss streak, sub-30s mesh, scrape-only arms, weak symbols</li><li>Soft-cold boost for <strong>named roster</strong> vs mesh firehose</li></ul>
+
+<p><strong>Undersampled arms</strong> (<code>plays &lt; min_hard_trades_for_rank</code>, currently <strong>12</strong>): stay near-neutral — no learned edge pull, no UCB.</p>
+
+<p><strong>Best-of-best:</strong> only the top scored arm is considered for open (when <code>pick_best_of_best</code>).</p>
+
+<p><strong>Challenger explore:</strong> with small probability, force an under-weighted arm that already has min hard samples to the front (<code>challenger_explore_frac</code>).</p>
+
+<p><strong>Exceptional switch:</strong> if already open, a challenger can flatten+replace only if it clears very high confidence / survive / score / EV bars.</p>
+
+<hr/>
+
+<h2 id='12-entry-gates-approve-entry'>12. Entry gates (<code>approve_entry</code>)</h2>
+
+<p>All must clear (summary):</p>
+
+<div class='table-wrap'><table>
+<tr><th>Gate</th><th>Current idea</th></tr>
+<tr><td>Confidence</td><td>≥ <code>entry_min_confidence</code> (0.80)</td></tr>
+<tr><td>Calibrated p̂</td><td>≥ <code>entry_min_calibrated_p</code> (0.56)</td></tr>
+<tr><td>EV USD</td><td>≥ <code>entry_min_ev_usd</code> (0.40)</td></tr>
+<tr><td>Learned score</td><td>≥ <code>entry_min_score</code> + defense bump (0.40 + …)</td></tr>
+<tr><td>Cell Brier</td><td>≤ <code>entry_max_brier</code></td></tr>
+<tr><td>Hard calib quarantine</td><td>After ≥4 hard trades, \</td><td>p̂−y\</td><td>EWMA ≤ max</td></tr>
+<tr><td>HC loss streak</td><td>≤ configured max</td></tr>
+<tr><td>Uncertain-p width</td><td>After 1–11 fills, CI width must not explode</td></tr>
+<tr><td><strong>Meta-label</strong></td><td>Conf bucket hit rate; only after ≥ <code>meta_label_min_trials</code> (<strong>12</strong>) hard trials in that bucket <strong>and</strong> global hard fills ≥ that</td></tr>
+<tr><td>Disabled / heal quarantine</td><td>Config <code>disabled_arms</code> or dynamic <code>sym:</code> / arm quarantine</td></tr>
+<tr><td>Tape family rules</td><td>Mom/favor readiness for strategy family</td></tr>
+</table></div>
+
+<p>Idle reasons are bucketed (<code>confidence</code>, <code>meta_label</code>, <code>quiet_tape</code>, <code>ev_gate</code>, …) for the funnel histogram.</p>
+
+<p>Raised EV / p̂ floors after post-heal evidence: many opens were <strong>cost scrapes</strong> that died at stale with ~0 OPE regret.</p>
+
+<hr/>
+
+<h2 id='13-risk-exposure-defense'>13. Risk, exposure, defense</h2>
+
+<div class='table-wrap'><table>
+<tr><th>Layer</th><th>Behavior</th></tr>
+<tr><td>DeskRisk</td><td>R≥1, lot≤0.01, per-trade equity %, daily loss %, kill flatten flag</td></tr>
+<tr><td>Exposure</td><td>Max metals, max correlated FX, block DXY-vs-FX</td></tr>
+<tr><td>Defense</td><td>After loss streak / DD%: raise entry score floor; deeper DD → halt</td></tr>
+<tr><td>Resume</td><td>Boot resets <strong>today</strong> PnL counters so prior session DD cannot false-trip daily loss</td></tr>
+</table></div>
+
+<p>Defense streak threshold was loosened (3→5) so thin shadow samples don’t lock the desk before any edge can print.</p>
+
+<hr/>
+
+<h2 id='14-shadow-execution-exits'>14. Shadow execution &amp; exits</h2>
+
+<p><code>ShadowExecution</code> never talks to MT5. It:</p>
+
+<ol><li>Opens a shadow intent with adaptive G/L geometry.</li><li>Marks unrealized vs ticks; tracks peak, survive probability (mom + path-vol blend).</li><li>Applies exit policy (priority sketch):</li></ol>
+
+<div class='table-wrap'><table>
+<tr><th>Exit</th><th>When</th></tr>
+<tr><td><strong>prob_bank</strong></td><td>Green scrap + edge dead (low survive)</td></tr>
+<tr><td><strong>giveback_bank</strong></td><td>Had peak, gave back, survive weak</td></tr>
+<tr><td><strong>soft_tp</strong></td><td>Near soft_bank fraction of G + survive softens</td></tr>
+<tr><td><strong>scale_out</strong></td><td>Bank ~½ at scale fraction; runner stays</td></tr>
+<tr><td><strong>cost_scrap</strong></td><td>After min hold, \</td><td>uPnL\</td><td>&lt; round-trip cost, survive low — free slot early</td></tr>
+<tr><td><strong>stale_exit</strong></td><td>Held ≥ heal <code>stale_floor_secs</code> (and horizon-aware floor), near flat, survive <code>&lt; stale_survive_max</code></td></tr>
+<tr><td><strong>cut_loss</strong></td><td>Red past noise floor + time + collapsed odds (metals use heal <code>metal_cut_wait</code> / <code>metal_noise_floor</code>)</td></tr>
+<tr><td><strong>stop_loss / take_profit / time_stop</strong></td><td>Geometry / max hold</td></tr>
+</table></div>
+
+<p>Exit floors for stale/cut are <strong>brain-owned</strong> via <code>ExitPolicyHints</code> pushed every cycle from heal state.</p>
+
+<p>Fill model: TP may miss by N ticks; widen-spread can reject opens.</p>
+
+<hr/>
+
+<h2 id='15-would-have-regret-ope'>15. Would-have / regret (OPE)</h2>
+
+<p>After an early close, the desk keeps tracking original SL/TP:</p>
+
+<ul><li><code>would_have_pnl</code>, <code>would_have_status</code> (<code>would_tp</code>, <code>would_sl</code>, <code>would_time</code>, <code>tracking</code>, …)</li><li><code>regret_usd</code> ≈ would − actual (positive ⇒ holding was better)</li></ul>
+
+<p>Used as <strong>offline OPE labels</strong> and soft teaching. <strong>Do not</strong> let soft regret drive hard ranking authority.</p>
+
+<p>Research report tallies <code>early_cut_cost</code> and <code>would_better</code> rates — this drove stale-floor and cost_scrap policy.</p>
+
+<hr/>
+
+<h2 id='16-self-heal-self-improve'>16. Self-heal &amp; self-improve</h2>
+
+<p>Implemented in <code>tg-learn</code> (<code>heal.rs</code> + <code>AdaptiveBrain::heal_and_improve</code>).</p>
+
+<h3 id='when-it-runs'>When it runs</h3>
+
+<ul><li>Every ~40 cycles from <code>tick_cycle</code>.</li><li>When <code>meta_refuse_streak</code> ≥ 60.</li><li>On painful hard closes (PnL ≤ −$2, forced).</li><li>On warm-start / blotter seed (<code>seed_hard_closes_from_trades</code>).</li></ul>
+
+<h3 id='what-it-detects-does'>What it detects &amp; does</h3>
+
+<div class='table-wrap'><table>
+<tr><th>Symptom</th><th>Action</th></tr>
+<tr><td>Meta-label freeze (failing high-conf bucket + refuse streak)</td><td>Decay / reset that conf bucket so desk can re-learn</td></tr>
+<tr><td>Calib rot (<code>ewma_calib_err</code> high)</td><td>Pull calib/Brier/η toward priors (<strong>only if change is meaningful</strong> — no spam)</td></tr>
+<tr><td>Symbol death spiral (n≥3 &amp; sum≤−3) or scrape bleed (n≥6 &amp; avg≤−0.08)</td><td>Quarantine <code>sym:SYMBOL</code> for ~1.5–2.5k cycles</td></tr>
+<tr><td>Arm death / scrape</td><td>Quarantine arm name (no re-spam if already quarantined)</td></tr>
+<tr><td>High-regret stale cluster</td><td>Raise <code>stale_floor_secs</code> (cap ~300)</td></tr>
+<tr><td>Low-regret stale scrapes</td><td><strong>Lower</strong> stale floor toward 150 (<code>stale_floor_scrape_cut</code>)</td></tr>
+<tr><td>Metal cut pain</td><td>Raise metal cut wait / noise floor (only if knobs move)</td></tr>
+<tr><td>Recent expectancy recovering</td><td>Gently relax stale floor</td></tr>
+</table></div>
+
+<p>Heal events persist inside <code>brain_checkpoint.json</code> → <code>heal</code> object (<code>quarantine_until</code>, <code>exit_hints</code>, <code>last_events</code>, <code>recent</code>, <code>heal_count</code>).</p>
+
+<h3 id='design-rule'>Design rule</h3>
+
+<p>Heal must <strong>not</strong> spam no-op events (e.g. <code>metal_cut_soften 60→60</code>). Actions only count when state actually changes.</p>
+
+<hr/>
+
+<h2 id='17-heartbeat-strategy'>17. Heartbeat strategy</h2>
+
+<p><code>heartbeat</code> is a <strong>named strategy</strong>, not a governor.</p>
+
+<p>Metaphor:</p>
+
+<ul><li>Every symbol has a personal <strong>average beat</strong> (EWMA step size).</li><li>Near the average → living pulse, <strong>no trade</strong> (not “flat idle”).</li><li><strong>Proper high</strong> vs baseline → fade against the overshoot.</li><li><strong>Proper low</strong> vs baseline → restore with direction.</li></ul>
+
+<p>It competes in best-of-best like any other arm. Soft phantoms may resolve for heartbeat often; hard opens still need gates.</p>
+
+<hr/>
+
+<h2 id='18-persistence-checkpoint-resume'>18. Persistence, checkpoint, resume</h2>
+
+<h3 id='paths-localappdatamt5-scalp-desk'>Paths (<code>%LOCALAPPDATA%\mt5-scalp-desk\</code>)</h3>
+
+<div class='table-wrap'><table>
+<tr><th>Path</th><th>Contents</th></tr>
+<tr><td><code>brain_checkpoint.json</code></td><td>Cells, conf buckets, soft/hard counts, <strong>heal state</strong>, phantoms</td></tr>
+<tr><td><code>runtime_state.json</code></td><td>Open shadow, closed blotter slice, would-haves, realized PnL</td></tr>
+<tr><td><code>archive/{ticks,signals,trades}/</code></td><td>ZSTD parts — research firehose</td></tr>
+<tr><td><code>desk_lean.sqlite3</code></td><td>Rare rows (intents, equity snaps, kill events)</td></tr>
+<tr><td><code>engine.log</code> / <code>sidecar.log</code></td><td>Process logs</td></tr>
+<tr><td><code>alerts.log</code></td><td>Optional alerts</td></tr>
+</table></div>
+
+<h3 id='resume-behavior'>Resume behavior</h3>
+
+<ol><li>Restore brain checkpoint (warm).</li><li>Restore runtime blotter / open.</li><li>Seed heal recent from closed trades → may quarantine / retune exits immediately.</li><li>Continue learning; soft≠hard rules still apply.</li></ol>
+
+<p>P&amp;L scoreboard can be reset by clearing <code>runtime_state</code> closed/realized while keeping the brain (ops choice).</p>
+
+<hr/>
+
+<h2 id='19-dashboard-api'>19. Dashboard &amp; API</h2>
+
+<div class='table-wrap'><table>
+<tr><th>Route</th><th>Purpose</th></tr>
+<tr><td><code>GET /</code> or <code>/dashboard</code></td><td>HTML UI (polls every 500ms)</td></tr>
+<tr><td><code>GET /api/desk</code></td><td>Full live snapshot JSON</td></tr>
+<tr><td><code>GET /health</code></td><td>Liveness</td></tr>
+<tr><td><code>GET /status</code></td><td>Compact status</td></tr>
+</table></div>
+
+<p><strong>No order endpoints.</strong></p>
+
+<p>UI shows: P/L, race ladder, open manage, ticks, organism (WR, η, Brier, soft/hard eqs), funnel + idle hist, blotter vs would-have, proposal journal, archive footer, defense, lag.</p>
+
+<p><strong>Note:</strong> If P/L stays <code>$0</code> while cycle/race/ticks move, the desk is alive but <strong>flat</strong> (gates refusing opens). That is expected under selective entry — not a frozen UI.</p>
+
+<hr/>
+
+<h2 id='20-research-offline-tools'>20. Research &amp; offline tools</h2>
+
+<pre><code class='lang-powershell'>$arch = &quot;$env:LOCALAPPDATA\mt5-scalp-desk\archive&quot;
+
+cargo run -p tg-persist --example research_report -- $arch
+cargo run -p tg-persist --example walk_forward -- $arch
+cargo run -p tg-persist --example offline_brain_wf -- $arch
+# Promote only after PASS: .\tools\run_offline_brain_wf.ps1 -Promote
+
+cargo run -p tg-persist --example ranking_ablation -- $arch
+cargo run -p tg-persist --example mom_floor_report -- $arch
+cargo run -p tg-persist --example exit_search -- $arch
+cargo run -p tg-persist --example counterfactual_ope -- $arch</code></pre>
+
+<p><strong>I1 pre-live gate</strong> (<code>research_report</code>): needs enough hard fills, <strong>sum net &gt; 0</strong>, bounded DD, non-catastrophic WR, ECE not terrible. Soft-eq cosplay cannot PASS. Passing never unlocks live mode by itself.</p>
+
+<hr/>
+
+<h2 id='21-config-knobs-current-defaults'>21. Config knobs (current defaults)</h2>
+
+<p>See <code>config/desk.toml</code> for the source of truth. Snapshot of important <code>[brain]</code> / <code>[defense]</code> / mesh choices:</p>
+
+<div class='table-wrap'><table>
+<tr><th>Knob</th><th>Approx value</th><th>Intent</th></tr>
+<tr><td><code>micro_horizons_secs</code></td><td>30…180</td><td>Skip sub-30s scrapers</td></tr>
+<tr><td><code>entry_min_confidence</code></td><td>0.80</td><td>Near-sure</td></tr>
+<tr><td><code>entry_min_calibrated_p</code></td><td>0.56</td><td>Avoid weak p̂ opens</td></tr>
+<tr><td><code>entry_min_ev_usd</code></td><td>0.40</td><td>Cover cost scrapes</td></tr>
+<tr><td><code>soft_damp_when_hard_below</code></td><td>40</td><td>Soft cold until hard sample</td></tr>
+<tr><td><code>min_hard_trades_for_rank</code></td><td>12</td><td>Neutral ranking until hard n</td></tr>
+<tr><td><code>meta_label_min_trials</code></td><td>12</td><td>Don’t freeze on n=4</td></tr>
+<tr><td><code>loss_streak_defense</code></td><td>5</td><td>Less hair-trigger defense</td></tr>
+</table></div>
+
+<hr/>
+
+<h2 id='22-operational-runbook'>22. Operational runbook</h2>
+
+<h3 id='start-windows-mt5'>Start (Windows + MT5)</h3>
+
+<pre><code class='lang-powershell'># A — sidecar
+cd bridge\python_sidecar
+python sidecar.py
+# expect http://127.0.0.1:8765/health → mt5_connected true
+
+# B — engine (detached; quote paths with spaces)
+$root = &quot;…\mt5-scalp-desk&quot;
+Start-Process &quot;$root\target\release\tg-engine.exe&quot; `
+  -ArgumentList &quot;`&quot;$root\config\desk.toml`&quot;&quot; `
+  -WorkingDirectory $root `
+  -RedirectStandardOutput &quot;$env:LOCALAPPDATA\mt5-scalp-desk\engine.log&quot; `
+  -RedirectStandardError &quot;$env:LOCALAPPDATA\mt5-scalp-desk\engine.log.err&quot; `
+  -WindowStyle Hidden</code></pre>
+
+<p>Dashboard: http://127.0.0.1:8790/</p>
+
+<h3 id='stub-weekend-proof'>Stub / weekend proof</h3>
+
+<pre><code class='lang-powershell'>$env:TG_REPLAY=&quot;1&quot;; $env:TG_CYCLES=&quot;40&quot;; $env:TG_API_OPTIONAL=&quot;1&quot;
+cargo run -p tg-engine -- config/desk.toml</code></pre>
+
+<h3 id='common-idle-meanings'>Common idle meanings</h3>
+
+<div class='table-wrap'><table>
+<tr><th>Idle text</th><th>Meaning</th></tr>
+<tr><td><code>no scanner opportunities</code></td><td>No ticks or all failed scanner confidence / freshness</td></tr>
+<tr><td><code>quiet tape / mom floor</code></td><td>Opps exist but strategies/mesh emit 0</td></tr>
+<tr><td><code>entry_p … &lt; min</code></td><td>Calibrated p̂ gate</td></tr>
+<tr><td><code>meta-label refuse</code></td><td>High-conf bucket empirically failing (heal should unstick)</td></tr>
+<tr><td><code>symbol quarantined (heal)</code></td><td>Self-heal blocked that symbol</td></tr>
+<tr><td><code>tape not ready</code></td><td>Family mom/favor not aligned</td></tr>
+</table></div>
+
+<hr/>
+
+<h2 id='23-lessons-learned-session-evidence'>23. Lessons learned (session evidence)</h2>
+
+<p>These are <strong>empirical</strong> lessons that shaped the current code — not eternal truths.</p>
+
+<ol><li><strong>Soft can cosplay authority</strong> — meta-label must be hard-only.</li><li><strong>Sub-30s mesh</strong> burned hard sample (spread costs dominate).</li><li><strong>Stale @ mesh ETA (~75s)</strong> cut before TP; later <strong>stale @ 280s with ~0 regret</strong> meant cost scrapes — free earlier (<code>cost_scrap</code> / scrape_cut) and raise entry EV.</li><li><strong>Metals cut_loss</strong> (−$2–$3) → quarantine XAU/XAG + soften metal cut floors via heal.</li><li><strong>One lagged symbol</strong> (<code>.DXA-</code>) used to wipe the whole opp set — now per-symbol freshness.</li><li><strong>Heal spam</strong> at knob caps wasted log noise — only act on real changes.</li><li><strong>Dashboard “not moving”</strong> often means P/L flat while cycle/race update — selective idle, not a dead API.</li></ol>
+
+<p>Until multi-day OOS <strong>net</strong> expectancy is positive under I1 discipline, this remains a <strong>learning lab with an honest shadow blotter</strong>, not a money printer.</p>
+
+<hr/>
+
+<h2 id='24-glossary'>24. Glossary</h2>
+
+<div class='table-wrap'><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><strong>Arm</strong></td><td>A strategy name, often <code>family@horizon</code></td></tr>
+<tr><td><strong>Hard fill</strong></td><td>Closed shadow trade used for Bayes / quarantine</td></tr>
+<tr><td><strong>Soft / phantom</strong></td><td>What-if proposal never opened (or soft regret)</td></tr>
+<tr><td><strong>Hedge</strong></td><td>Multiplicative weights update on experts/cells</td></tr>
+<tr><td><strong>Meta-η</strong></td><td>Adaptive learning rate</td></tr>
+<tr><td><strong>p̂</strong></td><td>Calibrated survival / win probability</td></tr>
+<tr><td><strong>Brier</strong></td><td>Calibration score \((p−y)^2\)</td></tr>
+<tr><td><strong>UCB</strong></td><td>Upper confidence bound exploration bonus</td></tr>
+<tr><td><strong>OPE</strong></td><td>Off-policy evaluation (would-have / regret)</td></tr>
+<tr><td><strong>I1</strong></td><td>Pre-live research gate (never auto-enables live)</td></tr>
+<tr><td><strong>Heal</strong></td><td>Closed-loop self-correct from hard evidence</td></tr>
+<tr><td><strong>Cost scrap</strong></td><td>Exit when flat vs round-trip cost after min hold</td></tr>
+</table></div>
+
+<hr/>
+
+<p><em>Document version: reflects the tree including AdaptiveBrain heal/self-improve, hard-only meta-label, cost_scrap exits, per-symbol latency filtering, raised entry EV gates, and mesh horizons ≥30s. Update this file when major behavior ships.</em></p>
+
+<p><strong>Also available as:</strong> <a href="./SYSTEM_COMPLETE_GUIDE.html"><code>SYSTEM_COMPLETE_GUIDE.html</code></a></p>
+    <div class="footer">
+      Generated from SYSTEM_COMPLETE_GUIDE.md · Shadow-only · No MT5 orders ·
+      <a href="SYSTEM_COMPLETE_GUIDE.md">Markdown source</a>
+    </div>
+  </main>
+</div>
+</body>
+</html>

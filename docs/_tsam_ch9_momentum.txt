@@ -1,0 +1,1416 @@
+369
+C HAPTER 9
+T
+he study of momentum and oscillators is the analysis of price changes rather than 
+price levels. Among technicians, momentum establishes the speed of price move-
+ment and the rate of ascent or descent. Anal ysts use momentum interchangeably 
+with slope, the angle of inclination of price movement usually found with a simple least 
+squares regression (Figure 9.1). In mathematics it is also the fi rst difference, the differ-
+ence between today’s price and the previous day. Momentum is often considered usin g
+terms of Newton’s Law, which can be restated loosely as once started , prices tend to 
+remain in motion in more-or-less the same direction.
+Indicators of change, such as momentum and oscillators, are used as leading indica-
+tors of price direction. They can identify when the current trend is no lon ger maintain-
+ing its same level of strength; that is, they show when an upwards move is decelerating. 
+Prices are risin g, but at a s lower rate. This gives traders an opportunity to begin liqui-
+dating their open trend trades before prices actually reverse. As the time period for the 
+momentum calculation shortens, this indicator becomes more sensitive to small changes 
+in price. It is often used in a  countertrend, a or mean reversion r strategy. The change in 
+momentum, also called rate of change, acceleration, or second difference, is even more 
+sensitive and anticipates change sooner.
+Before beginning a discussion of various momentum ca lculations, a brief comment 
+on terminology is necessary to understand how various techniques are grouped together.
+The use of a single price, such as Microsoft at $25.50 or gold at $1400, has no direction
+or movement implied. We are simply relating a price level and not indicating that prices 
+are going up or down.
+Next, we describe the speed at which prices are rising or falling. To know the speed,
+it is not enough to say that the S&P rose 3 points; you must specify the time interval over 
+which this happened— “the S&P rose 3 points in 1 hour. ” When you say that you drove
+your car at 60, you really imply that you were going 60 miles per hour, or 60 kilometers 
+per hour. This description of speed, or distance covered over time, is the same infor -
+mation that is given by a sing le momentum va lue. Then, if the daily momentum o f the 
+NASDAQ 100 is +10, it is rising at the rate of 10 points per day.
+Momentum and
+Oscillators
+c09.indd   369c09.indd   369 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+370 TRADING SYSTEMS AND METHODS
+p2'
+p1
+p0
+n Daysn
+m
+om
+e
+n
+t
+u
+m
+ =
+ p
+/
+p
+p
+ n
+ o
+r
+ p
+'
+/
+n
+a
+'
+a
+FIGURE 9.1  Geometric representation of momentum.
+1 Be careful about terminology. Many books and software use rate of change (ROC) interchange-
+ably with momentum, the change in price over n days, rather than the change in momentum. Also,
+momentum indicators can also be used for mean reversion and may be called oscillators because
+their values swing from positive to negative.
+Having made a point of saying that momentum is change over time, which it is, the 
+“industry” usesmomentum to mean price change with the time implied (and often not 
+even given) where speed is always the price change divided by the time interval. The
+same interpretation will be used here. The term rate o f change (ROC) will also be used 
+to describe acceleration, an increase or decrease in the speed; when the rate of change is 
+zero, we are talking about speed and momentum.1
+You will see in this chapter that acceleration is more sensitive than speed. We will 
+begin with the least sensitive in dicator, momentum, increase to acce leration, and then
+address the variations an d applications, including divergence, the most popu lar use o f 
+momentum indicators.
+MOMENTUM
+Momentum is t he difference between two prices ta ken over a fi xed interval. It is an-
+other word for speedr , the distance covered over time; however, everyone uses it to mean 
+change. For example, today’s 5-day momentum value M would be the difference between M
+today’s price pt and the price fi  ve days ago:
+5-day momentum, M = pt − pt–5
+Using notation familiar to many programmers:
+5-day momentum = price − price[5]
+c09.indd   370c09.indd   370 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Momentum and Oscillators 371
+or
+n-day momentum = price − price[n]
+where the notation [n] refers to the price n days ago.
+The momentum va lue MtMM  increases as t he change in price increases over t he same 
+5-day period. Figure 9.1 shows how the momentum changes as the price increases over 
+the same time period. Over n days, the price moves fromp0 to p1. It forms anglea and has 
+a momentum of p1 – p0. If prices had increased to point p2, then the momentum would
+have been greater, and the angle a ′ would have been larger. For example, if the 5-day 
+change in price is an increase of 100, then the momentum is simply 100, but the speed 
+is 1
+00/5 = 20. If prices increase by 100 points over a 10-day time interval, the momentum 
+would still be 100, but the speed, or slope, would be 100/10 = 10. When calculating mo-
+mentum, the interval of the calculation must a lways be stated. To avoid confusion, we
+state that the 5-day momentum is 20 and the 10-day momentum is 10.
+Today’s 5-day momentum, which we will now show as M(5)t can range in value from 
+the maximum upwards move to the maximum downwards move that the price can make 
+in fi ve days; the momentum is zero i f prices are unc hanged after fi ve days. For stocks, 
+there is no actua l limit on t he maximum price range over any time interva l. In cases 
+such as Enron, prices could collapse to zero in short order. From a practical view, most 
+stocks and futures markets have a history of volatility that relates to t heir price level. 
+The higher the price, the greater the price moves. As the price of gold rose to $1000 per 
+ounce, the 5-day momentum could have been as high as $100 per ounce ( $20 per day). 
+When it was at $250 and investors lost interest, it may have shown a $1 per ounce change 
+over fi ve days.
+Momentum is not volatilit y. Gold can move from $1200 to $1250 in two da ys then
+back to $1200 over the next three days and the momentum would be zero but the volatil-
+ity would be high.
+Figure 9.2 shows a typical pattern of momentum. Smooth prices are used to make the
+relationship between price change and momentum clear. During the fi  rst 15-day cycle, 
+prices rise steadily, peaking on day 9. As prices rise at a slower rate during days 5 through 
+9 the momentum declines but remains above zero. As long as the 5-day momentum is 
+greater than zero, prices are rising. The highest momentum value occurs on day 3 when
+prices have the largest positive price change.
+On day 10 the momentum value is zero. Looking at the price chart, this occurs when 
+the 5-day change in price is zero. The lowest momentum value occurs on day 1 6 when 
+the prices have declined the most. After prices reach their lowest point and begin up, the 
+momentum is negative but rising.
+If prices always moved in the smooth pattern shown in Figure 9.2, then momentum 
+would be a perfect leading indicator. You could buy when momentum turned up and 
+sell when it turned down, and be ahead of the change in price direction. Unfortunately,
+prices movement is irregu
+lar; consequent ly, momentum va lues are irregu lar. Because 
+momentum contains valuable information, we will look at a number of systematic ways
+to evaluate momentum and improve trading. These focus on extreme momentum values 
+c09.indd   371c09.indd   371 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+372 TRADING SYSTEMS AND METHODS
+and momentum patterns, all of which have proved to be valuable additions to tradin g 
+strategies, in particular to the timing of entries and exits.
+Characteristics of Momentum
+Momentum is a way of smoothin g price movement and can serve the same purpose as 
+a trend. Although the momentum values are not as smooth as a movin g average, larger 
+momentum periods reduce the extremes seen in the price chart. One key advanta ge of 
+momentum is that it does not have the lag that exists in a moving average.
+The AOL chart (Figure 9.3) compares 20- and 40-day moving averages at the top with 
+20- and 40-day momentum along the bottom. The 40-day momentum (dark line) is smooth-
+er and peaks at about the same place as the price. The faster 20-day momentum is not as 
+smooth but peaks sooner than the 40-day momentum and actually leads the price move-
+ment. The peaks of the faster momentum represent the maximum price change over a 20-
+day period. Had prices continued higher at the same rate—that is, if prices had increased $1 
+per day—the 20-day momentum would have turned sideways and become a horizontal line.
+0
+5
+10
+15
+20
+25
+30
+12 34 56 7 8 91 01 11 21 31 41 51 61 7 181 92 02 12 22 32 42 5
+–20
+–15
+–10
+–5
+0
+5
+10
+15
+20
+01 23 45 6 7 89 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+FIGURE 9.2  Price (top) and corresponding momentum (bottom).
+c09.indd   372c09.indd   372 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Momentum and Oscillators 373
+The 20-day and 40-day momentum lines both peak si gnifi cantly sooner than their 
+moving average equivalents, showing that the speed represented by momentum is a more 
+sensitive measure than the direction of a trendline. The cost of this leadin g indicator is
+the increased noise seen in t he erratic pattern of momentum com pared to t he smooth-
+ness of the trendline.
+Momentum can be used as a trend indicator by sellin g when the momentum value 
+crosses downward through the horizontal line at zero and buying when it crosses above the 
+zero line. Because there is more noise in momentum than in the equivalent moving aver-
+age, you would want to draw a small band around the zero line about the width of the small 
+variations in momentum. A sell signal would be given when the momentum falls below the 
+lower band and a buy when it moves upward through the upper band. However, the mo-
+mentum crossing zero is essentially the same as the moving average turning up or down. 
+It means that the price today is the same as the price n-days ago. Chapter 8 compared the
+performance of a trend and a momentum system over the same calculation periods.
+Momentum as a Percentage
+It is a lways convenient to ex press all markets in t he same notation. It makes compari-
+sons much easier. For the stock market, momentum can be expressed as a percenta ge
+where a 1-day momentum is equivalent to the 1-day return,
+1-day momentum in percent = p
+p
+p
+()pp  1ptt p
+t
+t
+t
+1
+11 pt
+=
+−1 pt
+FIGURE 9.3 20- and 40-day momentum (lower panel) compared to a 20- and 40-day moving
+average, applied to AOL.
+c09.indd   373c09.indd   373 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+374 TRADING SYSTEMS AND METHODS
+or, because t hey are returns, t he a lternative can be use d, ln p
+p
+t
+t
+−1 . But momentum 
+is most often calculated over more than one day ; therefore, the n-day momentum as a 
+percentage is
+M p
+p
+t
+tn
+()n =− 1
+Using percentages does not wor k for futures markets because most data used for 
+analysis are continuous, back-adjusted prices. Back-adjusting over many years and many 
+contracts will cause t he oldest data to be very different from the actual prices t hat oc-
+curred on those dates; therefore, percentages are incorrect. When using momentum with 
+back-adjusted futures prices, it is best to use the price differences.
+Momentum as the Difference between Price and Trend
+The term momentum is very fl  exible. It is common for it to refer to the difference be-
+tween today’s price and a corresponding moving average value, in a manner similar to
+beta, which indicates the relative strength of a stock compared to an index. The proper-
+ties of this new value are the same as standard momentum. As the momentum becomes 
+larger, prices are moving away from the moving average. As it moves towards zero, the 
+prices are converging with the moving average.
+The upper panel of Figure 9.4 shows a 20-period moving average plotted on a dail y 
+chart of Intel during the 14 months ending May 2003. The center panel shows the stand-
+ard 20-period momentum, the difference between prices that are 20 days apart. The bot-
+tom panel is the difference between the price and the 20-day moving average. The range 
+of values for the center panel is approximately +6 to −11, and the scale on the lower panel 
+is +3 to −7. Because a trendline lags behind price movement, the difference between the 
+price and trendline is smaller at points where there are larger price swings and typically 
+larger momentum values.
+A comparison of the two lower panels of Figure 9.4 also shows that there are differ-
+ences in the small movements but the overall pattern is the same. When a price moves to
+an extreme, it is generally farthest from the moving average and farthest from the price 
+n-days ago; therefore, the most extreme points occur at exactly the same place. This mo-
+mentum calculation has also been called relative strength because it is measured relative 
+to a previous price or relative to a trendline.
+Momentum as a Trend Indicator
+The momentum value is a smoothing of price changes and can serve the same purpose
+as a standard moving average. Many applications use momentum as a substitute for a 
+price tren
+d. By looking at the net change in price over the number of days designated by 
+an n-day momentum indicator, intermediate fl  uctuations are ignored, and the pattern in 
+c09.indd   374c09.indd   374 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Momentum and Oscillators 375
+price trend can be seen. The lon ger the span between the observed points, the momen-
+tum calculation period, the smoother the results. This is very similar to faster and slower 
+moving averages.
+To use momentum as a trend indicator, choose any calculation period. A buy signal 
+occurs whenever the value of the momentum turns from negative to positive, and a sell
+signal is when the opposite occurs, as shown in Figure 9.5. If a band is used to establish 
+a neutral position or a commitment zone, as discussed in the previous chapter, it should 
+be drawn around the horizontal line representing the zero momentum value.
+FIGURE 9.4 Momentum is also called relative strength, the diff erence between two prices or a 
+price and a moving average (lower panel). The traditional momentum calculation is shown in the
+center panel.
+FIGURE 9.5  Trend signals using momentum.
+c09.indd   375c09.indd   375 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+376 TRADING SYSTEMS AND METHODS
+In order to fi nd the best choice of a momentum span, a sampling of different values 
+could be tested for optimum performance, or a chart could be examined for some natu -
+ral price cycle. Identify the si gnifi cant tops and bottoms of any bar chart, and avera ge
+the number of days between these cycles, or fi nd the number of days that would closely 
+approximate the occurrences of these peaks and valle ys. Then use ½ or ¼ the number 
+of days from peak to peak or valley to valley. These natural cycles will often be the best 
+choice of momentum calculation interval (Figure 9.6). Momentum and oscillators, how-
+ever, are more often used to identify abnormal price movements and for timing of entries 
+and exits in conjunction with a longer-term trend.
+Timing an Entry
+Momentum is a convenient way of identifyin g good entry points based on small price
+reversals within a trend that are not large enough to change the direction of the trend. By 
+choosing a much shorter time period for the momentum calculation (for example, 6 days) 
+to work in combination with a longer trend of 30 to 50 days, the momentum indicator will 
+show frequent opportunities within the trend. The short time period for the momentum 
+calculation assures you that there will be an entry opportunity within about three days of 
+the entry signal; therefore, it becomes a practical timin g tool. This is particularly useful
+FIGURE 9.6 Relationship of momentum to prices. (a) Tops 
+and bottoms determine momentum value. (b) Corresponding
+momentum.
+t
+1
+t
+t
+b
+1
+(a)
+(b)
+b
+2
+b
+ b
+3
+b
+t
+2
+t
+t
+ t
+3
+t
+t
+ t
+4
+t
+c09.indd   376c09.indd   376 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Momentum and Oscillators 377
+when you view momentum as a countertrend signal, which will be discussed in the next 
+section. Examples of using a momentum as entry timing can also be found in Chapter 19.
+Identifying and Fading Price Extremes
+An equally popular and more interesting use for momentum focuses on the analysis of 
+relative tops and bottoms. All momentum values are bounded (although somewhat ir-
+regularly) in both directions by the maximum move possible during the time interval 
+represente
+d by the span of the momentum. The conditions at the points of high positive 
+and negative momentum are called overbought and oversold, respectively.
+A market is overbought when it can no longer sustain the strength of the current up-t
+wards trend and a downward price reaction is imminent; an oversold market is ready for 
+an upward move. Faster momentum calculations (those using shorter calculation periods) 
+will tend to fl uctuate above and below the zero line based on small price changes. Longer 
+calculation periods will take on the characteristics of a trend and stay above or below the 
+zero line for the extent of the trend. In Figure 
+9.7, using S&P futures, the 20-day momentum 
+in the center panel stays above zero for most of the period from September 2010 through 
+February 2011. The very fast 3-day momentum in the bottom panel consistently penetrates 
+the zero line, although the peaks on the upside are larger than those on the downside.
+The values on the right scale of the two lower panels in Figure 9.7 show the range of 
+price movement over the 20-day and 3-day periods. The 20-day scale goes from +100 to 
+–60 while the 3-day scale is smaller, about+60 to –40. The 3-day momentum is not 3/20ths 
+of the 20-day momentum because volatility does not increase linearly over time. That is, 
+volatility can increase faster in a few days, but over longer periods it has up and down
+movement that limits the total move in one direction. 
+A system can take advantage of the momentum extremes byfading the price movementyy
+(selling rallies and buying declines). This is done by drawing two horizontal lines on the 
+FIGURE 9.7 20-day momentum (center panel) and 3-day momentum (bottom panel) applied to
+the S&P , June 2010 through February 2011.
+c09.indd   377c09.indd   377 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+378 TRADING SYSTEMS AND METHODS
+momentum chart (as shown in Figure 9.6b) above and below the zero line in such a way 
+that the tops and bottoms of the major moves are isolated. These lines may be selected 
+ • Visually, so that once the line is penetrated, prices reverse shortly afterwards. 
+ • Based on a percentage of the maximum possible momentum value. 
+ • A multiple of the standard deviation of momentum values. Using two standard de-
+viations would position the lines so that only 5% of all momentum values penetrate 
+above and below the two horizontal lines.
+When positioning these bands, there is always a trade-off between fi nding more trad-
+ing opportunities an d entering t he market too soon. This can be a comp licated choice
+and is discussed in “System Trade-Offs” in Chapter 22. Once these lines have been drawn,
+the entry options will be one of the following basic trading rules:
+ • Aggressive. Enter a new long position when the momentum value penetrates the 
+lower bound; enter a new short position when the value penetrates the upper bound.
+ • Minor confi rmation. Enter a new short position on the fi rst day the momentum val-
+ue turns down after penetrating the upper bound (the opposite for longs).
+ • Major con fi rmation. Enter a new short position when the momentum value pen-
+etrates the upper bound moving lower (the opposite for longs).
+ • Timing. Enter a new short position after the momentum value has remained above
+the upper bound for nr  days (the opposite for longs).
+To close out a pro fi table short or long position, there are the following alternatives 
+(the rules are symmetrical for longs and shorts):
+ • Most demand ing. Close out long positions or cover shorts when the momentum
+value satisfi  es the entry condition for a reverse position.
+ • Moderately demanding. Cover a short position when the momentum penetrates the 
+zero line, minus one standard deviation (or some other target point partway between 
+the zero line and the lower bound).
+ • Basic exit. Cover a short position when the momentum value becomes zero.
+ • Allowing an extended move. Cover a short position if the momentum crosses the
+zero line moving up after penetrating that line moving down.r
+The basic exit , removing your trade when the momentum reaches the zero line, is
+the benchmark case. It is based on the conservative assum ption that prices will return 
+to the center of the recent movement (in other words, mean reverting). It is less reason-
+able to assume that prices will continually move from overbou ght to oversold and back 
+again. Most statisticians would agree that the mean is the best forecast of future prices, 
+and the zero momentum value re presents the mean. You may try to increase the profi ts
+by assuming that the momentum value will penetrate the zero line by a small amount be-
+cause there is always some amount of noise. However, if you require a larger penetration 
+c09.indd   378c09.indd   378 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Momentum and Oscillators 379
+of zero to cause an exit, many of the exit opportunities will be lost. You can be more con-
+servative by exiting somewhat before the zero line is reached, but then you also reduce 
+your average profi t.
+The same momentum calculations, viewed over a longer time period, show one of the
+problems with using momentum for timing. Figure 9.8 covers a critical period, from Au-
+gust 2005 through February 2011. Notice that the scale of the momentum values chan ge 
+dramatically from the beginning to the end of the chart. This is especially important for 
+the 20-day momentum in the middle panel. For all of 2006, volatility was very low. Had 
+we used momentum as an overbou ght/oversold indicator, the entry bands would have 
+been at about ±30. For the 3-day momentum, it would have been closer to ±15. As we saw 
+before, the faster momentum is more symmetric than the slower one. During 2006, there 
+were more selling than buying opportunities.
+Volatility increases in 2007. If buy entries were targeted as momentum values of −30 
+then traders would have held a 1 20 point loss as momentum dro pped to −150. A similar 
+pattern was repeated on the upside for sell si gnals. It would be necessary to increase 
+the width of the buy and sell bands to ±75 and still hold larger losses waiting for a price 
+reversal. But then comes 2008, and any countertrend entry, buyin g as prices fall, would 
+have caused a complete loss of equity. However , let’s say that we were able to avoid 
+disaster and the entry-exit bands were at ±100 for the 20-day momentum and ±50 for the 
+3-day. Volatility fi  nally declines and we get only the occasional entry si gnal. The bands 
+need to be adjusted back down to a smaller range.
+The problem with using momentum for timing is that the scale is unpredictable. Even 
+if we waite d for a reversa l after penetrating the band there is no assurance t hat prices 
+will not reverse and go to new extremes. Some risk protection is needed, a way of dynam-
+ically adjusting the bands (as discussed in Chapter 8 ), or a different way of measurin g
+momentum.
+FIGURE 9.8 A longer view of the 20- and 3-day momentum applied to the S&P . The magnitude
+of the momentum values change over time.
+c09.indd   379c09.indd   379 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+380 TRADING SYSTEMS AND METHODS
+Risk Protection
+A protective stop-loss order can be used whenever you trade against the current price 
+momentum. A stop-loss is a specifi  c order to exit if the price goes the wrong way (dis-
+cussed in Chapter 23 but also throughout the book ). This is most important with the
+aggressive entry, which advocates selling when the momentum value moves above 
+the upper threshold line, regardless of how fast prices are rising. While the other entry 
+options allow for a logic positioning of a stop-loss, the aggressive entry does not. You
+will simply need to decide, based on historic momentum values, where to limit your risk. 
+With the other entry options, prices are no longer at their extremes, so that stops may be 
+placed using one of the following techniques:
+ • Place a protective stop above or below the most extreme high or low momentum value.
+ • Follow a profi  table move with a trailin g, nonretreating stop based on fi xed points or 
+a percentage.
+ • Establish zones that act as levels of attainment (using horizontal lines of equal spac-
+ing), and do not permit reverse penetrations once a new zone is entered.
+Risk protection must be fl  exible in the way it deals with volatility. As prices reach
+higher levels, increased volatility will cause momentum tops and bottoms to widen; with 
+low volatility, prices may not be active enou gh to penetrate the upper or lower bounds. 
+This is shown in Fi gure 9.8. Therefore, both the profi  ts and risk of a trade entered at 
+extremes must increase with volatility and higher prices. Stops could be based on a per-
+centage of price or a multiple of volatility.
+The aggressive entry option remains the greatest problem for controlling risk, where 
+a short signal is given when prices are very stron g. If an imme diate reversal does not 
+occur, large open losses may accrue. To determine the proper stop-loss amount, a com-
+puter test was performed using an immediate entry based on penetration of an extreme 
+boundary and with a stop-loss at the close of the day for risk protection. The fi rst results 
+were thought to have outstandin g profi ts and consistency until it was discovered that
+the computer had done exactly the opposite of what was intended—it bou ght when the
+momentum crossed the upper bound and placed a close stop-loss below the entry. It did 
+prove, for a good sampling of futures markets, that high momentum periods continued
+for enough time to capture small but consistent profi  ts. It also showed that the aggressive 
+entry trading rule, anticipating an early reversal, would be a losing strategy. One should
+never 
+forget that declining momentum does not mean that prices are falling.
+The Trend Provides Protection
+In these examples, momentum is not a strategy itself, but a way of entering a trend trade.
+When a trend signal fi rst occurs, it is not entered. If the signal was long, then the strategy 
+waits until the 3-day momentum penetrates the lower band. If prices continue lower, then 
+the trend will change from up to down, and the position will be exited. It would not be 
+necessary to have a stop-loss.
+c09.indd   380c09.indd   380 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Momentum and Oscillators 381
+Profi t Targets for Fading Extreme Moves
+When using momentum as a mean-reversion strategy, the most reasonable exit for a 
+short entered at an extreme momentum hi gh, or a lon g position entered at a low, is 
+when the momentum returns to near zero. Prices do not have an obligation to go from 
+extreme lows to extreme highs; however, any extreme can be expected to return to nor-
+mal, which is where momentum is zero. Returning to zero does not mean that all trades 
+will be profi  table. If there has been a strong upwards move that lasted longer than 
+the calculation period of the momentum, then prices will be higher when momentum 
+fi nally returns to zero. The trend is not your friend if it fi  ghts with your mean-reversion 
+position.
+The number of profi  table trades can be increased by targeting a momentum level 
+that is more conservative than zero. That is, if a lon
+g was entered at an extreme low, a 
+sell would be placed 5% or 10% below the zero momentum line, based on the distance 
+between the buyin
+g threshold line and zero. Trades tha t almost return to normal would
+then be closed out with profi ts, although the average size of the profi t would be smaller.
+To increase the size of the profi  ts per trade, you would tar get the opposite side of the 
+zero momentum line; therefore, if you held a lon g position, you would wait until the
+momentum value was greater than zero by 5% or 10% of the range. The success of taking 
+profi ts early or late depends on the amount of noise in the momentum values as it fl uctu-
+ates near the zero value. In many cases where extreme prices are followed by a sideways 
+pattern, momentum wi
+ll fl uctuate around zero so that there is ample opportunity to exit
+the trade at a better price.
+High-Momentum Trading
+Some professional traders have made a business of tradin g in the direction of the price 
+move only when momentum excee ds the high threshold leve l rather than anticipatin g 
+a change of direction. There is a sma ll window of opportunity w hen prices are movin g 
+fast. They will usually continue at the same, or greater, momentum for a short time, 
+measured usually in minutes or hours, but occasionally a few days. There is a lot o f 
+money to be made in a s hort time— but at great risk if prices reverse direction sooner 
+than expected.
+Price patterns have changed. There are many more day traders. When one stock 
+breaks out above a previous high, everyone sees it as an opportunity for profi  t. Buy or-
+ders start to fl  ow, and volume increases. 
+Stocks that are normally ignored can attract 
+large volume when prices make a new high. Traders ride the rising prices for as long as
+possible, watching to see when volume begins to drop, then they exit. Some may just 
+target a mo
+dest profi t and get out when that target is reached.
+High-momentum trading is a fast game that requires tools that allow you to scan a 
+wide range of stocks. You are looking for one that has made a new high after a long, quiet 
+period. You may also continually sort stocks by the highest momentum values. You need 
+to stay glued to your screen, enter fast and exit fast. It is a full-time commitment.
+c09.indd   381c09.indd   381 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+382 TRADING SYSTEMS AND METHODS
+Moving Average Convergence/Divergence (MACD)
+Many of the practical problems of fadin g prices usin g momentum are solved with the 
+Moving Average Convergence /ee Divergence//  (MACD), 2 developed by Gerald Appel. The
+MACD uses momentum calculated as the difference between two trendlines, produced 
+using exponential smoothing. This momentum value is further smoothed to give a signal 
+line. The most common form of MACD uses the difference between a 12-day and 26-day 
+exponential smoothing. The signal line , used to produce trading recommendations, is a 
+9-day smoothing of the MACD. The MACD can be created as follows:
+Step 1: Choose the two calculation periods for the trend, for example, 20 and 4 0. 
+Convert to smoothing constants using 2/(n + 1).
+Step 2: Calculate the slow trendline, E40, using the smoothing value 0.0243.EE
+Step 3: Calculate the fast trendline, E20, using the smoothing value 0.0476.
+Step 4: The MACD line, the slower-responding line in the bottom panel of Figure 9.9,
+is E20 – E40. When the market is moving up quickly, the fast smoothing will EE
+be above the slow, and the difference will be positive. This is done so t hat the 
+MACD line goes up when prices go up.
+Step 5: The signal line is the 9-day smoothing (using a constant of 0.10) of the MACD
+line. The signal line is slower than the MACD; therefore, it can be seen in the bot-
+tom panel of Figure 9.9 as the lower line when prices are moving higher.
+The 20- and 4 0-day momentum lines, corresponding to the MA CD line and the his-
+togram, are shown in the center panel of Figure 9.9. It is clear that the MA CD process 
+smoothes these values signifi cantly; therefore, it makes trading signals easier to see.
+Reading the MACD Indicator
+The MACD is normally seen as it appears at the bottom of Figure 9.9. The MACD line is 
+higher in an uptrend and lower in a downtrend. The histogram is created by subtracting 
+the slower signal line from the MACD line. When the histogram is above zero, it confi rms 
+the uptrend.
+The 40/20 MACD line is similar to the 4 0-day momentum line. We can compare the 
+MACD in the lower panel with the 20- and 40-da y momentum in the center panel and 
+see that the peaks and valleys are in about the same place, but the MACD line is much 
+smoother because it is the difference between two trendlines rather than 
+prices.
+You should note the point at which the MA CD and si gnal lines turn down in May 
+2001, compared to the corresponding moving averages that are shown with prices in the 
+top panel of the chart. The MACD leads the movin g averages in showing the downturn 
+and has only slightly more up-and-down variation in its values. The signal line also leads 
+the moving averages in the downturn and is equally smooth.
+2 From John D. Becker, “Value of Oscillators in Determining Price Action,”Futures (May 1994).
+c09.indd   382c09.indd   382 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Momentum and Oscillators 383
+Trading the MACD
+The most common use of the MACD is as a trend indicator. For this purpose , only the 
+MACD and signal lines are used in the following way:
+Buy when the MACD line (faster) crosses upwards through the signal line (slower).
+Sell when the MACD line crosses from above to below the signal line.
+In the bottom panel of Fi gure 9.9, the buy si gnals that occur ri ght after an extreme 
+low in April and October of 2001 generated large gains. Unfortunately, there were many 
+other crossings that generated losses; therefore, it is necessary to select which trades 
+to enter. To accomplish that, the MACD uses thresholds similar to those shown for mo-
+mentum, but in the opposite way. The MACD must fi  rst penetrate the lower band; then it 
+must signal a new uptrend before a long position can be entered. In this way, it removes 
+some of the whipsaws that mi ght occur in a sideways market. Threshold levels were
+established by observing the historically high and low momentum values, shown as hori-
+zontal lines at the +2.00 and −2.00 levels in Figure 9.9. Sell signals would have been taken 
+only after the MACD value had been above +2.00, and buy signals only when the MACD 
+value had fallen below −2.00. The trading signals that satisfy these conditions are the buy
+signal in April, a sella  in May, and a buya  in October. However, fi tting the threshold lines
+FIGURE 9.9 MACD for AOL. The MACD line is the faster of the two trendlines in the bottom 
+panel; the signal line is the slower. The histogram is created by subtracting the slower signal line
+from the MACD line.
+c09.indd   383c09.indd   383 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+384 TRADING SYSTEMS AND METHODS
+make them unreliable values for trading. One solution can be found in “An RSI Version of 
+MACD” in the next section.
+Appel has written extensively on the MA CD, and many variations can be found in 
+his book, Technical Analysis.3 Many of the examples are interpretive, similar to the way 
+we look at chart patterns. Appel also preferred using trends of 19 and 39 days for the 
+NASDAQ composite. An equally important use of MACD is for divergence signals. Bear-
+ish divergence occurs when prices are rising but the MACD values are falling. Because 
+this technique applies to many indicators in addition to the MACD, it is covered in detail 
+in the section 
+“Momentum Divergence” toward the end of this chapter.
+DIVERGENCE INDEX
+A method similar to MA CD but one that uses an interesting combination of generalized 
+techniques is the divergence index, the volatility-adjusted difference between two mov-
+ing averages, for example, 10 and 40 days. Using general notation:
+ 1. Slow averaget = 40-day average of the most recent prices
+ 2. Fast averaget = 10-day average of the most recent prices
+ 3. Differencet = pricet – pricet–1
+Then the divergence index (DI), 
+DI Fast average Slow average
+StDev( Difference(( slow period)d
+ average
+, slow
+t
+tt Slow average Slow
+t
+2= −
+The standard deviation of the price differences, taken over the slow period of 40, volatility-
+adjusts the results. The trading rules require a band around zero to trigger entries. 
+Bandt = stdev(DIt, slow period)
+Upper bandt = factor × Bandt
+Lower bandt = −factor × Bandt
+where factor = 1.0. By using the standard deviation of DI, the band also adjusts to changes 
+in volatility. In Figure 9.10 the index in the lower panel has high peaks followed by periods
+of low or varying volatility. The standard deviation allows the bands to widen or narrow 
+according to the pattern of fl  uctuations. This example used the slow period for the stand-
+ard deviation; however, the fast period would have caused more rapid changes to the band. 
+3 Gerald Appel, Technical Analysis, Power Tools for Active Investors (Upper Saddle River, NJ: FT 
+Prentice Hall, 2005).
+c09.indd   384c09.indd   384 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Momentum and Oscillators 385
+The trading rules are
+Buy when the DI moves below the lower band while in an uptrend
+Sell when the DI moves above the upper band while in a downtrend
+Exit longs and shorts when the DI crosses zero
+Figure 9.10 shows the DI and the upper and lower bands in the bottom panel. The top 
+panel shows the trading signals for the S&P 500 futures contract.
+OSCILLATORS
+Because the representation of momentum is that of a line fl uctuating above and below a 
+zero value, it has often been termed an oscillator. Even though it does oscillate, the use of 
+this word is confusing. In this presentation, the term oscillator will be restricted to a specif-
+ic form of momentum that is normalized and expressed in terms of values that are limited
+to the ranges between+1 and –1 (or +100 to –100), +1 and 0, or +100 and 0 (as in a percent).
+To transform a standard m omentum calculation in to the n ormalized f orm wi th a 
+maximum value of +1 and a minimum value of −1, divide the momentum calculation by 
+its maximum value over the same rolling time period. This allows the oscillator to self-
+adjust to changes in price or volatility. For example, in April 2006, Amazon was tradin g
+at about $34. During a 10-day period it had a hi gh of $35.31 and a low of $31.52, a ran ge
+of $3.79. During 10 days in February 2011, Amazon had a hi gh of $191.40 and a low o f 
+$174.77, a range of $16.63. Therefore, a price move of $2 in 2006 would be the same as 
+a move of $8.77 in 2011. By dividing $2 by $3.79 or $8.77 by $16.63 we get 0.52 in both
+cases. Hence, normalization, which is the basis for most momentum indicators , can be 
+an excellent way to self-adjust to price changes.
+FIGURE 9.10  Divergence index applied to S&P futures.
+c09.indd   385c09.indd   385 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+386 TRADING SYSTEMS AND METHODS
+The following sections s how how a num ber of useful oscillators are ca lculated. In 
+each case, the purpose is to have the indicator post high values when prices are at a peak
+and low values when they are in a valley. To be most useful, prices should reverse direc-
+tion soon after the oscillator records values near its extremes.
+Relative Strength Index
+One of the most popular indicators for showing overbought and oversold conditions is 
+t
+he Relative Strength Index (RSI) developed by Welles Wilder.x 4 It provides added value
+to the concept of momentum by scaling all values between 0 and 100. It is more stable 
+t
+han momentum because it uses all the values in the calculation period rather than just 
+the fi rst and last. It is a simp le measurement that expresses the relative strength of the 
+current price movement as increasing from 0 to 100. It is calculated as
+RSISS RS
+RS
+RS100 100
+1 100 1=−100 +
+⎛
+⎝
+⎛⎛⎛⎛
+⎝⎝
+⎛⎛⎛⎛ ⎞
+⎠
+⎞⎞⎞⎞
+⎠⎠
+⎞⎞⎞⎞ =×100 +
+⎛
+⎝
+⎛⎛⎛
+⎝⎝
+⎛⎛⎛⎛ ⎞
+⎠
+⎞⎞⎞⎞
+⎠⎠
+⎞⎞⎞⎞
+where   RS AU
+AD=
+AU = the total of the upwards price changes during the past 14 days
+AD =  the total of the downwards price changes (used as positive numbers) 
+during the past 14 days
+Once the fi rst calculation has been made, both the  AU andU  AD values can be calcu-
+lated daily using an average-off method:f
+AU AU AU pptt AU t
+tt p=+AUtAU +− p−
+−
+−1
+1
+114 max(a ,)0
+AD AD AD ppttD tD
+tt p=+ADtAD +− p−
+−
+1
+1
+14 max(aa ,)0
+This method essentially subtracts an average va lue and adds the new va lue, if any 
+(see “Average-Off Method” in Chapter 7). All price changes are treated as positive num-
+bers. The daily calculation of the RSI becomes a matter of simple arithmetic. Wilder has
+favored the use of 14 days because it represents one-half of a natural cycle, in this case, 
+1 month. He has set the si
+gnifi cant threshold levels for the RSI at 30 and 70. Penetration 
+of the lower level is indicative of an imminent upturn and penetration of the upper level, 
+a pending downturn. A chart of an RSI is shown along with a comparable momentum and 
+stochastic indicator in the next section, Figure 9.15.
+4 J. Welles Wilder Jr. , New Concepts in Technical Tradin g S ystems (Greensboro, NC: Trend 
+Research, 1978).
+c09.indd   386c09.indd   386 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Momentum and Oscillators 387
+Use of the RSI alone to generate trading signals often requires interpretation similar 
+to standard chart analysis. Lines are drawn across the tops of the R SI values to indicate 
+a downtrend. A head-and-shoulders formation can be used as the primary confi  rmation 
+of a change in direction. Wilder himself used the RSI top and bottom formations shown 
+in Figure 9.11. A break of the reaction bottom between the declining tops is a sell signal. 
+In addition, the failure swing, or divergence (discussed later in this chapter), denotes an
+unsuccessful test of a recent high or low RSI value.
+Wilder created other popular indicators. One of these is a momentum calculation 
+called the Average Directional Movement (ADX). The ADX is a byproduct of the Direc-
+tional Movement and is discussed in Chapter 23. All of these indicators are actively used
+by traders.
+Modifying the RSI
+An obvious objection to the RSI might be the selection of a 14-day half-cycle.y  Maximum 
+divergence is achieved by usin g a moving average that is some fraction of the len gth of 
+the dominant cycle, but 14 days may not be that value. If a 14-day calculation period is 
+too short, then the RSI would remain outside the 70-30 zones for extended periods rather 
+than signaling an immediate turn. In practical terms, a 14-day RSI means that a sustained 
+move in one direction that lasts for more than 14 days will produce a very high RSI value. 
+If prices continue higher for more than 14 days, then the RSI, as with other oscillators, 
+will go sideways. The idea is to pick the calculation period for which there are very few 
+larger sustained moves, and 
+14 may be that value. If more frequent overbought and over-
+sold conditions are needed, then the period could be lowered to 10. At the same time, the 
+zones could be increased to 80-20. Some combination of calculation 
+period and zone will 
+usually give the frequency of trades that is needed. 
+A study by Aan5 on the distribution of the 14-day RSI showed that the average RSI top
+and bottom value consistently grouped near 72 and 32, respectively. Therefore, 50% of all
+R
+SI values fall between 72 and 32, which can be interpreted as normally distributed, and 
+5 Peter W. Aan, “How RSI Behaves,”Futures (January 1985).
+FIGURE 9.11  RSI top formation.
+c09.indd   387c09.indd   387 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+388 TRADING SYSTEMS AND METHODS
+equivalent to about 0.675 standard deviations. This would suggest that the 70-30 levels 
+proposed by Wilder are too close together to act as selective overbought/oversold values, 
+but should be moved farther apart. The equivalent of 
+1.5 standard deviations is a comfort-
+able trade-off between frequency of trades and risk. It is generally safer to err on the side 
+of less risk. If there are too many trades being generated by the RSI, a combination of a 
+longer interval and higher confi dence bands will be an improvement.6
+Further Smoothing with N -Day Ups and Downs
+Instead of increasing the number of days in the RSI calculation period, a smoother indica-
+tor can be found by increasing the period over which each of the up and down values are 
+determined. The original RSI method uses 14 individual days, where a n up day is a day 
+in which the price change was positive. Instead, we can replace each 1-day change with 
+a 2-day change, or an n-day change. If we use 2-day changes, then a total of 28 days will 
+be needed, so that each 2-day period does not overlap another; there will be 14 sets of 
+two days each. Using 14 sets of 2 will give a smoother indicator than using 28 single-day 
+changes.
+RSI Countertrend Trading
+Momentum indicators are use d for timing an d countertrend trading. Normally, it is t he 
+absolute overbought or oversold level that is the trigger for a trade. However, eithe r 
+a very fast move in price or an extreme value for a momentum indicator could be a 
+criterion for a reversal. When RSItII  – RSIt–kII > a, or when RSItII  – RSIt–kII < −a, where a is a 
+threshold value, we could sell and buy, respectively. This also increases the number of 
+trades because it does not require that RSItII > 0, only that it has moved quickly. Exits can
+be taken when momentum returns to near zero, or after n days. A program to test this is
+TSM RSI Countertrend, available on the Companion Website.
+Net Momentum Oscillator
+Another variation on the RSI is the use of the difference between the sum of the up days 
+and the sum of the down days, called a net momentum oscillator.7 If you consider the
+unsmoothed RSI = 100 × (S(( uSS /(uu S(( uSS + SdSS )) then the net momentum oscillator would be
+CMO = 100 × (S(( u SS − SdSS )/(S(( uSS + SdSS )
+This method replaces some of the indicator movement lost to smoothin g in the normal 
+RSI, and shows more extremes. This may also be done by shortenin g the number of 
+periods in the RSI calculation.
+6 For another interesting approach to RSI optimization, see John F. Ehlers, “Optimizing RSI with 
+Cycles,” Technical Analysis of Stocks & Commodities (February 1986).
+7 Tushar S. Chande and Stanley Kroll , The New Technical Trader (New York: John Wiley & Sons, r
+1994).
+c09.indd   388c09.indd   388 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Momentum and Oscillators 389
+The 2-Day RSI
+Among the interesting information published on MarketSci Blog 8 is Michael Stokes’s 
+“favorite” indicator, the 2-day RSI, which replaces each 1-day closing price change with a 
+2-day change; otherwise, the calculations and the number of data points are the same. If 
+you already have a program to calculate the RSI, you only need to change the statement 
+pt – pt−1 with pt – pt−2 to get overlapping 2-day data. Or, to try an n-day RSI, replace the 
+“2” with your choice of days. The effect of using combined 2 days instead of 1 is some
+smoothing and a general increase in volatility. 
+Stokes uses threshold levels of 10 and 90 for the S&P and the rules
+Buy on the next close when the 2-day RSI penetrates the threshold of 10 moving 
+lower
+Sell short on the next close when the 2-day RSI penetrates the threshold of 90 moving 
+higher
+Exit one day later on the close
+Figures 9.12a and b are from the Market Sci Blog on December 9, 2008. Figure 9.12a 
+shows that the profi  tability of the RSI reversed in about 1998. From 1970 to 1998 it was a 
+good trend indicator; that is, when the RSI moved above 90 the S&P continued up. After 
+1998 it has been a much better mean-reverting indicator. Figure 9.12b is the result of ap-
+plying a method of scaling in to trades according to the following rules:
+If the RSI < then buy this %y If the RSI > then sell short this %t
+< 5 100% > 95 100%
+< 10  7 5% > 90 75%
+< 15  50% > 85 50%
+< 20  25% > 80 25%
+On day t the RSI was 14, and we entered 50%, but then on day t + 1 the RSI dropped
+to 8; it was not clear whether we added an extra 25%, but we assume that is the case.
+Then the trade is exited if we do not add on the next day. Because the R SI can stay 
+above or below 5 0 for long periods of time, an exit rule that waits for the R SI to cross
+50 is not likely to be successful. Stokes ’s approach of exiting after one day seems much
+safer. Figure 9.12b separates the longs and short sales from 2000 through 2008, showing
+that both sides performed well, a very desirable outcome. Havin g good performance for 
+longs and shorts is not common because many markets have an upwards bias (espe-
+cially the stock market). However, 1-day trades are sensitive to costs. Traders will need
+to see if the returns per share , or per contract, are suffi cient to cover commissions and 
+slippage.
+8 Free subscriptions are available at MarketSci Blog email@marketsci.com. The author, Michael 
+Stokes, presents his own ideas and analysis of various systematic approaches.
+c09.indd   389c09.indd   389 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+390 TRADING SYSTEMS AND METHODS
+FIGURE 9.12a Performance of the 2-day RSI, MarketSci blog’s favorite
+oscillator, from the December 9, 2008, posting, simple entries <10 and >90
+applied to the S&P , 1970 through 2008.
+Evolution of RSI(2) Strategy (1970 to Present)
+1
+1970
+ 1975
+ 1980
+ 1985
+RSI(2) 10
+RSI(2)<10 RSI(2) 90
+RSI(2)>90
+1990
+ 1995
+ 2000
+ 2005
+A Standard 2-Period RSI
+In Figure 9.13 a standard 2-period RSI is shown in the middle panel and the traditional 14-
+day RSI in the lower panel. Both are applied to NASDAQ futures, from August 2005 through 
+September 2008, which appears at the top. The classic R SI penetrates the extremes o f 
+30 and 70 but does not reach 20 or 80, while the 2-period RSI touches near 15 and 85 a 
+number of times. We might expect a 2-period oscillator to jump between 0 and 100 every 
+day that prices changed direction, but the average-off calculation slows down the process 
+and makes the 2-period chart a somewhat more volatile version of the standard RSI.
+Trading Strategy:TT  Long versus Short-Only
+20
+000
+1.00
+2002
+ 2004
+ 2006
+Tr
+Trading Strategy:
+ading Strategy: Long Only
+Long Only Tr
+Trading Strategy:
+ading Strategy: Shor
+Short Only
+tO nly
+2008
+FIGURE 9.12b A breakdown of longs and short sales using the scaling-in 
+method, S&P 2000 through 2008.
+c09.indd   390c09.indd   390 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Momentum and Oscillators 391
+An RSI Version of MACD
+While the MA CD creates a histo gram of the difference between two movin g averages, 
+we can make that pattern easier to interpret by applyin g the R SI to the spread o f 
+the movin g avera ges. In Fi gure 9.14 a 5-day RSI is applied to the difference between 
+the 1 0- and 4 0-week movin g avera ge for the emini-S&P futures. Usin g the standard 
+30-70 thresholds, this seems to fi  nd credible points where prices are overbou ght and 
+oversold.
+FIGURE 9.13 2-Period RSI (center panel) compared with the traditional 14-day RSI (bottom
+panel), applied to NASDAQ futures, August 2005 through September 2008.
+FIGURE 9.14 RSI applied to the spread between a 10-week and 40-week moving average of 
+S&P futures.
+c09.indd   391c09.indd   391 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+392 TRADING SYSTEMS AND METHODS
+Stochastics
+The stochastic indicator, created by George Lane, is an oscillator that measures the relative
+position of the closing price within a past high-low range. It is based on the commonly ac-
+cepted observation that closing prices tend to resist penetrating the high prices of the past 
+few days, the place where a horizontal resistance line would be drawn on a chart. Similarly, 
+in a downtrend 
+prices must be able to close below the lows of the past few days for the 
+move to continue. When the market is about to turn from up to down, for instance, it is of-
+ten the case that the highs are higher than previous days, but the closing price settles neare
+r 
+the low of the day, failing to indicate a continuation of the uptrend. This makes the stochas-
+tic oscillator different from the MA
+CD, which uses the difference between two trends, and 
+the RSI which uses only the closing prices. The stochastic uses the high, low, and close and 
+unlike the other oscillators, there does not have to be any smoothing to introduce a lag
+.
+The three indicators that result from the stochastic measurement are called %K,KK  %D,
+and %D-slow. These indicators show increasingly slower interpretation o f price move -
+ment, with %D being the most popu lar as a sing le indicator; however, %D and %D-slow
+are often used together to produce a trading signal. Calculation of these indicators fo r 
+today’s value t over the past 5 days, are
+Initialr awrr K CL
+R ( ) % 100 (5)
+(5)
+t
+tt L
+tRR=×100
+K K K
+%“D %-K slow” %%K %
+3
+%
+3
+tt % t
+i
+it
+t
+12 K% t 2
+∑
+=-K slow +KtK 1 =
+⎛
+⎝
+⎜
+⎛⎛
+⎜
+⎜⎜
+⎜
+⎜⎜
+⎜⎝⎝
+⎜⎜
+⎞
+⎠
+⎟
+⎞⎞
+⎟
+⎟⎟
+⎟
+⎟⎟
+⎟⎠⎠
+⎟⎟
+−1 t −t
+D
+%-D slow
+%
+3
+tDD
+iD
+it
+t
+2
+∑
+=
+⎛
+⎝⎜
+⎛⎛
+⎝⎝
+⎞
+⎠⎟
+⎞⎞
+⎠⎠−t
+Where  Ct C = today’s closing price
+Lt(5) = the low price of the last 5 days
+ Rt(5) = the range of the last 5 days (highest high minus lowest low) as of today.9
+Calculating the 10-Day Stochastic for Hewlett-Packard (HPQ)
+Using an Excel spreadsheet, each of the stochastic components can be calculated in only 
+a few columns. In Table 9.1, the historic prices for Hewlett-Packard are imported into 
+columns A–D. The 10-day stochastic calculations
+, columns E–J, are:
+ 1 . Column E, the 10-day high using the function Max.
+ 2 . Column F, the 10-day low using the function Min.
+9 Harry Schirding, “Stochastic Oscillator,”Technical Analysis of Stocks & Commodities (May/June
+1984).
+c09.indd   392c09.indd   392 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Momentum and Oscillators 393
+ 3. Column G, calculate the high-low range by subtracting F from F E.
+ 4. Column H, row HH n, calculate the raw stochastic %K as (DK n-FnFF )*100/Gn.
+ 5. Column I, the II %Kslow is the 3-day average of %K, columnKK  H.
+ 6. Column J,JJ %Dslow is the 3-day average of %K-slow, column I.
+The raw stochastic in column H of the spreadsheet shows that values start aboveH
+90% and drop to 6% in a few days. This happens when prices close near the highest o r 
+lowest prices of the past 10 days. When calculating the stochastic, today’s close is always 
+included in the max, min, and range calculations. If today’s price is the highest or low-
+est of the calculation period, then the raw stochastic will have a value of 100 or 0. The 
+full spreadsheet TSM Stochastic calculation for HP Q, can be found on the Com panion 
+Website.
+Comparing the Stochastic to Momentum and the RSI
+The calculations for momentum
+, RSI, and the stochastic are very different; therefore, we 
+would expect a c hart of these indicators to vary consi derably from one anot her. How-
+ever, there are surprising similarities among the three, even calculated over the same 
+14-day period, as shown in Figure 
+9.15. The momentum and stochastic both show how 
+TABLE 9.1   Excel Example of 10-Day Stochastic for Hewlett-Packard (HPQ)
+AB C D E FG H I J
+Row Date High Low Close
+10-Day 
+High
+10-Day
+Low
+10-Day
+Range %K %K-Slow %D-SlowDD
+1 1/3/2011 43.49 42.22 42.74
+2 1/4/2011 43.77 43.01 43.63
+3 1/5/2011 44.22 43.40 44.20
+4 1/6/2011 44.96 44.18 44.88
+5 1/7/2011 45.39 44.71 45.09
+6 1/10/2011 45.05 44.57 44.86
+7 1/11/2011 46.06 45.20 45.43
+8 1/12/2011 4 5.71 4 5.27 45.64
+9 1/13/2011 4 5.844 5.31 45.65
+10 1/14/2011 4 6.40 45.61 46.25 46.40 42.22 4.18 96.41
+11 1/18/2011 4 6.42 4 6.08 46.34 46.42 43.01 3.41 97.65
+12 1/19/2011 4 6.48 46.08 46.32 46.48 43.40 3.08 94.81 96.29
+13 1/20/2011 46.79 45.76 46.78 46.79 44.18 2.61 99.62 97.36
+14 1/21/2011 47.644 6.83 47.23 47.64 44.57 3.07 86.64 93.69 95.78
+15 1/24/2011 47.59 46.66 47.55 47.64 44.57 3.07 97.07 94.44 95.16
+16 1/25/2011 47.83 46.88 47.08 47.83 45.20 2.63 71.48 85.07 91.07
+17 1/26/2011 47.28 46.57 46.88 47.83 45.27 2.56 62.89 77.15 85.55
+18 1/27/2011 46.98 46.58 46.74 47.83 45.31 2.52 56.75 63.71 75.31
+19 1/28/2011 46.69 45.36 45.51 47.83 45.36 2.47 6.07 41. 90 60.92
+c09.indd   393c09.indd   393 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+394 TRADING SYSTEMS AND METHODS
+today’s price relates to the prices over the calculation interval; therefore, we would ex-
+pect them to be most similar, and that appears to be true. Both have peaks at the same 
+place, although the %D-Slow stochastic has a smoother overall line due the two succes-
+sive 3-day averages. 
+The RSI chart does not seem to be lagged, instead it is dampened, appearing to have 
+less volatility. In fact, the highs and lows rarely touch 70 and 30, while the stochastic 
+highs and lows often go above 
+90 and below 10, even though it is smoothed. The overall 
+impression of the stochastic is that it moves faster and exaggerates the swings.
+Trading the Stochastic
+Traditionally, the stochastic can be traded by using a combination of a slower and faster 
+calculation to give signa ls, or by combining extreme stochastic values for entry or exit 
+timing with a trend. To use the stochastic by itself, %D and %D-slow can take on the role
+of the faster indicator and the slower signal line in the same way as the MA CD and its 
+signal line were used. The fastest calculation, %K, is not often used due to its instability.KK 10
+Figure 9.16 shows the two 20-day calculations, %D and %D-slow, along the bottom of an 
+S&P futures continuation chart from December 2001 through September 2002. A 60-day 
+moving average is in the top panel.
+The downtrend in the S&P during 2002 produces two good sell signals using the 
+stochastics. In March and August, the slower %D penetrates above the 80% threshold and 
+crosses the signal line moving down. A third peak in May touches near 70% and would
+produce an additional sell signal if the upper threshold were set lower. During a sus
+-
+tained downtrend, it is common for the indicator values to fall below the lower threshold 
+FIGURE 9.15 Comparison of simple momentum, RSI, and stochastic, all for 14-day calculation
+periods, General Electric, May 2008 through February 2011.
+10 It is common practice to use the notation %K%%  and %K D%%  to mean %K%% -slow and %KK D%% -slow, respectively. 
+All writings on the stochastic use the smoothed values, rather than the initial % K%%  calculation, re-K
+gardless of the omission of “-slow.” Any use of %K%%  in this text also refers to %K K%% -slow unless specifi -KK
+cally stated.
+c09.indd   394c09.indd   394 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Momentum and Oscillators 395
+and remain there for extended periods. Although the rollin g calculation is intended to 
+self-adjust, the most practical solution is to combine the stochastic signals with a trend.
+The 60-day moving average, shown along with prices in the upper part of Figure 9.16, 
+indicates a downtrend for the entire period of the chart. Using the relatively slow 20-day 
+stochastic, the penetration of the upper 80% threshold gives very good timing for short 
+sale entries, and avoids the problems of an unfavorable distribution of stochastic values. 
+The 20-day stochastic does not indicate where to exit the downtrend. A faster stochastic 
+can be used to produce more frequent sell signals that can be applied as follows
+Enter a short sale after the trend has turned down on the fi rst stochastic sell signal 
+(the stochastic crosses the signal line going down).
+Enter a long after the trend has turned up on the fi  rst stochastic buy signal.
+The problem with all timin g rules is that, if prices move hi gher and do not retrace, 
+then there will not be a stochastic signal, or it will occur well after there would have been 
+profi ts in the trade. Many of the lost opportunities can be eliminated by using a faster sto-
+chastic calculation period. It is particularly dangerous to use a timing rule for exiting a po-
+sition. Delays in entering are lost opportunities, but delays exiting are real trading losses.
+Left and Right Crossovers
+The faster %K-slow will usually change direction sooner than the %D-slow, crossing the 
+%D-slow line while it is still moving in the prior trend direction. The opposite case, when
+FIGURE 9.16 20-day stochastic (bottom) and a 60-day moving average for the S&P futures 
+continuation series.
+c09.indd   395c09.indd   395 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+396 TRADING SYSTEMS AND METHODS
+the %D-slow turns fi rst, indicates a slow, stable change of direction and is a more favora-
+ble pattern (Figure 9.17a). Using the fast %K-Slow and the slower %D-Slow, the following 
+patterns have been identifi ed:
+Hinge. A reduction in the speed of either the %K-slow or %D-slow lines, shown as a 
+fl attening out, indicates a reversal on the next day (Figure 9.17b).
+Warning. An extreme turn in the faste r %K-slow (from 2 to 1 2%) indicates at most
+two days remaining in the old trend.
+Extremes. Reaching the extreme %K-slow values of 0 and 100 requires seven consec-
+utive days of closes at the highs (or lows). The test of these extremes, following 
+a pullback, is an excellent entry point.
+Set-up. Although the line chart shows higher highs and lows, if the %D-slow line has
+lower lows, a bear market set-upa  has occurred. Look for a selling opportunity on
+the next rally (Figure 9.17c).
+Failure. An excellent confi  rmation of a change in direction occurs when %K-slow
+crosses %D-slow (after penetratin g the extreme level ), then pulls back to the 
+%D-slow line, but fails to cross it again (Figure 9.17d).
+Creating a Stochastic from the RSI
+Any series or indicator value can be converted to a raw stochastic , %K, without adding KK
+lag by replacing the closing price wit h the indicator value. This creates a measure o f 
+(a)
+ (b)
+(c) (d)
+FIGURE 9.17 Lane’s patterns. (a) Left and right crossings.
+(b) Hinge. (c) Bear market set-up. (d) %K-slow failure.
+c09.indd   396c09.indd   396 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Momentum and Oscillators 397
+where that indicator lies in its high-low range over t he calculation period and may sim-
+plify the generation of buy and sell signals. A stochastic created from an RSI would be11
+n day Stoctt hRcc SIRR
+RSIRSS SIRR
+RSISS-
+todatt y-aa daylaa ow
+-day
+=
+n
+n high -day low− RSISS n
+Williams’s Oscillators
+Larry Williams has been known for his development of trading methods based on oscil-
+lators since his publication of the A/D oscillator in 1972. The three techniques described r
+below have some simi larities, even t hough the last one, t he Ultimate Oscillator, w as 
+published 13 years later.
+A/D Oscillator
+In 1972, Jim Waters and Larry Williams published a description of their A/D Oscillatorr .
+For their method, A /D means accumulation/distribution rather than the popular nota-
+tion of advance/decline, a well-known indicator for stocks. They used a unique form of 
+relative strength, defi ning buying power (BP) andr  selling power (SP) asr
+BP = high − open
+SP = close − low
+where the values used were today ’s open, high, low, and closing prices. The two values, 
+BP and SP , show the additional buying strength (relative to the open) and selling strength 
+(compared to the close) in an effort to measure the implied direction of the day’s trading. 
+This defi nition of buying and selling power is sti ll used today. The combined measure-
+ment, called the Daily Raw Figure (DRF) is calculated as
+DRFRR BP SP
+HLtFF ttPP SPP
+tt L= +
+H2(× )
+The maximum value of 1 is reached when a market opens trading at the low and then
+closes at the hi gh: BPt − SPt = Ht HH − Lt. When the o pposite occurs and the market o pens
+at the high and closes on the lows, the DRF = 0. Each price series develops its own pat-
+terns, which can be smoothed or traded in many ways similar to a momentum index. The 
+Waters-Williams A/D Oscillator solves problems of volatility and limit moves (although 
+there are very few markets with tradin g limits any more) in futures markets. DRF com-F
+pletely adjusts to higher or lower trading ranges because the divisor itself is a multiple of 
+the day’s range; because each day is treated independently, the cumulative values of the
+momentum index are not part of the results.
+11Tushar Chande and Stanley Kroll , The New Technical Trade r (New York: John Wiley & Sons,r
+1994).
+c09.indd   397c09.indd   397 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+398 TRADING SYSTEMS AND METHODS
+This day-to-day evaluation has no memory and causes DRF to be very volatile, yet it 
+still takes on the pattern of the underlying market. If fewer trades are preferred, the DRF 
+can be smoothed. In the example in Table 9.2, a 0.30 exponential smoothing was used (se-
+lected arbitrarily) and the entry bands narrowed from 80-20 to 70-30 to refl  ect fewer ex-
+treme prices. Because the 1973 examples used soybeans, this example will do the same, 
+but for 2011 data. Table 9.2 shows the calculations for the DRF and the smoothed DRF. 
+The DRF is plotted as bars on a scale of 0 to 1.00 in Figure 9.18 and is extremely erratic.
+The solid line is the smoothed DRF. Once plotted, two horizontal lines can be drawn
+to isolate the peaks and bottoms of DRF; the top part becomes a zone representing an 
+overbought condition, and the bottom zone represents oversold. For this chart, the 80-20 
+levels were used, although we expect this to be consistent over time because the range 
+used in t he denominator normalizes volatility. Even though we do not c laim that these 
+thresholds are predictive, the original article by Waters and Williams had lines drawn in a 
+similar place. The thresholds for the smoothed DRF were set at 70-30.
+TABLE 9.2  A/D Oscillator and Trading Signals, Soybeans, January 1, 2011 through March 4, 2011
+Raw DRF 30% DRF Smoothing
+Date Open High Low C lose DRF
+80-20 
+Signal
+Entry
+(Lagged) DRF
+70-30 
+Signal
+Entry
+(Lagged)
+1/3/2011 14 09.00 1422.00 1388.00 1392.00 0.250 0.250
+1/4/2011 1 391.25 1403.50 1370.50 1382.50 0.367 0.285
+1/5/2011 1 385.00 1408.00 1375.00 1406.50 0.826 Sell 0.447
+1/6/2011 14 05.50 1411.75 1389.00 1391.00 0.181 Buy 14 05.50 0.368
+1/7/2011 1389.75 1395.50 1373.25 1378.00 0.236 Buy 1389.75 0.328
+1/10/2011 1 381.00 1407.50 1379.00 1393.50 0.719 Buy 0.445
+1/11/2011 1 395.00 1401.50 1368.25 1370.00 0.124 Buy 0.349
+1/12/2011 1 372.50 1440.00 1372.00 1428.00 0.908 Sell 0.517
+1/13/2011 1431.75 1445.50 1426.00 1429.00 0.429 Se ll 1431.75 0.491
+1/14/2011 14 31.50 1442.50 1418.00 1435.50 0.582 Sell 0.518
+1/18/2011 14 25.25 144 3.00 1421.251 4 26.25 0.523 Sell 0.519
+1/19/2011 14 29.50 1444.75 1415.25 1424.50 0.415 Sell 0.488
+1/20/2011 14 26.00 1434.00 1396.50 1427.25 0.517 Se ll 0.497
+1/21/2011 142 8.75 1440.00 1418.00 1425.25 0.420 Sell 0.474
+1/24/2011 14 25.50 1439.50 1409.75 1417.5 0 0.366 Sell 0.441
+1/25/2011 1417. 251 4 21.00 1383.251 387.50 0.106 Buy 0.341
+1/26/2011 1 388.50 1404.00 1377.25 1398.50 0.687 Buy 1 388.50 0.445
+1/27/2011 14 02.25 1414.00 1391.00 1412.50 0.723 Buy 0.528
+1/28/2011 1414.5 0 1436.25 1405.50 1411.00 0.443 Buy 0.503
+1/31/2011 14 08.25 1426.50 1407.50 1426.00 0.967 Sell 0.642
+2/1/2011 142 6.50 1453.50 1421.25 1451.00 0.880 Sell 142 6.50 0.713 Sell
+2/2/2011 14 52.50 1465.00 1446.50 1457.00 0.622 Sell 0.686 Sell 14 52.50
+→
+→
+→
+→
+→
+→
+c09.indd   398c09.indd   398 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Momentum and Oscillators 399
+0.000
+1/3/20111/10/201
+1
+1/17/201
+1
+1/24/201
+1
+1/31/201
+1
+2/7/20112/14/201
+1
+2/21/201
+1
+2/28/201
+1
+0.100
+0.200
+0.300
+0.400
+0.500
+0.600
+0.700
+0.800
+0.900
+1.000
+Raw DRF
+Smoothed DRF
+FIGURE 9.18  A/D Oscillator.
+Raw DRF 30% DRF Smoothing
+Date Open High Low C lose DRF
+80-20 
+Signal
+Entry
+(Lagged) DRF
+70-30 
+Signal
+Entry
+(Lagged)
+2/3/2011 145 9.00 1465.50 1447.00 1448.50 0.216 Sell 0.545 Sell
+2/4/2011 1451.50 1455.75 1435.25 1446.50 0.378 Sell 0.495 Sell
+2/7/2011 1451.00 1456.75 1434.25 1437.50 0.200 Sell 0.406 Sell
+2/8/2011 1438.00 1450.00 1427.00 1447.25 0.701 Sell 0.495 Sell
+2/9/2011 1450.00 1468.75 1448.00 1464.00 0.837 Sell 0.598 Sell
+2/10/2011 1464.25 1468.00 1443.00 1446.00 0.135 Bu y 0.459 Sell
+2/11/2011 1444.75 1454.50 1423.00 1429.00 0.250 Bu y 1444.75 0.396 Sell
+2/14/2011 1431.75 1438.00 1413.25 1416.00 0.182B u y 0.332 Sell
+2/15/2011 1416.00 1422.00 1378.00 1381.25 0.105 Buy 0.264 Buy
+2/16/2011 1382.251 389.00 1370.00 1378.50 0.401 Buy 0.305 Buy 1 382.25
+2/17/2011 1378.50 1418.75 1378.50 1416.50 0.972 Sell 0.505 Buy
+2/18/2011 1417.50 1421.25 1373.00 1381.00 0.122 Buy 1417. 50 0.390 Buy
+2/22/2011 1391.00 1397.50 1311.00 1311.00 0.038 Buy 1 391.00 0.284 Buy
+2/23/2011 1310.00 1335.00 1296.25 1331.50 0.777 Bu y 0.432B u y
+2/24/2011 1332.25 1336.75 1310.25 1329.25 0.443 Buy 0.436 Buy
+2/25/2011 1328.75 1399.25 1322.00 1375.00 0.799 Buy 0.545 Buy
+2/28/2011 1378.00 1380.25 1357.75 1364.75 0.206 Buy 0.443 Buy
+3/1/2011 1 368.00 1376.50 1353.75 1375.25 0.659 Buy 0.508 Buy
+3/2/2011 1 374.50 1399.00 1372.00 1394.25 0.866 Sell 0.615 Buy
+3/3/2011 1 390.50 1414.50 1384.50 1412.00 0.858 Sell 1 390.50 0.688 Buy
+3/4/2011 141 0.25 1424.50 1395.75 1414.00 0.565 Sell 0.651 Buy
+→
+→
+→
+→
+→
+TABLE 9.2 (continued)
+c09.indd   399c09.indd   399 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+400 TRADING SYSTEMS AND METHODS
+The rules for using the A/D Oscillator were not defi  ned in th e original article, but 
+some simple rules could be:
+ • Sell when the DRF (or smoothed DRF) penetrates into the overbought zone. Close 
+out all accumulated long positions (if any) and go short on the open of the next trad-
+ing day.
+ • Buy and exit the short position when the opposite conditions occur.
+ • All positions are entered on the next open after a signal.
+For risk control, positions could be exited if the DRF does not post a lower value (for 
+shorts) within one or two days, and the opposite for longs. In Table 9.2 no stops were used. 
+Long positions were held until a short signal occurred, and shorts until a long was signal-
+ed. If the DRF (or smoothed DRF) enters an overbought or oversold zone more than once 
+without the opposite zone being entered, an additional position can be added, although 
+that was not done in the example. Following these rules, the A/D Oscillator showed nine 
+trades, six of them profi table. For the smoothed DRF there were only two trades, both 
+pro
+fi table. The amount of smoothing can easily be changed. For more signals, increase the 
+smoothing constant so that it’s greater than 0.30. An Excel spreadsheet and a Trade Station 
+program, both named 
+TSM AD Oscillator, can be found on the Companion Website.
+Although this example was very good, there are potential problems in the A/D Oscil-
+lator. The fi  rst happens on locked-limit days (where the market opens at the allowable 
+limit and does not trade). In that case the open, high, low, and close are all the same and 
+t
+he DRF cannot be ca lculated because t he divisor is zero. Fortunately, there are few
+markets in which that can happen, but it did recently in cotton. A more basic problem 
+concerns gap openings. A much higher opening with a stronger close would also upset 
+the resulting DRF value. Consider the following example:
+Open High Low Close DRF ΔRFs ΣΔDRF
+Monday 43.00 44.00 40.00 41.00 0.25
+Tuesday 42.00 42.00 39.00 40.00 0.17 –0.17 –0.17
+Wednesday 38.50 38.50 38.00 38.00 0.00 +0.17 0.00
+Thursday 42.00 42.00 39.00 40.00 0.17 –0.33 –0.33
+Friday 40.00 43.00 40.00 42.00 0.83 +0.50 +0.17
+Note that on Wednesday, the DRF indicates that the momentum has reversed, but in
+fact the price is falling rapidly and gives no in dication of recovering; it may actua lly be 
+gaining momentum. On Thursday the price soars up and closes in the midrange, but the 
+DRF shows a new downward momentum. The problem seems to be related to lack of as-
+sociation with the prior closing price. The daily movement can take on different appear-
+ances if the entire range was above or below the closing price. To form this link, replace 
+the current high or low wit h t he prior c losing price, in t he manner o f the true rang e
+calculation, if that price was outsi de the current tra ding range. The following example 
+shows that the results smoothed out and leaves the trend intact.
+c09.indd   400c09.indd   400 12/7/12   5:59 PM12/7/12   5:59 PM
+Courtesy www.pdfbooksfree.pk

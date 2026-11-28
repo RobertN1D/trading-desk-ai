@@ -1,0 +1,120 @@
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+Directional strategies imply an expectation on the direction of the future stock price
+movements. Non-directional (a.k.a. neutral) strategies are not based on the future
+direction: the trader is oblivious to whether the stock price goes up or down.
+Directional strategies can be divided into two subgroups: (i) bullish strategies,
+where the trader proﬁts if the stock price goes up; and (ii) bearish strategies, where
+the trader proﬁts if the stock price goes down. Non-directional strategies can be
+divided into two subgroups: (a) volatility strategies that proﬁt if the stock has large
+price movements (high volatility environment); and (b) sideways strategies that
+proﬁt if the stock price remains stable (low volatility environment). Also, one can
+distinguish income, capital gain, hedging strategies, etc. (see, e.g., [Cohen, 2005]).
+In the remainder of this section, unless stated otherwise, all options are for the
+same stock and have the same time-to-maturity (TTM). The moneyness abbrevia-
+tions are: ATM = at-the-money, ITM = in-the-money, OTM = out-of-the-money.
+Also: fT is the payoﬀ at maturity T ; S0 is the stock price at the time t = 0 of
+entering the trade (i.e., establishing the initial position); ST is the stock price at
+maturity; C is the net credit received at t = 0, and D is the net debit required at
+t = 0, as applicable; H = D (for a net debit trade) or H =−C (for a net credit
+trade);9 S∗up and S∗down are the higher and lower break-even (i.e., for which fT = 0)
+stock prices at maturity; if there is only one break-even price, it is denoted by S∗;
+Pmax is the maximum proﬁt at maturity; Lmax is the maximum loss at maturity.
+2.2 Strategy: Covered call
+This strategy (a.k.a. “buy-write” strategy) amounts to buying stock and writing a
+call option with a strike price K against the stock position. The trader’s outlook on
+the stock price is neutral to bullish. The covered call strategy has the same payoﬀ as
+writing a put option (short/naked put).10 While maintaining the long stock position,
+the trader can generate income by periodically selling OTM call options. We have:11
+fT = ST− S0− (ST− K)+ + C = K− S0− (K− ST )+ + C (1)
+S∗ = S0− C (2)
+Pmax = K− S0 + C (3)
+Lmax = S0− C (4)
+2.3 Strategy: Covered put
+This strategy (a.k.a. “sell-write” strategy) amounts to shorting stock and writing a
+put option with a strike price K against the stock position. The trader’s outlook is
+9 H is the net debit for all bought option premia less the net credit for all sold option premia.
+10 This is related to put-call parity (see, e.g., [Stoll, 1969], [Hull, 2012]).
+11 For some literature on covered call strategies, see, e.g., [Pounds, 1978], [Whaley, 2002], [Feld-
+man and Roy, 2004], [Hillet al, 2006], [Kapadia and Szado, 2007], [Che and Fung, 2011], [Mugwagwa
+et al , 2012], [Israelov and Nielsen, 2014], [Israelov and Nielsen, 2015a], [Hemler and Miller, 2015].
+18
+Electronic copy available at: https://ssrn.com/abstract=3247865
+
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+neutral to bearish. The covered put strategy has the same payoﬀ as writing a call
+option (short/naked call). While maintaining the short stock position, the trader
+can generate income by periodically selling OTM put options. We have: 12
+fT = S0− ST− (K− ST )+ + C = S0− K− (ST− K)+ + C (5)
+S∗ = S0 + C (6)
+Pmax = S0− K + C (7)
+Lmax = unlimited (8)
+2.4 Strategy: Protective put
+This strategy (a.k.a. “married put” or “synthetic call”) amounts to buying stock
+and an ATM or OTM put option with a strike price K≤ S0. The trader’s outlook
+is bullish. This is a hedging strategy: the put option hedges the risk of the stock
+price falling. We have: 13
+fT = ST− S0 + (K− ST )+− D = K− S0 + (ST− K)+− D (9)
+S∗ = S0 + D (10)
+Pmax = unlimited (11)
+Lmax = S0− K + D (12)
+2.5 Strategy: Protective call
+This strategy (a.k.a. “married call” or “synthetic put”) amounts to shorting stock
+and buying an ATM or OTM call option with a strike price K≥ S0. The trader’s
+outlook is bearish. This is a hedging strategy: the call option hedges the risk of the
+stock price rising. We have: 14
+fT = S0− ST + (ST− K)+− D = S0− K + (K− ST )+− D (13)
+S∗ = S0− D (14)
+Pmax = S0− D (15)
+Lmax = K− S0 + D (16)
+2.6 Strategy: Bull call spread
+This is a vertical spread consisting of a long position in a close to ATM call option
+with a strike price K1, and a short position in an OTM call option with a higher
+12 The covered put option strategy is symmetrical to the covered call option strategy. Academic
+literature on the covered put option strategy appears to be scarce. See, e.g., [Che, 2016].
+13 For some literature on protective put strategies, see, e.g., [Figlewski, Chidambaran and Ka-
+plan, 1993], [Israelov and Nielsen, 2015b], [Israelov, Nielsen and Villalon, 2017], [Israelov, 2017].
+14 The protective call option strategy is symmetrical to the protective put option strategy.
+Academic literature on the protective call option strategy appears to be scarce. See, e.g., [Jabbour
+and Budwick, 2010], [Tokic, 2013].
+19
+Electronic copy available at: https://ssrn.com/abstract=3247865
+
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+strike price K2. This is a net debit trade. The trader’s outlook is bullish: the
+strategy proﬁts if the stock price rises. This is a capital gain strategy. We have: 15
+fT = (ST− K1)+− (ST− K2)+− D (17)
+S∗ = K1 + D (18)
+Pmax = K2− K1− D (19)
+Lmax = D (20)
+2.7 Strategy: Bull put spread
+This is a vertical spread consisting of a long position in an OTM put option with
+a strike price K1, and a short position in another OTM put option with a higher
+strike price K2. This is a net credit trade. The trader’s outlook is bullish. This is
+an income strategy. We have:
+fT = (K1− ST )+− (K2− ST )+ + C (21)
+S∗ = K2− C (22)
+Pmax = C (23)
+Lmax = K2− K1− C (24)
+2.8 Strategy: Bear call spread
+This is a vertical spread consisting of a long position in an OTM call option with a
+strike price K1, and a short position in another OTM call option with a lower strike
+price K2. This is a net credit trade. The trader’s outlook is bearish. This is an
+income strategy. We have:
+fT = (ST− K1)+− (ST− K2)+ + C (25)
+S∗ = K2 + C (26)
+Pmax = C (27)
+Lmax = K1− K2− C (28)
+2.9 Strategy: Bear put spread
+This is a vertical spread consisting of a long position in a close to ATM put option
+with a strike price K1, and a short position in an OTM put option with a lower
+15 For some literature on bull/bear call/put vertical spreads, see, e.g., [Cartea and Pedraz,
+2012], [Chaput and Ederington, 2003], [Chaput and Ederington, 2005], [Chen, Chen and Howell,
+1999], [Cong, Tan and Weng, 2013], [Cong, Tan and Weng, 2014], [Matsypura and Timkovsky,
+2010], [Shah, 2017], [Wong, Thompson and Teh, 2011], [Zhang, 2015]. Also see [Clarke, de Silva
+and Thorley, 2013], [Cohen, 2005], [Jabbour and Budwick, 2010], [McMillan, 2002], [The Options
+Institute, 1995].
+20
+Electronic copy available at: https://ssrn.com/abstract=3247865

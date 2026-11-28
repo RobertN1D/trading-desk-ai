@@ -1,0 +1,142 @@
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+to fundamental analysis and – even more importantly – to the investors’ perception
+of how stock prices/returns “should” behave based on the companies’ fundamentals.
+However, here too it is important to keep in mind that the stock market – an imper-
+fect man-made construct – is not governed by laws of nature the same way as, say,
+the motion of planets in the solar system is governed by fundamental laws of gravity
+(see, e.g., [Kakushadze, 2015d]). The markets behave the way they do because their
+participants behave in certain ways, which are sometimes irrational and certainly
+not always eﬃcient. In this regard, the key diﬀerence between technical analysis
+strategies and statistical arbitrage strategies is that the latter are based on certain
+perceptions trickled down from longer holding horizons (fundamental analysis based
+strategies) to shorter horizons (statistical arbitrage) further enhanced by statistics,
+i.e., the fact that these strategies are based on a large number of stocks whose
+properties are further “stratiﬁed” according to some statistical and other features.
+This brings us to the second point relating to precisely these “stratiﬁcations” in
+the context of statistical arbitrage. Thus, in Subsection 3.10 we can use a binary
+industry classiﬁcation matrix as the loadings matrix Ω iA. Such industry classi-
+ﬁcations are based on pertinent fundamental/economic data, such as companies’
+products and services, revenue sources, suppliers, competitors, partners, etc. They
+are essentially independent of the pricing data and, if well-built, tend to be rather
+stable out-of-sample as companies seldom jump industries. However, binary classi-
+ﬁcations can also be built based purely on pricing data, via clustering algorithms
+(see, e.g., [Kakushadze and Yu, 2016b]). Alternatively, the matrix Ω iA can be non-
+binary and built using, say, principal components (see, e.g., [Kakushadze and Yu,
+2017a]). Some of the columns of Ω iA can be based on longer-horizon style risk fac-
+tors such as value, growth, size, momentum, liquidity and volatility (see, e.g., [Ang
+et al, 2006], [Anson, 2013], [Asness, 1995], [Asness et al, 2001], [Asness, Porter and
+Stevens, 2000], [Banz, 1981], [Basu, 1977], [Fama and French, 1992], [Fama and
+French, 1993], [Haugen, 1995], [Jegadeesh and Titman, 1993], [Lakonishok, Shleifer
+and Vishny, 1994], [Liew and Vassalou, 2000], [P´ astor and Stambaugh, 2003], [Sc-
+holes and Williams, 1977]), 73 or shorter-horizon style factors [Kakushadze, 2015c].
+4 Exchange-traded funds (ETFs)
+4.1 Strategy: Sector momentum rotation
+Empirical evidence suggests that the momentum eﬀect exists not only for individual
+stocks but also for sectors and industries.74 A sector momentum rotation strategy is
+73 For (il)liquidity related considerations, also see, e.g., [Amihud, 2002].
+74 For some pertinent literature, see, e.g., [Cavaglia and Vadim, 2002], [Conover et al , 2008],
+[Doeswijk and Vliet, 2011], [Dolvin and Kirby, 2011], [Gao and Ren, 2015], [Hong, Torous and
+Valkanov, 2007], [Levis and Liodakis, 1999], [Moskowitz and Grinblatt, 1999], [O’Neal, 2000],
+[Sefton and Scowcroft, 2005], [Simpson and Grossman, 2016], [Sorensen and Burke, 1986], [Stoval,
+1996], [Swinkels, 2002], [Szakmary and Zhou, 2015], [Wang et al , 2017].
+61
+Electronic copy available at: https://ssrn.com/abstract=3247865
+
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+based on overweighing holdings in outperforming sectors and underweighing holdings
+in underperforming sectors, where the “outperformance” and “underperformance”
+are based on momentum during the past T -month formation period (which typically
+ranges from 6 to 12 months). ETFs concentrated in speciﬁc sectors/industries oﬀer
+a simple way to implement sector/industry rotation without having to buy or sell
+a large number of underlying stocks. Similarly to Subsection 3.1, as a measure of
+sector/industry momentum, we can use the corresponding ETF’s cumulative return:
+Rcum
+i (t) = Pi(t)
+Pi(t + T )− 1 (361)
+Here Pi(t) is the price of the ETF labeled by i. (As above, t + T is T months in the
+past w.r.t. t.) Right after time t, the trader can, e.g., buy the ETFs in the top decile
+by Rcum
+i (t) and hold the portfolio for a holding period (typically 1 to 3 months).
+Dollar-neutral strategies can also be constructed by, e.g., buying ETFs in the top
+decile and shorting ETFs in the bottom decile (as stocks, ETFs can be shorted). 75
+4.1.1 Strategy: Sector momentum rotation with MA ﬁlter
+This is a variation/reﬁnement of the sector momentum rotation strategy. An ETF
+in the top (bottom) decile is bought (sold) only if it passes an additional ﬁlter based
+on a moving average MA( T′) of this ETF’s price:
+Rule =
+{
+Buy top-decile ETFs only if P > MA(T′)
+Short bottom-decile ETFs only if P < MA(T′) (362)
+Here P is the ETF’s price at the time of the transaction, and MA( T′) is computed
+using daily prices (T′ can but need not be equal T ; e.g., T′ can be 100 to 200 days).
+4.1.2 Strategy: Dual-momentum sector rotation
+In long-only strategies, to mitigate the risk of buying ETFs when the broad market
+is trending down, relative (i.e., cross-sectional) momentum of sector ETFs can be
+augmented by the absolute (i.e., time-series) momentum of, e.g., a broad market
+index ETF (see, e.g., [Antonacci, 2014], [Antonacci, 2017]). 76 So, a long position
+based on the sector rotation signal (discussed above) is established only if the broad
+75 For some literature on ETFs, see, e.g., [Agapova, 2011a], [Aldridge, 2016], [Ben-David,
+Franzoni and Moussawi, 2017], [Bhattacharya et al , 2017], [Buetow and Henderson, 2012], [Clif-
+ford, Fulkerson and Jordan, 2014], [Hill, Nadig and Hougan, 2015], [Krause, Ehsani and Lien,
+2014], [Madhavan, 2016], [Madura and Ngo, 2008], [Nyaradi, 2010], [Oztekin et al , 2017].
+76 For some additional literature on relative momentum, absolute momentum and related topics,
+see, e.g., [Ahn, Conrad and Dittmar, 2003], [Bandarchuk and Hilscher, 2013], [Berk, Green and
+Naik, 1999], [Cooper, Gutierrez and Hameed, 2004], [Fama and French, 2008], [Hurst, Ooi and
+Pedersen, 2017], [Johnson, 2002], [Liu and Zhang, 2008], [Moskowitz, Ooi and Pedersen, 2012], [Sagi
+and Seasholes, 2007], [Schwert, 2003], [Zhang, 2006].
+62
+Electronic copy available at: https://ssrn.com/abstract=3247865
+
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+market index has an upward trend; otherwise, the total available funds are invested
+into an ETF (e.g., gold or Treasury ETF) uncorrelated with the broad market index:
+Rule =
+{
+Buy top-decile ETFs if P > MA(T′)
+Buy an uncorrelated ETF if P≤ MA(T′) (363)
+Here P is the broad market index ETF’s price at the time of the transaction, and
+MA(T′) is the moving average of this ETF’s price. Typically, T′ is 100 to 200 days.
+4.2 Strategy: Alpha rotation
+This is the same as the sector momentum rotation strategy with the cumulative
+ETF returns Rcum
+i replaced by ETF alphas αi, which are the regression coeﬃcients
+corresponding to the intercept in a serial regression of the ETF returns77 Ri(t) over,
+e.g., the 3 Fama-French factors MKT(t), SMB(t), HML(t) (see fn. 50): 78
+Ri(t) = αi + β1,i MKT(t) + β2,i SMB(t) + β3,i HML(t) + ϵi(t) (364)
+4.3 Strategy: R-squared
+Empirical studies for mutual funds (see, e.g., [Amihud and Goyenko, 2013], [Fer-
+son and Mo, 2016]) and ETFs (see, e.g., [Garyn-Tal, 2014a], [Garyn-Tal, 2014b])
+suggest that augmenting alpha by an indicator based on R2 of a serial regression
+of the returns Ri(t) over multiple factors, e.g., the 3 Fama-French factors MKT( t),
+SMB(t), HML(t) plus Carhart’s momentum factor MOM( t) (see fn. 50), adds value
+in forecasting future returns. Thus, from the serial regression
+Ri(t) = αi + β1,i MKT(t) +β2,i SMB(t) +β3,i HML(t) +β4,i MOM(t) +ϵi(t) (365)
+we can estimate αi (the regression coeﬃcients corresponding to the intercept) and
+the regression R2, which is deﬁned as (“SS” stands for “sum of squares”):
+R2 = 1− SSres
+SStot
+(366)
+SSres =
+N∑
+i=1
+ϵ2
+i (t) (367)
+SStot =
+N∑
+i=1
+(Ri(t)− R(t))2 (368)
+R(t) = 1
+N
+N∑
+i=1
+Ri(t) (369)
+77 Typically, the estimation period is 1 year, and Ri(t) are daily or weekly returns.
+78 Alpha here is Jensen’s alpha deﬁned for ETF returns as opposed to mutual fund returns
+as in [Jensen, 1968]. For some additional literature related to Jensen’s alpha, see, e.g., [Bollen
+and Busse, 2005], [Droms and Walker, 2001], [Elton, Gruber and Blake, 1996a], [Goetzmann and
+Ibbotson, 1994], [Grinblatt and Titman, 1992], [Jan and Hung, 2004].
+63
+Electronic copy available at: https://ssrn.com/abstract=3247865

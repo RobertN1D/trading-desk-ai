@@ -1,0 +1,1382 @@
+Risk Control 1031
+of return and its annualized risk. Risk is most often the standard deviation of the annual 
+returns; however, other measurements will be discussed in the next sections.
+The effi cient frontier is a way of visualizing which choices would be made by any 
+rational investor. Suppose there were 8 different investment programs, and all of them 
+reported their annualized rate of return and the annualized risk. These could then be plot-
+ted in Figure 23.3. Let us also assume that these investments represented a good sample 
+of all risk and return combinations.
+A rational investor is one who wants the highest return for the lowest risk. Therefore, 
+given a choice between investment D and investment C, we would choose C because it had 
+the same risk but a substantially higher return. Similarly, if we were given a choice between 
+investment D and investment A, we would choose investment A because it has the same re-
+turn with a much lower risk. Given a choice of any two investments, displayed on a chart of 
+risk and return, a rational investor will always choose the one that is higher and to the left.
+The effi  cient frontier is a curve plotted through those investment alternatives that 
+have the highest returns for a given risk, or the lowest risk for a given return. An investor 
+FIGURE 23.2 Investor utility curves.
+Source: R. J. Teweles, C. V. Harlow, and H. L. Stone, The Commodity Futures 
+Game: Who Wins, Who Loses, Why? (New York: McGraw-Hill, 1974), 133. © 1974. 
+Reprinted with permission of The McGraw-Hill Companies.
+R
+FIGURE 23.3 The effi  cient frontier. The 
+line drawn from R, the risk-free return, 
+touches the effi   cient frontier at the point of 
+best return to risk ratio, B.
+c23.indd   1031c23.indd   1031 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1032 TRADING SYSTEMS AND METHODS
+seeking greater returns with a higher tolerance for risk will choose an investment further 
+to the right on the curve; one with a lower risk tolerance must select a program farther to 
+the left and lower, with less return.
+The optimal point on the effi cient frontier is where the return-to-risk ratio is a maxi-
+mum. This is also the point where a line, drawn from the risk-free return on the left scale 
+upwards to the right, is tangent to the curve. Nevertheless, not all investors choose this 
+point because the absolute level of risk may be too high, or the absolute returns too low. 
+Investors’ risk preferences are personal and unique. Finding the optimal portfolio selec-
+tion is discussed in detail in Chapter 24.
+Common Sense Management of Risk
+Risk control is as much an issue of common sense as it is complex rules and mathematics. 
+Most of this chapter shows how various rules, measurements, and leveraging techniques 
+can reduce risk for both discretionary and algorithmic trading; however, successful trad-
+ers have applied common sense, without complex formulas, for a long time. Some of 
+these successful principles are:
+ 1. Only risk a small amount of total capital on any one trade. The total amount risked 
+should allow you to comfortably survive a number of losses in a row. No trade should 
+ever risk more than 5% of the invested capital.
+ 2. Know your exit conditions in advance. There should be a clear exit criterion for 
+every trade, even if the exact loss cannot be known in advance. 
+ 3. Large profi  ts mean large risk. If the average profi  ts or average losses are too large 
+relative to the investment, then smaller positions should be taken. 
+ 4. Exit a trade quickly. Exit a trade as soon as you recognize that it has gone wrong. 
+Don’t try to manage the loss. Many fl  oor traders believe that the smartest trader is the 
+fi  rst one out.
+ 5. Don’t meet margin calls. Experienced traders believe that a margin call is an objec-
+tive statement of a trade that’s gone wrong, or a system that is not meeting expecta-
+tions. It is a time to review trading performance rather than invest more.
+ 6. Liquidate your worst position fi rst when lightening up. The profi table trades have 
+proved that they are trending or performing properly; the losing ones have proved 
+they are not. Stay with the good positions and liquidate the worst.
+ 7. Be consistent with your trading philosophy.  If you are a trend follower, then keep 
+losses small and let profi  ts run. You cannot be a trend follower by taking profi  ts 
+whenever they occur.
+ 8. Be sure the trading profi  le is compatible with your risk preference. You cannot fol-
+low a strategy that takes risks that are uncomfortably large. Be sure that profi  le is 
+agreeable to you.
+ 9. Plan for contingencies. Nothing ever goes as planned, and you must be prepared for in-
+frequent but important exceptions, such as a price shock. Do not be undercapitalized.
+c23.indd   1032c23.indd   1032 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Risk Control 1033
+LIQUIDITY
+The ability to implement any trading program is directly related to the liquidity of the 
+market. Even though liquidity can have more than one meaning, lack of liquidity has only 
+one trading result—poor execution. A liquid market does not necessarily mean good 
+fi lls, but an illiquid market assures bad ones. Two types of illiquidity most often encoun-
+tered in the markets are:
+ 1. Fast markets, in which there are mostly buyers or sellers, and few traders willing to 
+take the other side of the position.
+ 2. Inactive markets, usually the smaller cap stocks, deferred futures contracts, and 
+many ETFs, where there is less commercial or institutional interest.
+The fast market is the result of developing news or an economic report where 
+everyone has the same interpretation of the direction that prices should move. In futures 
+this may be combined with a supply/demand imbalance or a perceived imbalance. Once 
+a large number of buy orders fl  ood the market, specialists, market makers, and locals all 
+stand aside (or widen the bid-asked spread and offer very small quantity) rather than be 
+run over. The few arbitrageurs, hedgers, and risk-seeking traders willing to take the op-
+posite position do little to offset the vast number of orders that continue to push prices 
+in one direction. In the inactive market, a large premium must be paid to attract another 
+trader to take the opposite side. This only succeeds when the bid or offered price clearly 
+appears to give the other trader a guaranteed short-term profi t.
+An illiquid market causes poor executions, which is the largest part of transaction 
+costs and is sometimes too large to overcome. Ginter and Richie
+3 have described this as 
+a function of the order size, volume, and the speed of the market, in a single formula that 
+applies to the futures markets, but could be adapted to individual equities:
+CK QV
+LLco
+=× ×
+×
+where   C = cost of execution due to liquidity 
+Q = size of the order entered 
+V = volatility of the market
+Lc =  volume of the market (all contract months for futures or possibly the 
+combined volume of highly correlated equities)
+Lo = volume of the specifi  c delivery month or individual equity 
+K = constant factor
+3 G. Ginter and J. Richie, “Data Errors and Price Distortions,” in Perry J. Kaufman, ed., Technical 
+Analysis in Commodities (New York: John Wiley & Sons, 1980).
+c23.indd   1033c23.indd   1033 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1034 TRADING SYSTEMS AND METHODS
+The volatility V might be the daily price range, annualized volatility, or implied volatil-
+ity. This provides a way to measure how much volume would move the market a specifi ed 
+number of points. The total volume (liquidity) Lc is important because it implies liquidity 
+due to interdelivery spreading in futures. If applied to stocks, added liquidity may come 
+from activity in a closely correlated industrial group. Volume also serves as a measure-
+ment of the general interest in the product or in the related stock group. Increased trading 
+in other futures market delivery months, or in similar stocks, is a sign of growing interest.
+The constant factor K  varies according to the type of the execution order being 
+placed and the current direction of the price with regard to that order. If prices are mov-
+ing higher and a buy order is placed, K will be large; if prices are moving higher and a sell 
+order is placed, K will be smaller. The investor can see that transaction costs, including 
+commissions and execution slippage, will have considerably greater impact on systems 
+that trade more often, have smaller average profi  ts, and trade in the direction of the 
+trend. Given a choice between systems of equal gross profi  ts, the investor should favor 
+the method of fewest trades in the most liquid markets.
+MEASURING RETURN AND RISK
+Risk and return are the two most important criteria for measuring performance and for 
+determining that one trading method is better than another. Looking at only returns is 
+not enough. However, the ways in which these and other measures can be combined to 
+express the quality of performance varies considerably. For example, returns are often 
+the annualized rate of return (see Chapter 2), but they can also be expressed as the slope 
+of a straight line drawn through the daily or monthly returns. Risk has many more varia-
+tions from the annualized standard deviation of returns to measurements of drawdown 
+and time to recovery. The following section gives an overview of these techniques.
+Risk Characteristics of a Trading Model
+Before either risk or returns can be measured, it is necessary to have a strategy that has 
+produced historic results, whether real or theoretical. The use of actual trading results is 
+always better because it will show larger equity swings than hypothetical performance, re-
+gardless of how conscientiously you have performed the development and testing. Hypo-
+thetical results are always optimistic. In some cases, techniques such as analyzing trends 
+in returns do not work with theoretical results but can be a great benefi t in real trading. 
+Suppose there is a choice of systems to trade, and the daily equity of each is avail-
+able. If only one can be selected, which should it be? There are some characteristics of 
+performance that are normally considered better:
+ 1. Larger profi  ts rather than smaller profi  ts because it leaves more room for execution 
+error.
+ 2. Upwards equity surges (profi  ts) over downward surges (losses).
+c23.indd   1034c23.indd   1034 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Risk Control 1035
+ 3. A shorter time-to-recovery rather than prolonged drawdowns.
+ 4. Less time in the market because it avoids price shocks.
+Results are always relative. If your choice is between a buy-and-hold portfolio in 
+stocks with a return of 8% and risk of 11%, compared to a simple moving average system 
+of S&P futures with 12% returns and 13% risk, then the moving average system is clearly 
+better, although far from being a money machine. To fi  nd the best choice always include 
+a benchmark. Most often this is the result of a theoretical portfolio of 60% stocks (using 
+the S&P) and 40% Treasury bonds (using the Lehman Brothers Treasury Index).
+The Sharpe Ratio and Information Ratio
+The classic measurement of performance is the Sharpe ratio (SR), expressed as
+σ= −SR EI
+where  E = the expected return (the annualized rate of return)
+I = the risk-free interest rate (usually the 3-month rate)
+σ =  the standard deviation, or fl  uctuation, of the periodic returns (the 
+annualized volatility)
+Calculations for the annualized rate of return and annualized volatility are given in 
+Chapter 2. For practical purposes, I  is often omitted, with the simplifi  ed form called 
+the information ratio, the most common performance statistic. The risk-free return,  I, 
+cannot be omitted when there is interest income on unused capital, or on some part of 
+the account balance, that has been imbedded in the performance. For futures trading, 
+interest can be earned daily on a large part of the market-to-market value of the account. 
+For a comparison of different investments, it is necessary to specifi  cally identify which 
+returns include interest income. In the world of Commodity Trading Advisors (CTAs), 
+there may be a performance hurdle, such as the yield on the 3-month Treasury bill, before 
+any incentive is paid.
+The Sharpe and information ratios satisfy the fi  rst universal criterion of system se-
+lection, that all else being equal (primarily risk), higher profi  ts are better. It does not 
+satisfy either of the other criteria illustrated in Figure 23.4 because it cannot distinguish 
+between:
+ 1. Consecutive small losses (System B) and alternating small losses (System A), shown 
+in Figure 23.4a.
+ 2. Large surges of profi  ts and large losses, shown in Figure 23.4b. 
+Clearly, System A is best in both cases. Also note that performance of monthly returns 
+is always better than results based on daily returns because it is inherently smoothed. It 
+c23.indd   1035c23.indd   1035 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1036 TRADING SYSTEMS AND METHODS
+is unlikely that the end-of-month net asset value (NAV) will be either the lowest or high-
+est of the month, although highest is more likely than lowest.
+Treynor Ratio
+An additional measure of return to risk is the Treynor ratio (TR), the annualized return 
+less the risk-free return, all divided by beta, the relative volatility of the current portfolio 
+compared to a benchmark, usually the S&P
+β= −TR AROR I
+t
+t
+t
+Average Maximum Retracement
+Schwager4 has presented a comprehensive study of risk and return evaluation tech-
+niques. Although each method may emphasize a particular equity trait, he seems to favor 
+(a)
+(b)
+FIGURE 23.4 Two cases in which the Sharpe 
+ratio falls short. (a) The order in which profi ts and 
+losses occur. (b) Surges in profi  ts versus evenly 
+distributed losses.
+4 Jack D. Schwager, A Complete Guide to the Futures Markets (New York: John Wiley & Sons, 1984).
+c23.indd   1036c23.indd   1036 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Risk Control 1037
+the Average Maximum Retracement (AMR). This method fi  nds the average equity draw-
+down, the difference between the current value in the account and the highest past value, 
+by ignoring all days when equity was on new highs.
+AMR n POS MCE TE1
+t
+itn
+t
+ii
+1
+∑ ()=−
+=− +
+where POS X
+xx
+x()
+if 0
+0i f 0=
+>
+<
+⎧
+⎨⎪
+⎩⎪
+and    MCE = closed-out equity (realized profi  ts) on any trade entry date prior to i 
+TEi = total equity on day i 
+n = total number of days of equity data or the calculation period
+When TEi > MCEi, then equity is on a new high and all traders will have a profi t on day 
+i, regardless of when they began. Schwager suggests that a much simpler computation 
+would use only the low equity day of each month; it would give a rough but good ap-
+proximation.
+Measuring only the drawdowns is a concept similar to semivariance and is valuable 
+because the distribution of profi  table returns compared to losing returns is not sym-
+metric; therefore, the standard deviation does not express it correctly and may bias the 
+results in favor of profi  table days, giving you an understated picture of risk.
+Largest Loss and the Calmar Ratio
+Measurements such as Schwager’s AMR, and even the basic standard deviation, are good 
+for comparing the long-term performance of one system against another; however, they 
+lack a certain reality of simply looking at the largest loss seen over the test period. John 
+Sweeney calls this the maximum adverse excursion,
+5 advocating that traders should 
+minimize the size of their largest loss.
+Consider the standard deviation of equity changes, showing that in any month there 
+is a 68% chance that your returns will be between 15% and −5% (a mean of 5% and a stand-
+ard deviation of 10%). There is only a 2.5% chance that you will lose more than 15% in one 
+month (2 standard deviations, one sided); therefore, there is a 50% chance you will lose 
+that 15% in one of the fi rst 20 months (20 ÷ 2.5). Yet probability shows that you should 
+lose more if you keep trading or less if you stop sooner.
+The largest historic loss, called the maximum drawdown, is a practical alternative. 
+It simply states that the trading program did lose 15% during one month of a 3-year test. 
+While it is possible, and even likely, that the program will have a larger loss in the future, 
+5 John Sweeney, “Maximum Adverse Excursions for Stops,” Technical Analysis of Stocks & Com-
+modities (April 1987).
+c23.indd   1037c23.indd   1037 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1038 TRADING SYSTEMS AND METHODS
+you must be prepared for a 15% loss in a single month. The relationship of the drawdown 
+to the returns are expressed as the Calmar ratio
+=Calmar ratio AROR
+Max drawdown
+t
+t
+t
+where max drawdown as of day t is the largest historic drawdown, peak to valley, from 
+the beginning of the data to today.
+Using the historic drawdown is practical but not without problems. In the previous 
+chapter on testing, there were many cases where fi  nal system profi  le benefi  tted from 
+unintentional overfi tting. Even when parameters were chosen from a robust section of 
+the test surface, they might all have looked good because the timing avoided a particu-
+larly bad price shock. Then the theoretical maximum drawdown might be understated. 
+Even if not overfi  tted, then the future always brings larger profi  ts and especially larger 
+drawdowns.
+Sortino Ratio
+A variation on both the Sharpe ratio and semivariance, the Sortino ratio includes only 
+the downside risk in the denominator and replaces the risk-free threshold with a mini-
+mum acceptable return (MAR) in the numerator. Then the Sortino ratio is calculated as
+SR AROR MAR
+PE E()
+t
+t
+ttσ= −
+−
+MAR may be the risk-free rate of return or any other threshold set by the investor. The 
+denominator is the standard deviation of all the negative equity excursions, the differ-
+ence between the peak equity (PE) and the current equity (E), not equal to zero, on each 
+day during the calculation period. 
+Ulcer Index
+Investors have increased anxiety as current returns drop farther below the highest re-
+turns previously achieved. This can be measured by the Ulcer Index (UI)
+6 a form of 
+semivariance, similar to Schwager’s Average Maximum Retracement, that produces a 
+statistical measure of relative declines on all days that were not new high returns.
+UI
+D
+n
+t
+itn
+t
+i1
+2
+∑= =− +
+6 Created by Peter Martin in 1987, it appeared in a book by Peter Martin and Byron McCann, The 
+Investor’s Guide to Fidelity Funds (New York: John Wiley & Sons, 1989).
+c23.indd   1038c23.indd   1038 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Risk Control 1039
+where  D =  the difference between the highest equity as of day i and the actual equity 
+on day i
+n = the number of days in the equity stream
+If the equity on day i is a new high equity, then Di = 0. As UI increases, investors are more 
+anxious about performance.
+Potential Risk
+Risk is never a single value; it is a probability, and the standard deviation is the tool 
+most often used for fi nding that relationship. Even if a drawdown has occurred that is 
+larger than the previous maximum drawdown, there is still a small chance that another, 
+even larger drawdown will occur. It is unreasonable to think that all future losses will be 
+smaller than the maximum already experienced. This potential for loss can be expressed 
+as a probability with two different measurements over n days:
+ 1. Probability of a drawdown (DP). This is essentially the method used by Schwager 
+and the Ulcer Index. Calculate the standard deviation of all daily drawdowns, D
+i, 
+measured from the most recent equity high to today’s equity value. When today’s 
+equity is also a new high equity, the value used is zero.
+=DP stdev D()
+i
+where i = 1, n, and n is only those days where a drawdown existed, that is Di ≠ 0.
+ 2. Semivariance (SV). Calculate the linear regression of the equity stream or NAV, then 
+fi nd the standard deviation of all drawdowns, D
+i, below the corresponding value of 
+the straight line fi t, p′i. Semivariance will produce a smaller value than DP because 
+the values on the straight line will be lower than the peak equity.
+DP is a more conservative version of both Schwager and the Ulcer Index because it 
+omits those days on which the equity made a new high. The standard deviation will be 
+increased in proportion to the number of days omitted. With either measure, DP and SV 
+represent the value of 1 standard deviation. Therefore, there is a 16% chance that there 
+will be a drawdown greater than DP or SV over the next n days. There is only a 2.5% 
+chance of a drawdown of twice that amount over the next n days.
+Either of these measurements can be used to form a ratio of return to risk, called a 
+drawdown ratio (DR):
+DR
+t = ARORt    /DPt
+or
+DRt = ARORt    /SVt
+where ARORt = the annualized return on investment on day t.
+c23.indd   1039c23.indd   1039 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1040 TRADING SYSTEMS AND METHODS
+These ratios satisfy all three of the original criteria: higher profi  ts are favored be-
+cause the rate of return is in the numerator, the order of profi ts and losses will result in 
+larger and smaller net equity drops, and large gains are not penalized because only the 
+drawdowns are used to measure risk.
+Conservative investors may want to include some additional simple considerations 
+of potential risk. All else being equal, systems will have greater risk if:
+ 1. They are tested with smaller samples.
+ 2. They have few historic equity drops (also likely to be a poor sample).
+ 3. They concentrate on fewer product groups (not well diversifi ed).
+ 4. They compound positions.
+Annualized Volatility
+The annualized volatility is mentioned separately because is it the most common way to 
+express risk. It is simply the annualized standard deviation, previously given in Chapter 
+2 but used throughout this book.
+Vr i t n t( ) 252,  1, ti σ=× = − +
+where r represents the returns for the past n days and 252 is the number of trading days 
+in the year. Analysts simply call this volatility. Even though we know that returns are not 
+symmetric, this remains the most common measurement of risk. In portfolio analysis, 
+this will be used to determine the target volatility.
+Value at Risk
+Value at Risk (VaR) is used in most companies to assess whether the current market posi-
+tions are likely to produce a loss that is unacceptably large over the next few days. It is dif-
+ferent from volatility given in the previous section because it attempts to anticipate risk, 
+even though it is done using historic risk. This is done by fi nding the probability of loss of 
+the current market positions based on past market movement. For example, Bank Two 
+holds large short positions in fi  xed income futures to protect loan commitments at cur-
+rent levels. They also hold a wide variety of foreign currencies, of which 50% are hedged 
+with forward contracts. If interest rates drop or the U.S. dollar strengthens, they could 
+show large losses in their futures positions. According to bank policy, the loss allowed in 
+a single day must be kept to under 0.5% of cash value of these commitments. If there is a 
+potential risk exceeding that amount, the futures position must be immediately reduced.
+VaR is a combination of cross-correlations between markets for which there is ex-
+posure, the position sizes, the volatility of those markets, the projected time period over 
+which the risk will be forecast, and a confi  dence interval to determine the risk tolerance. 
+Using the return series for the interest rate and FX exposure held by Bank Two, the 
+variance-covariance solution for VaR can be calculated as
+7
+7 Jacques Longerstaey, RiskMetrics™ Technical Document, 4th ed. (Morgan Guaranty Trust Com-
+pany, riskmetrics@jpmorgan.com).
+c23.indd   1040c23.indd   1040 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Risk Control 1041
+VaR (2 )IR FX IR FX IR FX
+22
+,σσ ρ σσ=+ + ×× ×
+where   σ = the standard deviation of the return series for the individual markets 
+p = the cross-correlation between the two return series
+In this example, the return series refl  ects the position size and volatility of the exposure. 
+This formula implies a VaR projected period of 1 day.
+For example, Bank Two holds 1 million in EURUSD, which have a daily standard 
+deviation of 0.565%. If the current EURUSD rate is 1.25, then the market value of the 
+position is USD 1.25 million. It also holds a EUR 1 million position in 10-year Eurobunds, 
+which show a standard deviation of 0.605% and a market value of USD 1.25 million. Using 
+1.65 standard deviations to represent the 95% confi dence level, and making the assump-
+tion that r
+i/σI is normally distributed, and the EURUSD exchange rate should not drop 
+more than 0.565 × 1.65 = 0.932% (less than 1%) on a single day, 95% of the time. The 
+Eurobunds should drop less than 0.605 × 1.65 = 0.998% on a single day. We could then 
+expect the approximate risk of the FX position to be USD 1.25 million × 0.932% = USD 
+11,650 and the risk of the Eurobund position to be $1.25 million × 0.998% = USD 12,475 
+over the next 24 hours.
+The total risk of the FX and Eurobund positions is not the sum of the two risks, 
+because correlations between the two markets may show that price movement of one 
+market is partially offset by opposite movement in the other market. In this example, 
+the correlation of the returns of two markets is −0.27, showing that there is a noticeable 
+offsetting effect. Applying these values to the previous formula gives
+VaR 12475 11650 2 0.27 12475 11650t
+22
+()=+ + × − × ×
+VaRt = USD 17,068
+The value at risk for the next 24 hours is far less than the sum of the two individual mar-
+ket risks because their price movements tend to offset each other.
+A more general calculation of VaR uses separate values for the underlying prices, the 
+position size, the time period, and the confi  dence interval. For three assets, this is
+σ σ σ σσ σσ σσ
+=×
+× +++ + +
+VaR CI P
+wx wx wx wwxx r wwxx r wwxx r222
+i
+1
+2
+1
+2
+1
+2
+2
+2
+2
+2
+2
+2
+3
+2
+3
+2
+3
+2
+1 2 1 2 1 2 12 1 3 1 3 1 3 13 2 3 2 3 2 3 23
+where  CI =  the confi  dence interval (expressed as 1.65 standard deviations for a 5% 
+probability 
+P = the VaR calculation period (5 is a projected period of 5 days)
+wi = the weighting factor, or relative position size 
+xt = the current value or price of the asset on the current day t
+σi = the annualized volatility, shown below 
+rij = the cross-correlation between market i and market j
+c23.indd   1041c23.indd   1041 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1042 TRADING SYSTEMS AND METHODS
+Cross-correlations can be found using the spreadsheet function correl or can be calculat-
+ed directly from the formula in Chapter 6. The volatility, σi, is calculated using the prices, 
+xi, over n days, as the standard deviation of the price changes, annualized:
+σ =×
+= − −
+−
+stdev d
+d xx
+x n
+252 ( )
+over the past days
+ii
+i
+tt
+t
+1
+1
+The square root of 252 is used to annualize the daily values.
+In the practical implementation of risk control, VaR would be calculated before the 
+close of trading and, if its value exceeds the threshold amount, action can be taken to 
+reduce the exposure on the same day.
+Generalized VaR Calculation
+The probability of loss at the end of a forecast period, PE, is calculated as the difference 
+between the cumulative percentage loss over that period and the cumulative expected 
+return, dividing this value by the cumulative standard deviation, and applying the stand-
+ard deviation of a normal distribution to give a probability estimate.
+8
+μ
+σ= +−⎡
+⎣⎢
+⎤
+⎦⎥PN LT
+T
+ln(1 )
+E
+where N[ ] = the cumulative normal distribution function
+L = the cumulative percentage loss in periodic units 
+μ = the annualized expected return in continuous units 
+T = the number of years in the horizon, where 1 day is ½½52½½52½½
+σ = the standard deviation of continuous units
+In this process, the compounding of periodic returns results in a lognormal distribu-
+tion, while the continuous returns and standard deviation are normally distributed. To 
+calculate VaR, this calculation is changed to specify the probability, Z, and solve for the 
+size of the threshold loss.
+=− − μσ −VaR W(e 1)TZ T
+where    e = the base of the natural logarithm (2.7128)
+Z = the chosen probability deviate (for example, 5% is 1.65) 
+W = the initial value of the asset
+The result of this calculation gives the probability of loss at the end of the period, T, 
+and does not refl  ect any losses that might have occurred during the period (if T is greater 
+8 Mark Kritzman and Don Rich, “The Mismeasurement of Risk,” Financial Analysts Journal (May/
+June 2002). This entire section uses material from the Kritzman and Rich article.
+c23.indd   1042c23.indd   1042 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Risk Control 1043
+than 1 day). Losses during the period will always be at least as large as the loss at the end 
+of the period.
+A Simpler Value at Risk
+There are three calculation methods associated with Value at Risk: variance-covariance, 
+historical, and Monte Carlo. The section above discussed the classic variance-covariance 
+approach, but most analysts will fi  nd the historical method easier to implement and in-
+tuitively simpler. In essence, to calculate the VaR for today, take today’s market positions 
+and apply them to the data from the past, say, 1 year (252 days). Specifi cally,
+9
+ 1. Given n markets or assets, each with positions (contracts or shares) w1, w2, …, w n.
+ 2. Calculate the returns for the past k days (k = 252) as ri = pi/pi–1 – 1, i = t – k + 1,t.
+ 3. Calculate the total returns for day i as Ri = w1r1i + w2r2i + … + wnr2i. Include the fo-
+rex and conversion factors (for futures) if applicable so that the total returns are all 
+in USD, euros, or any single currency.
+ 4. Find the average, R, and standard deviation, s, of R over the k days.
+ 5. Given a confi  dence level specifi  ed in standard deviations (e.g., 99% = 2.33), the VaR 
+for the current day, t, is R − 2.33s. VaR is always expressed as a negative number.
+Price Shocks and Realistic Distributions
+Value at risk is a good indication of risk under most market conditions, but is known to 
+be a poor measurement during extreme, highly correlated price moves across market 
+sectors. It has been said that VaR works except when you need it the most—when the risk 
+is greatest. A stress test is used to fi nd out how VaR performs under extreme cases. This 
+isolates specifi c market periods, such as price shocks (discussed in the previous chapter), 
+or can use simulated data in which all prices reverse direction and make a 2-to-3 standard 
+deviation move with very high correlation, as in the subprime collapse in late 2008.
+The assumption of a normal distribution in either returns or price movement is not 
+realistic, an opinion held by Benoit Mandelbrot, among others, who maintained that us-
+ing the standard deviation of equity changes underestimates the real risk of the fi nancial 
+markets.
+10 Most return distributions are skewed and have a fat tail due to the application 
+of conservation of capital and the unusually long, nonrandom distribution of runs. A log 
+distribution could be substituted for a normal distribution, but this tends to be more 
+extreme than necessary. The degree of fat tail present in the distribution can be meas-
+ured using kurtosis,
+∑
+σ=k
+r
+n
+i
+i
+n
+4
+4
+9 Thanks to Robert Ehbar, Mizuho Alternative Investments, for his help in this section.
+10 B. B. Mandelbrot, “A Multifractional Walk Down Wall Street ,” Scientifi c American (February 
+1999).
+c23.indd   1043c23.indd   1043 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1044 TRADING SYSTEMS AND METHODS
+where ri = the return on day i 
+σ2 = the variance
+n = the number of days
+A normal distribution has a kurtosis of 3, but the actual returns series might have a 
+kurtosis as large as 25, indicating a signifi  cant fat tail. Although the non-normal distri-
+bution can be identifi  ed, there does not seem to be a simple solution for the form of the 
+distribution that can be applied to VaR. When extreme distributions exist, the practical 
+solution is to perform stress tests to recognize the potential risk during extreme cases 
+and treat these as exceptions in the same way that crisis management might be used dur-
+ing a price shock. Advanced work with VaR focuses primarily on alternative distributions 
+and unexpected, extreme risk.
+Hindenburg Omen
+The Hindenburg Omen
+11 is a price pattern that attempts to forecast a stock market 
+crash. It is named after the famous Hindenburg disaster of May 6, 1937, during which 
+the German Zeppelin Hindenburg exploded and burned. The basis for the calculation is 
+Norman Fosback’s High Low Logic Index (HLLI), which is the lesser of the NYSE new 
+highs or new lows divided by the number of NYSE issues traded, then smoothed using 
+an exponential moving average. The premise is that, under normal conditions, a large 
+number of stocks either make new highs or new lows, but not both at the same time. 
+The existence of both indicates a specifi  c case of potential volatility. Specifi cally, on a 
+given day,
+ • The number of NYSE new 52-week highs and the number of new 52-week lows are 
+greater than or equal to 2.8% of the total issue that advance or decline that day. Note 
+that the percentage 2.8, was raised from a previous level of 2.5 as overall market 
+volatility has increased.
+ • The NYSE index is greater than it was 50 trading days ago.
+ • The McClellan Oscillator is negative (see Chapter 12).
+ • The new 52-week highs cannot be more than twice the 52-week lows, although the 
+new lows may exceed the new highs by any amount.
+ • The combination of events must occur on 3 consecutive days.
+Once the signal has occurred, a stock market crash is expected within 30 trading 
+days, but only when the McClellan Oscillator is negative. 
+Depending on your defi  nition of a “crash,” a drop between 5% and 50%, you could 
+expect the Hindenburg Omen to be successful about 25% of the time. Most recently, these 
+included August 12, 20, 24, 25, and 31, 2010.
+11 According to Wikipedia, the Hindenburg Omen originated with Jim Miekka, and the name was 
+suggested by the late Kennedy Gammage.
+c23.indd   1044c23.indd   1044 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Risk Control 1045
+Risk Characteristics of Systems
+Every trading method has its unique risk and return pattern. The difference between 
+trend and mean-reverting systems was discussed in the section “System Trade-Offs” in 
+Chapter 22. In general, a trend system has many smaller losses and fewer larger profi ts. 
+A mean-reverting system has the opposite; many smaller profi  ts and fewer larger losses. 
+This is similar to the choices available with gambling strategies.
+Even among trending systems there are enormous differences in trading risk. A typi-
+cal moving average system, which qualifi  es under conservation of capital, keeps indi-
+vidual trade losses small compared to individual profi  ts, but may have a series of losses 
+that when combined, add up to one very large loss. In addition, trend systems fail when 
+they encounter a sideways period, and frequently reverse from long to short and back 
+again until prices fi  nally pick a direction. Tests show that the number of trend trades can-
+not be reduced below a threshold level, even if the trend calculation period is very long. 
+All trends seem to get caught in a sideways price pattern that generates a series of small 
+losses.
+A breakout system, the other very popular trending technique, exchanges a much 
+larger risk for much greater reliability than moving average or exponential smoothing. 
+When a new long position is entered at a new high price for a specifi  c time period, the 
+risk is defi  ned as the price needed to make a new low for the same period. Therefore, the 
+trade risk at the time of entry is the difference between the highest and lowest closing 
+prices, or the highest high and lowest low for the period, n, 
+Trade risk = max(High, n) – min(Low, n)
+Risk-Adjusted Returns
+In order to choose one trading method over another, it is necessary to test them over the 
+same time period and risk-adjust the returns. For example, if system A had an annualized 
+return of 15% and an annualized risk of 10%, while system B had returns of 25% and a risk 
+of 16%, we would multiply the returns of system A by 16/10 or 1.6 to get an adjusted re-
+turn of 24%. Then system B would be slightly better. If you are not interested in the size of 
+the returns then fi  nding the information ratio, dividing the returns by the corresponding 
+risk, 1.5 for system A, and 1.56 for system B, would give you the normalized relationships. 
+Time to Recovery
+A trading program that recovers quickly from losses is more desirable than a program 
+that lingers at its lowest level of loss. The fact that a program recovers quickly does not 
+change its level of absolute risk (maximum drawdown), but it will change the annualized 
+volatility, measured using a standard deviation, or any statistic that averages the daily 
+negative excursions. 
+Stability of Returns
+The most common calculation of returns is the average of the individual annual-
+ized returns; therefore, if a trading program returned 24%, 18%, 20%, 15%, and 19% in 5 
+c23.indd   1045c23.indd   1045 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1046 TRADING SYSTEMS AND METHODS
+consecutive years, most investors would see this as an average return of 19.2%. Another 
+equally valid method is to fi  nd the slope of a straight line through the cumulative returns, 
+24%, 42%, 62%, 77%, and 96%. This gives the annualized returns as 17.9% because it refl ects 
+the slight tendency for returns to decline.
+A systematic way of determining if your system worked better in the past but has 
+been struggling in more recent markets is to fi  nd the slope through the annualized re-
+turns (monthly returns if much less data). If the slope is rising or sideways, then the 
+system is performing well. If the slope is noticeably declining, then performance is decay-
+ing; it is not adjusting to current or changing markets.
+How Much Bigger Could the Risk Really Be?
+Many of the risk measurements described in this section attempt to express the prob-
+ability of a future loss. Within reason, many of them succeed, with VaR being the most 
+likely. An investor must distinguish between the calculated probability and the effects 
+of a real loss. If there was only a 1% chance of a 50% loss in a single month, then by the 
+50th month there would have been a 50% chance of a 50% loss. There is also a large error 
+factor in most of these calculations because the amount of data used to fi  nd the statistics 
+was too small. If 100 cases were used, there is a 10% chance of error in the results. The 
+value of the measurement is also dependent upon the period in the market that was used 
+to create these values; the risk in crude oil was exceptionally high during the Gulf War 
+and then again in 2007. If those periods are not included, based on the assumption that 
+they were outliers, the results will not refl  ect the future risk of trading crude oil.
+It’s Not the Markets, It’s the Money
+At the risk of repeating this too many times, market trends and market shocks are caused 
+by institutions and investors moving money. When all markets move together it is not 
+the fundamentals, it is simply panic. Under stress, investors withdraw money from every 
+type of investment, causing them all to reverse and the correlations to go to 1.
+Money seeks a safer place during times of extreme uncertainty, and this is seen as 
+stock prices drop on widespread selling and bond prices rise on widespread buying. In 
+2011 and 2012, short-term rates went negative—investors were willing to pay the gov-
+ernment to hold their money just to gain safety. No amount of correlation analysis or 
+diversifi cation will protect an investment from a price shock in which all markets move 
+the same way based on a fl ight to safety. No amount of insightful analysis would have al-
+lowed for interest rates to go negative.
+LEVERAGE
+Leverage is controlling an asset using less money than the face value of that asset (also 
+called the exposure). If you bought a gold futures contract on 10% margin, then you are 
+depositing only $16,000 to control the value of an asset worth $160,000, 100 ounces of 
+c23.indd   1046c23.indd   1046 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Risk Control 1047
+gold at $1600/ounce. Then every price changing in gold, up or down, is magnifi  ed 10 
+times. If gold drops $10/ounce, then you make or lose $10 × 100 ounces = $1000. In the 
+current volatile environment, gold can easily move $25 each day, or $2500, over 15% of 
+your deposit. That is great when it’s a profi  t, and horrible when it’s a loss.
+The consequences of leverage are readily seen by measuring the volatility of returns, 
+and the consequences of high and low leverage will be discussed; however, leverage also 
+plays a crucial role in both the trading strategy and the portfolio structure. Futures and 
+options markets offer exceptionally high leverage opportunities, and some traders and 
+analysts act as though they are obligated to take advantage of the maximum allowable. 
+Without leverage, many futures prices show less risk than stocks. In stocks, leverage is 
+only achieved by borrowing up to 50% of the face value of the stock, and that works best 
+when interest rates are low. For the most part, the discussion in this chapter applies to 
+futures. Leverage also allows you the fl exibility to balance the risk of a portfolio, a sub-
+ject that is discussed in more detail in the next chapter.
+Rules for Trading on Margin
+A few rules should be understood at the beginning. Trading in futures is highly risky be-
+cause of the leverage. Each exchange sets the minimum margin based on price volatil-
+ity, but the investment house, or broker, often sets that number higher for their smaller 
+customers. In addition, they may require a minimum deposit. They need to protect them-
+selves in the event that a price shock wipes out the entire value of their customer’s ac-
+count and they are left making up the loss. 
+Commercials, those businesses dealing in commodities, can often put up only 5% 
+rather than 10%. In some cases they substitute a letter of credit rather than any cash. In 
+addition, they sweep the account each evening, removing any excess profi ts and replen-
+ishing any losses. There is no audit of how the positions taken by commercials offset 
+business risk, so it is very common for these businesses to speculate under the guise of 
+hedging. When the CFTC publishes its Commitment of Traders report, separating the 
+open interest into speculators and commercials, those who believe that the hedge pos-
+itions are offsetting physical exposure might be surprised.
+Margin Rules and Volatility
+The rules of brokerage houses require that an investor replenish the amount in his or her 
+account back to the full amount if the loss on any futures position exceeds 25% of the 
+initial margin. If you were required to put up $16,000 for one gold contract, and gold fell 
+$40, you would get a margin call that required another $4,000 deposited by the next day. 
+If you capitalized the account at more than the initial margin, which is the usual process, 
+then that $4,000 can be taken from the excess in the account. Because $40 is a move of 
+only 2.5%, it is very impractical to have only $25,000 in an account that trades 1 contract 
+of gold. If you started with $50,000, then your leverage is not really 10:1, based on margin, 
+but only about 3:1, based on the entire investment. The minimum funds required by your 
+broker is negotiable, based on your fi  nancial solvency and the size of the positions you 
+trade, but can never be less than the minimum exchange margin.
+c23.indd   1047c23.indd   1047 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1048 TRADING SYSTEMS AND METHODS
+Volatility will vary across markets, and the margin does not always refl  ect the dif-
+ference in risk. Exchanges do not change the margin requirements often, and volatility 
+must increase or decrease substantially, and remain at that level, before the exchange 
+governors meet for their review.
+Reserves and Targeted Risk Levels
+How much do you really need in your trading account to be “safe” and still leverage your 
+returns? During the past 10 years, the hedge fund managers and CTAs have gotten much 
+more conscientious about identifying risk and fi guring out the leverage needed to target a 
+particular level of risk. Using the daily profi  ts and losses from a simulated trading history, 
+the process goes as follows:
+ 1. Record the daily profi  ts and losses.
+ 2. Calculate the standard deviation of those profi  ts and losses.
+ 3. Decide your target volatility. That is the amount of risk you are willing to take, ex-
+pressed as annualized volatility. Typically, this is about 15%.
+ 4. Divide the standard deviation of returns (2) by the target volatility to get the invest-
+ment size needed to achieve that volatility. If the investment is too big by say 25%, 
+then your positions sizes are too big for the investment. Reduce the size of all your 
+positions by 25%.
+As an example, Table 23.1 shows a segment of daily returns. Column 2 (P/L) shows 
+the daily profi  ts and losses trading 1 contract of EURUSD futures using a trend system. 
+At the bottom on column 2 is the annualized standard deviation (the standard deviation × 
+252). Using a target volatility of 15%, we divide the annualized standard deviation by 
+0.15 to get the initial investment needed for that volatility, $266592, which starts column 
+3. Each P/L change is then added to the initial equity to get the running equity totals. The 
+returns, in column 4, are the P/Ls in column 2 divided by the previous equity value, so 
+that a P/L on 7/26/2011 uses the equity from 7/25/2011. Finally, the NAVs are calculated 
+using NAV
+t = NAVt–1 × (1 + rt). When the annualized standard deviation of the returns is 
+calculated at the bottom of column 4, it comes very close to the target of 15%.
+It may seem surprising that an average daily P/L of $1968 requires an investment as 
+large as $266,592, 135 times the average, but one standard deviation of this sample is 
+nearly $40,000, and we can expect to lose at least 2 or 2.5 standard deviations over time, 
+or $100,000. That would be 37% of the initial investment. Then 15% volatility is an aggres-
+sive target.
+Reserves are the excess funds in the account not used for margin or committed for 
+other purposes. Reserves are needed to cover losses and continue to trade at the targeted 
+level of volatility. Reserves will vary as the position sizes are adjusted in order to keep vol-
+atility stable. Most investors, as well as professional managed accounts, set a maximum 
+risk, at which point the positions are liquidated. The maximum level of risk is usually 
+c23.indd   1048c23.indd   1048 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Risk Control 1049
+TABLE 23.1  Calculating the Investment Size Based on Target Volatility
+Date P/L Equity Returns NAV
+7/19/2011 0 266592   100.00
+7/20/2011 –486 266107 –0.0018 99.82
+7/21/2011 –1155 264952 –0.0043 99.38
+7/22/2011 1692 266643 0.0064 100.02
+7/25/2011 1248 267892 0.0047 100.49
+7/26/2011 537 268428 0.0020 100.69
+7/27/2011 –198 268230 –0.0007 100.61
+7/28/2011 –198 268032 –0.0007 100.54
+7/29/2011 1750 269782 0.0065 101.20
+8/1/2011 –1108 268673 –0.0041 100.78
+8/2/2011 2648 271322 0.0099 101.77
+8/3/2011 2544 273865 0.0094 102.73
+8/4/2011 –863 273002 –0.0032 102.40
+8/5/2011 –852 272150 –0.0031 102.08
+8/8/2011 7164 279314 0.0263 104.77
+8/9/2011 3477 282791 0.0124 106.08
+8/10/2011 4819 287609 0.0170 107.88
+8/11/2011 –3827 283782 –0.0133 106.45
+8/12/2011 –1038 282744 –0.0037 106.06
+8/15/2011 1797 284541 0.0064 106.73
+Ann StDev 39989   14.5%  
+Target Vol 15%
+Investment 266592      
+50%, but it can be as low as 10%. In the previous paragraph, 2.5 standard deviations of the 
+volatility gave a 2.5% chance of a loss greater than 37%, which would be reasonable with 
+a maximum drawdown of 50%. However, a 10% maximum would be equivalent to a target 
+volatility of 
+1/5 of 15%, or 3%, which would also reduce the expected returns by 80%. In the 
+real world, the lowest practical volatility target is 6%, more often 8%.
+LEVERAGE BASED ON EXPOSURE
+The traditional way to measure leverage uses exposure, the actual value of goods pur-
+chased. For example, the margin for 1 gold futures contract was raised to $9,450 on Au-
+gust 24, 2011, when gold was trading at about $1,800. That is 5.25% of the contract value, 
+or leverage of 19:1. As mentioned before, a brokerage fi  rm would never allow a customer 
+to open a futures account with $10,000 to buy or sell 1 gold contract. A move of $25, only 
+1.4%, which happens often, would create a gain or loss of $2,500. If a loss, then the ac-
+count value would fall to $7,500, generating a margin call and requiring replenishing the 
+account by the next day. Each brokerage fi  rm decides on the minimum account value 
+c23.indd   1049c23.indd   1049 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1050 TRADING SYSTEMS AND METHODS
+based on what will be traded, as well as some assessment of the experience and credit 
+history of the trader. For 1 contract of gold, it is likely that the broker will require $50,000, 
+reducing the leverage to 3.6:1, a more likely scenario.
+In Europe, some registered funds have leverage limits set by the government. Typi-
+cally, this can be 2.5 times the current account value. Compared to U.S. regulation, this 
+is very severe. For the gold contract valued at $180,000, the account must set aside 
+$72,000. The biggest problem is with interest rate futures, which are also assessed at 
+face value, although the risk is actually a function of the yield, which goes in the op-
+posite direction. Then when Eurodollar rates are trading at 99.50, yielding only ½% in-
+terest, the regulatory authorities require 0.9950 ×  $1,000,000 (face value), or $995,000 
+to trade one contract. That essentially eliminates trading Eurodollars in a small invest-
+ment account because, as we will see in the next section on the calculation of position 
+size, the current low volatility of Eurodollars requires a large position compared to 
+other markets in a diversifi  ed portfolio. This risk calculation also causes most funds 
+to choose a different method for calculating risk, such as VaR, which is permitted by 
+European regulators.
+INDIVIDUAL TRADE RISK
+Risk control begins at the moment a position is entered. There are two distinct issues at 
+that time, the strategic element of the trade, for example, the risk and reward of a single 
+share or contract, and the total exposure of that trade relative to the investment amount. 
+We will look at the second one fi rst.
+Position Sizing
+The traditional way of deciding how many shares to trade in a stock is to divide the to-
+tal investment by the number of stocks in the portfolio, then divide that portion of the 
+investment by the share price. Then each stock has the same invested amount, but not 
+the same risk. For example, if we were trading four stocks, Apple, Amazon, Microsoft, 
+and Bank of America where each stock had a nominal risk amount of $10,000 on October 
+7, 2011, the position sizes (line 2 in Table 23.2) could be found as $10,000 divided by the 
+share prices (line 1). Then Bank of America has a very large position, 1695 shares, com-
+pared to the other stocks. But it turns out that BAC, trading at a low price, is relatively 
+more volatile than the other stocks and this position size focuses all the risk on BAC.
+There are three basic ways to calculate the position size of any trade in stocks, given 
+$10,000 to invest:
+ 1. $10,000 divided by the share price
+ 2. $10,000 divided by the dollar value of 100 × annualized volatility
+ 3. $10,000 divided by the average true range × 252
+c23.indd   1050c23.indd   1050 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Risk Control 1051
+TABLE 23.2 Comparison of Position Sizes Based on Three Methods
+7-Oct-11 AAPL AMZN BAC MSFT
+Close 369.80 224.74 5.90 26.25
+10000 27 44 1695 381
+Ann Vol 424 246 134 345
+AvgTR 71 66 1400 2033
+AAPL AMZN BAC MSFT
+10000 62.7 38.1 1.0 4.4
+Ann Vol 1.0 1.6 62.7 14.1
+AvgTR 1.1 1.0 21.1 30.6
+Table 23.2 shows the considerable variation in the position size using these three 
+methods. The upper part of the table gives the number of shares, and the lower part 
+normalizes the shares by dividing each value on that row by the lowest value on the row. 
+Then method 1 (“10000”) shows that the low price of Bank of America results in a pos-
+ition size 62 times the size of the Apple position. In method 2, the annualized volatility, 
+the results of Bank of America are reversed because the percentage returns of a volatile 
+stock trading at a low price are unusually high. Instead of having the largest position, as 
+in method 1, it has the smallest. Method 3 uses the highs and lows to fi  nd the average 
+daily risk, then annualizes the value. This time Amazon has the highest risk and Microsoft 
+the lowest. The three methods produce astonishingly different results.
+The problem with calculating size for equities using a method other than (1) is that 
+dividing the funds equally among the stocks does not work. Using method 1, the maxi-
+mum number of shares for AAPL would be 27, so that there would not be enough money 
+to buy 424 shares required by method 2, or 71 shares for method 3. It will be necessary 
+to pool all of the money and redistribute it in proportion to the number of shares needed. 
+For example, part 1 of Table 23.3 shows the dollar value needed to trade each of the 
+stocks in each method given by Table 23.2. On the far right is the multiplication factor 
+needed to reduce the totals of methods 2 and 3 to the $40,000 available. Part 2 multiplies 
+the values in part 1 by the factor on the respective line, so that the investment required 
+for each method comes to the same $40,000. Part 3 then divides the respective invest-
+ment amounts from part 2 by the share price to get the actual shares traded.
+Methods 2 and 3 in part 3 are fully risk-adjusted, but show a signifi  cant difference in 
+the allocations. In method 2, there would be very low exposure to BAC, more to AAPL, 
+and less to MSFT, while method 3 is very different. Which is better? The true range meth-
+od is considered a better measure of risk; however, it would be best to test each method 
+over a wide range of stocks and futures and use the average information ratio to draw 
+your own conclusions.
+As an example, we will compare the traditional method 1 with method 3 using 
+BAC because it had the greatest variability, and apply a 200-day moving average strat-
+egy over the past 20 years. Before discussing the results, it is important to understand 
+c23.indd   1051c23.indd   1051 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1052 TRADING SYSTEMS AND METHODS
+TABLE 23.3 Adjusting the Shares Traded for Each Method of Position Sizing
+1 Investment amount needed to trade each method
+Method AAPL AMZN BAC MSFT Total Factor
+10000 10000 10000 10000 10000 40000 1.000
+Ann Vol 156784 55331 793 9048 221956 0.180
+AvgTR 26241 14922 8262 53357 102782 0.389
+2  Total investment redistributed among stocks according to method
+Method AAPL AMZN BAC MSFT Total
+10000 10000 10000 10000 10000 40000
+Ann Vol 28255 9972 143 1631 40000
+AvgTR 10212 5807 3215 20765 40000
+3 Shares actually traded after redistribution of investment
+Method AAPL AMZN BAC MSFT
+10000 27 44 1695 381
+Ann Vol 76 44 24 62
+AvgTR 28 26 545 791
+that a single test cannot be conclusive because the best method should work regard-
+less of the calculation period or the strategy. First, the total P/L, shown in Figure 23.5, 
+indicates that BAC is not a successful candidate for trend trading, but the average 
+true range method shows far less volatility, 27% lower, than trading the same shares 
+for each trade (this test used 2201, which was the average shares traded using the 
+true range method). Figure 23.6 shows a history of the number of shares traded, with 
+-120000
+-100000
+-80000
+-60000
+-40000
+-20000
+0
+20000
+40000
+60000
+80000
+12/27/1990
+12/27/1992
+12/27/1994
+12/27/1996
+12/27/1998
+12/27/2000
+12/27/2002
+12/27/2004
+12/27/2006
+12/27/2008
+12/27/2010
+Total Profit/Loss 
+Var size
+2201 Shares
+FIGURE 23.5  Total PL for BAC using methods 1 and 3, for 20 years.
+c23.indd   1052c23.indd   1052 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Risk Control 1053
+0
+1000
+2000
+3000
+4000
+5000
+6000
+7000
+8000
+9000
+12/27/1990
+12/27/1991
+12/27/1992
+12/27/1993
+12/27/1994
+12/27/1995
+12/27/1996
+12/27/1997
+12/27/1998
+12/27/1999
+12/27/2000
+12/27/2001
+12/27/2002
+12/27/2003
+12/27/2004
+12/27/2005
+12/27/2006
+12/27/2007
+12/27/2008
+12/27/2009
+12/27/2010
+Number of Shares Traded 
+FIGURE 23.6 Number of shares traded in BAC using the true range 
+method.
+FIGURE 23.7  Bank of America, monthly from 1992 through September 2011.
+exposure dropping sharply from 1994 to 1996 while prices were moving steadily higher 
+(see Figure 23.7). Position sizes dropped from about 6000 shares to 1000 shares. The 
+exceptional volatility in 2008 did not cause as much of a reduction in position size, 
+falling from about 1500 shares to 500 shares. Be reminded that varying the number of 
+shares based on volatility constantly changes the amount needed as an investment, 
+so that a rigorous test would need to defi  ne the investment size as the largest amount 
+needed over time.
+c23.indd   1053c23.indd   1053 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1054 TRADING SYSTEMS AND METHODS
+Even with all the qualifi  cations and calculations, adjusting the position size to target 
+the same risk on each trade gives each trade an equal chance to participate in the results. 
+Unless you can select which trades are most likely to be better than another, equal risk is 
+the most conservative approach. Reducing the position size when the market gets more 
+volatility also prevents the volatility of returns from varying wildly. The price swings of 
+the past 3 years would easily have resulted in portfolio volatility ranging from very low at 
+6% to as high as 25% if no attention was paid to position size.
+Initial Position Risk
+The entry point of a trade is the time of greatest uncertainty. Systematic strategies iden-
+tify the critical point where the trend should change, but when the calculation uses a 
+large number of days, the lag may cause a delayed reaction. In the case of a moving aver-
+age system, the trend will converge on current prices during a sideways pattern, at which 
+point the trend direction may fl op back and forth until prices move out of the range. The 
+period of greatest trend uncertainty is the point at which it changes direction.
+For mean reversion traders, the greatest profi  ts are in anticipating the change in di-
+rection of prices. They must buy when prices are falling, clearly an uncertain time. They 
+count on the likelihood that certain moves cannot be sustained for more than a few days 
+or that large moves are overblown. There is considerable uncertainty at the point of entry.
+Each trading style has its own intrinsic risk associated with initial entries. The trend 
+philosophy is known for its tenacity, entering a long position whenever prices turn up, 
+taking a small loss if prices then turn down, and reentering the next time they turn up. 
+The breakout technique will limit losses to the size of the current trading range and any 
+attempt to reduce this loss, which can be large in a volatile market, confl  icts with the 
+essence of the method. Mean reversion systems must take large losses in exchange for 
+a high percentage of smaller, profi  table trades. If losses are limited using stops, then the 
+percentage of profi  table trades is reduced, and the profi  t/loss balance is upset.
+Stop-Losses
+Stops provide the ability to control risk on individual trades. A sell stop is placed below 
+the current price and becomes a Market Order to sell once that price is touched. Stops 
+do not guarantee that you are fi  lled at the stop price because opening gaps, fast markets 
+(after an economic report), and low volume can result in large slippage. If the market 
+gaps lower on the open, below your stop order to sell, the order gets fi lled at the market 
+price. Stops placed close to the price currently being traded are hit frequently. Because 
+of the nature of price movement, the farther away you place a stop, the less often it is hit. 
+The pattern is very similar to a normal distribution. Using random numbers, the number 
+of times reached multiplied by the size of the stop will always be constant. Then a stop 
+must be better than a random event to be a good trading rule. 
+The beginning trader may decide that no trade should lose more than $500, and place 
+a stop at that point. Some more experienced traders believe that you should never lose 
+c23.indd   1054c23.indd   1054 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Risk Control 1055
+more than 3% of your total investment on a single trade. On some level, it makes sense 
+to scale your losses to the amount of money at risk, but stops are more sensible if they 
+relate to the nature of the system, the timing of the trade, the market volatility, or a chart 
+pattern. Some worthwhile possibilities that change with market conditions are:
+12
+ 1. Advance the stop by a percentage of the price change, as in Wilder’s parabolic system.
+ 2. Use a swing high or low point, based on a percentage minimum swing.
+ 3. Use the highest high or lowest low of the recent n periods.
+ 4. Apply a method such as Kaufman’s Adaptive Moving Average (KAMA) as a stop.
+ 5. Adjust the stop by the volatility, such as 3 times the current 10-day average true range.
+Initial Stop
+Because the greatest period of uncertainty is at the point of the trade entry, a stop can 
+be placed at that time and never moved. But trend systems already cut losses quickly, 
+and mean reversion systems need a high percentage of profi  table trades, the result of 
+holding trades that initially go the wrong way, so it is not clear that any stop-loss would 
+improve those profi  les. Under highly volatile situations, they may be a benefi t, but that 
+would need to be tested for specifi c strategies, and the frequency of occurrence would 
+be small.
+Trailing Stops
+A trailing stop is one that captures an increasing part of the profi  ts as prices move in a 
+favorable direction. Some trailing stops advance, but never retreat, as in Wilder’s Para-
+bolic; others, based on volatility and price changes, may retreat. Trailing stops are usually 
+constructed in one of the following ways:
+ 1. Fixed percentage. A long position was entered in IBM at $75 using a moving aver-
+age. A trailing stop of 3% is calculated based on the highest prior close. The trade is 
+liquidated if either the trend changes or prices fall by 3% from the high point of the 
+trade, whichever comes fi  rst. Alternatively, a stop may be a percentage of the trend 
+value and placed at the trendline minus 3% of the trendline, forming a smooth band. 
+ 2. Volatility. Because price volatility changes, a trailing stop may be calculated using 
+any of the volatility measures discussed earlier, preferably annualized volatility or 
+average true range, and placed below the highest high of the current price move. 
+This method is more adaptable than the fi  xed percentage; however, when volatility 
+increases, today’s stop may move farther away than on the previous day. ISAM has 
+suggested that a generic stop is 12 × average true range calculated over the past 252 
+days; however, this confl  icts with the idea that the multiplier should vary based on 
+the calculation period of the trend.
+12 Tushar Chande and Stanley Kroll, The New Technical Trader (New York: John Wiley & Sons, 
+1994).
+c23.indd   1055c23.indd   1055 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1056 TRADING SYSTEMS AND METHODS
+ 3. Percentage of profi ts. Placing a stop at a point that captures 50% of the profi  ts is a 
+sensible technique except at the beginning of the trade. When there are only small 
+profi ts, the stop would be too close; therefore, this method can only be used after 
+some profi  ts have already been accumulated in the trade, a trigger value. Prior to 
+that, an initial stop would be based on price volatility. Once the profi  t stop is trig-
+gered, the closer of the two stops would be used.
+Standard Deviation Stop
+The standard deviation is the basis for traditional risk assessment, and it can be used to 
+determine stop-loss levels.
+13 In her Dev-stop, Cynthia Kase uses the following steps to 
+create stop-loss levels for both long and short positions:
+ 1. Calculate the true range (TR) of the past two trading days using the highest high and 
+lowest low of the 2-day period. 
+ 2. Calculate the rolling average true range (ATR) of TR (in Step 1), using 30 periods 
+for intraday charts and 20 periods for daily charts. Note that each period combines 
+2 days.
+ 3. Calculate the standard deviations (STDEV) of the true ranges in Step 1 using the 
+same 20- and 30-day period as in Step 2.
+ 4. The stop-loss values are DDEV = ATR + (f × STDEV), where f  = 1, 2.06 to 2.25, 
+and 3.20 to 3.50, where the larger values of the pairs correct for skew and allow for 
+greater risk.
+ 5. The dev-stop for long positions is trade high – DDEV; the dev-stop for short positions 
+is trade low + DDEV. Trade high and trade low are the prices corresponding to the 
+greatest profi  t in the long and short trades.
+This method adjusts for volatility using a standard statistical measurement and is 
+applied to the extreme profi  t of a trade, in the manner of a trailing stop. In Figure 23.8, an 
+80-day moving average, the smooth, heavier line, is shown with 30-year bonds. The two 
+other lines above and below prices are the standard deviation stops based on the 80-day 
+price differences and a multiplication factor of 8. That value is then subtracted from the 
+highest price of a long position or added to the lowest price of a short sale. The chart 
+shows that the trend change from long to short, which occurred about December 1, 2010, 
+would have been stopped out at least 15 days earlier. In the following short position, the 
+daily high penetrates the stop, but the stop is only activated if prices close above that 
+level. In the most recent long position, the stop is closer to prices than the moving aver-
+age but manages to stay clear of being hit because it adapts to the price volatility. Two 
+programs that use these stops and display them in an indicator are TSM Moving Average 
+Stop-Loss and TSM Stdev Stop-Loss, both on the Companion Website.
+13 Cynthia Kase, “Redefi  ning Volatility and Position Risk,” Technical Analysis of Stocks & 
+Commodities (October 1993).
+c23.indd   1056c23.indd   1056 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Risk Control 1057
+Profi t Targets
+Profi t targets are points at which the system captures a profi  t expected to be larger than 
+the return at the end of the trade, or a short-term windfall, such as a favorable price 
+shock. “Profi  t taking” may actually net a loss on the trade if a sudden partial recovery 
+from a larger loss looks attractive. Profi  t targets are essential in short-term trading, where 
+the price noise makes it likely that any favorable move will reverse soon. They are more 
+diffi cult to incorporate into a longer-term trend-following system because they risk miss-
+ing the bigger profi  t (from the fat tail) in exchange for smaller but more frequent profi ts. 
+As a trend-follower, once you take profi  ts but the trend direction is still intact, you need 
+to fi  nd a way to reenter that trade to avoid missing the rare, but very large price move.
+Profi t-taking is best when it is based on price volatility ( V), and is most often calcu-
+lated as
+ 1. For longs, a multiple of the average true range or annualized volatility added to the 
+system entry point (not the actual fi ll), E + f × V.
+ 2. A favorable move of f × V  on any single day, or combination of successive days, 
+where f is a multiplication factor.
+While any profi  t target assumes that prices will not continue in the same direction, 
+method 2 may not net a profi  t on the trade. A large, favorable move may occur after an 
+initial trade loss, and the net return may still be a loss. However, if the extreme move can-
+not be sustained, then taking a small loss is preferable over a larger loss.
+The factors used for the net size of the profi  t-taking level are usually arrived at by data 
+mining. Not to be outdone, we will look at the various levels of profi t-taking applied to a 
+short-term and longer-term moving average system for 60-minute euro currency futures.
+FIGURE 23.8 30-year bonds with an 80-day moving average and an 80-period standard 
+deviation with a factor of 8 measured from the high or low of the trade.
+c23.indd   1057c23.indd   1057 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1058 TRADING SYSTEMS AND METHODS
+In Table 23.4 the 60-minute euro futures are shown with an 80-bar and a 5-bar moving 
+average system where profi t-taking has been applied using a factor (shown on the left) 
+multiplied by the average true range over a 20-bar period. Once the profi  t target has been 
+hit, the system waits for the next trend trade. It cannot reenter the same trend. The top 
+line shows the results with no profi  t-taking. The longer 80-bar average has the smallest 
+profi ts but the highest percentage of profi  table trades when the profi t target is smallest. 
+As the target gets larger, profi  ts get larger. The no-profi  t case at the top shows that re-
+turns were best if there was no profi t-taking. 
+The faster trend on the right shows that profi  t-taking turned a losing strategy into 
+a profi  table one for factors from 5.50 to 9.0. They were not large profi  ts, but because of 
+the higher level of noise in 5-minute bars, profi  t-taking can take advantage of short-lived 
+price moves. Because longer calculation periods emphasize the trending nature of prices, 
+taking profi  ts prevents the system from realizing all of the trend.
+A program to test variable-size profi t targets, TSM Moving Avg Profi t Targets, can be 
+found on the Companion Website.
+TABLE 23.4  Profi  t-Taking Tests Using the Euro Currency Futures, 2002–2010
+80-Bar Moving Average 5-Bar Moving Average
+PT 
+Factor
+Net 
+Profi t
+% 
+Profi table 
+Trades
+Avg 
+Trade
+Profi t 
+Factor
+Net 
+Profi t
+% 
+Profi table 
+Trades
+Avg 
+Trade
+Profi t 
+Factor
+None 121655 45 1580 2.738 –3278 32 –7 0.991
+10.00 94405 45 1226 2.348 –3278 32 –7 0.991
+9.50 85693 45 1113 2.224 –3278 32 –7 0.991
+9.00 90880 45 1180 2.298 4723 32 11 1.013
+8.50 86030 45 1117 2.229 4160 32 9 1.012
+8.00 81630 45 1060 2.166 6498 32 14 1.018
+7.50 75543 45 981 2.079 19098 32 43 1.053
+7.00 68168 45 885 1.974 11485 32 26 1.032
+6.50 71483 46 916 2.021 6635 32 15 1.019
+6.00 63583 46 815 1.908 4448 32 10 1.012
+5.50 53945 46 692 1.771 523 32 1 1.001
+4.50 35533 46 456 1.508 –11915 32 –27 0.967
+4.25 30608 46 392 1.437 2785 32 6 1.008
+4.00 26345 46 338 1.376 –8728 32 –19 0.976
+3.50 17583 46 225 1.251 –14153 32 –32 0.960
+3.00 25383 49 325 1.385 –27478 32 –61 0.923
+2.50 21033 51 270 1.324 –29538 32 –66 0.917
+2.00 22208 54 285 1.363 –31050 34 –69 0.911
+1.50 13658 56 175 1.233 –24525 38 –55 0.927
+1.00 18220 62 234 1.448 –40113 43 –89 0.873
+0.50 11308 69 145 1.306 –37775 54 –84 0.862
+c23.indd   1058c23.indd   1058 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Risk Control 1059
+14 Courtesy of Barbara Diamond, the fi  rst woman trader on the fl  oor of the Chicago Mercantile 
+Exchange.
+Multiple Target Levels, Scaling Out of a Trade
+Floor traders instinctively know how to reduce risk and give themselves the best op-
+portunity for profi t.
+14 One technique that stands out is the way they take profi ts. Because 
+they are dealing with trades that may last from minutes to hours, they are sensitive to 
+market noise and realize that the size of the price move is very unpredictable. Instead 
+of targeting a single price level as an exit point, they will often exit in three parts. For 
+example, if you bought the emini S&P at 1125 and with an average daily volatility of 15 
+points, you might expect to target an exit of 1133. But what if the price reached 1132? 
+Floor traders cannot count on being rigid about a target, so they are more likely to set 
+three targets 1130, 1133, and 1135 to cover a wider range. If the fi  rst target is hit, they 
+have reduced their risk considerably. If the second target is hit, they will never turn a 
+profi t into a loss. Then multiple targets, especially where the average is the same as your 
+original target level, reduce your risk as the market goes yours way, and still give you a 
+reasonable chance to capture the same total profi t.
+KAUFMAN ON STOPS AND PROFIT-TAKING
+Both profi  t-taking and stop-losses are a duel with price noise. If volatility causes a sharp 
+drop followed by a recovery, then hitting a stop captures the worst exit. On the other 
+hand, if volatility gives you a windfall profi  t, then exiting that position will be a good 
+move. Because there is so much market noise, stop-loss orders are usually based on the 
+closing price, or, if they are triggered by intraday price moves, the actual exit is still on 
+the close to take advantage of a pullback. The opposite would be true of profi  t-taking. 
+You would want to exit at the time of the intraday spike rather than waiting for the end 
+of day.
+There is a lot of debate about whether a stop-loss improves results or simply seems 
+to be a good idea but does not actually result in better performance. Every trader can tell 
+a story of how a stop order was executed at the worst price of the day, or how it saved 
+him from a devastating loss. In fast markets, you are lucky if your stop is executed near 
+your price. Often it gets fi lled at the extreme of the move, where all the buyers and sell-
+ers cluster. But that does not mean that stops do not work. Some work, and some do not 
+work. The ones that are most likely to work must adapt to volatility, such as the standard 
+deviation stop, rather than a fi  xed dollar amount or a percentage of price. And trailing 
+stops are more practical than initial stops.
+As an example, a test was run on U.S. 30-year bonds from 2000 to 2011, using a 
+moving average trend strategy with calculation periods from 10 to 100 in increments of 
+10 days, and a standard deviation stop based on a fi  xed calculation period of 40 days but 
+varying the factor from 2 to 10 in increments of 2. This produced 50 tests. Of course, we 
+c23.indd   1059c23.indd   1059 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1060 TRADING SYSTEMS AND METHODS
+TABLE 23.5   Stop-Loss Test of 30-Year Bonds, 2000–2011, Applied to a Moving Average 
+Strategy and Displayed as a Heat Map
+Stop-Loss Factor
+MA Period 10 8 6 4 2 Average No Stop
+100 –11594 –6969 8625 11594 –6313 –931 –27875
+ 90 10063 12250 35781 47594 35438 28225 688
+ 80 11625 13063 33594 44688 21688 24931 4813
+ 70 26063 32219 42406 41406 34063 35231 8531
+ 60 1688 7844 13813 14250 16906 10900 6281
+ 50 –10281 –1156 12750 22313 –344 4656 –8000
+ 40 5906 13375 21375 30906 20156 18344 –3781
+ 30 –19000 –13531 –3344 6781 7125 –4394 6938
+ 20 33938 36156 34125 52500 44688 40281 36375
+ 10 –1594 –813 1094 –188 17438 3188 –813
+Average 4681 9244 20022 27184 19084 16043 2316
+could have varied the calculation period for the stop and made the increments smaller, 
+but then you would expand the number of tests considerably. This is only to give us the 
+big picture.
+Table 23.5 is a heat map arranged to see the continuous patterns. Although the tones 
+may not be clear here, you can create the same chart using the conditional formatting 
+option in Excel. The left scale is the moving average period, and the top is the stop-loss 
+factor. The upper left has the slowing moving average and the largest stop, and the bot-
+tom right is the most sensitive. The right-most column gives the profi  ts of the same mov-
+ing average strategy with no stop. There are also averages of the columns and rows. In 
+comparing the two columns on the right, every stop-loss average except one was better 
+than the corresponding strategy with no stop-loss. On the bottom, every stop-loss factor 
+was better than the average of all trends with no stop loss. By any standard, we would 
+consider this a robust improvement. Keep in mind that this is a test of only one market 
+and over one selected time period. Interest rate markets are well known to have trends, 
+so that results might be very different applied to equity index markets that are typically 
+noisy.
+Risk Protection or False Hope?
+Stops are normally resting orders, that is, they are held by the fl  oor broker or in the elec-
+tronic queue, to be executed as a market order when the price is touched. When a price 
+shock occurs and the market jumps through your stop order, it is very likely that you will 
+get fi  lled at the worst price of the fast move. So stops work as you planned most of the 
+time, except when you need them most. It is very similar to other fi nancial phenomena, 
+such as correlation, where a portfolio normally benefi  ts from diversifi  cation except dur-
+ing times of extreme stress.
+c23.indd   1060c23.indd   1060 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk

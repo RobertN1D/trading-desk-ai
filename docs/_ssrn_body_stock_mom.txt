@@ -1,0 +1,158 @@
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+3 Stocks
+3.1 Strategy: Price-momentum
+Empirically, there appears to be certain “inertia” in stock returns known as the
+momentum eﬀect, whereby future returns are positively correlated with past returns
+(see, e.g., [Asness, 1994], [Asness et al , 2014], [Asness, Moskowitz and Pedersen,
+2013], [Grinblatt and Moskowitz, 2004], [Jegadeesh and Titman, 1993]). Lett denote
+time measured in the units of 1 month, with t = 0 corresponding to the most recent
+time. Let Pi(t) be the time series of prices (fully adjusted for splits and dividends)
+for the stock labeled by i (i = 1 , . . . , N, where N is the number of stocks in the
+trading universe). Let
+Ri(t) = Pi(t)
+Pi(t + 1)− 1 (266)
+Rcum
+i = Pi(S)
+Pi(S + T )− 1 (267)
+Rmean
+i = 1
+T
+S+T−1∑
+t=S
+Ri(t) (268)
+Rrisk.adj
+i = Rmean
+i
+σi
+(269)
+σ2
+i = 1
+T− 1
+S+T−1∑
+t=S
+(Ri(t)− Rmean
+i )2 (270)
+Here: Ri(t) is the monthly return; Rcum
+i is the cumulative return computed over the
+T -month “formation period” (usually T = 12) skipping the most recent S-month
+“skip period” (usually S = 1);35 Rmean
+i is the mean monthly return computed over
+the formation period; Rrisk.adj
+i is the risk-adjusted mean return over the formation
+period; and σi is the monthly volatility calculated over the formation period.
+The price-momentum strategy amounts to buying the best performing stocks
+and selling the worst performing stocks, where the “performance” is measured by a
+selection criterion based on Rcum
+i , Rmean
+i , Rrisk.adj
+i or some other criterion. E.g., after
+the stocks are sorted by Rcum
+i (in the decreasing order), the trader can, e.g., buy
+stocks in the top decile (winners) and short stocks in the bottom decile (losers). 36
+This can be a zero-cost strategy, i.e., the corresponding portfolio is dollar-neutral.
+Alternatively, a long-only portfolio can be constructed by buying stocks in, e.g.,
+the top decile. Once a portfolio is established at t = 0, it is kept unaltered during
+35 Usually, the most recent month is skipped due to an empirically observed mean-reversion
+(a.k.a. contrarian) eﬀect in monthly returns possibly rooted in liquidity/microstructure issues –
+see, e.g., [Asness, 1994], [Boudoukh, Richardson and Whitelaw, 1994], [Grinblatt and Moskowitz,
+2004], [Jegadeesh, 1990], [Lo and MacKinlay, 1990].
+36 There is some degree of arbitrariness in deﬁning winners and losers.
+40
+Electronic copy available at: https://ssrn.com/abstract=3247865
+
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+a predeﬁned “holding period”, 37 which can be 1 month or longer (longer holding
+period portfolios typically have diminishing returns before trading costs as the mo-
+mentum eﬀect fades with time). Multi-month-holding portfolios can be constructed
+by overlapping 1-month-holding portfolios (see, e.g., [Jegadeesh and Titman, 1993]).
+The above prescription does not ﬁx the relative weights wi of the stocks in the
+portfolio. For a long-only portfolio we have wi≥ 0 and
+N∑
+i=1
+wi = 1 (271)
+So, if the total investment level is I, then the stock labeled by i has I× wi dollars
+invested in it. This, up to rounding, translates into Qi = I× wi/Pi(0) shares.38 One
+can simply take uniform weights, wi = 1 /N for all stocks, albeit other weighting
+schemes are possible. E.g., we can have nonuniform wi∝ 1/σi, or wi∝ 1/σ2
+i , etc.
+For a dollar-neutral portfolio we can have negative wi and
+N∑
+i=1
+|wi| = 1 (272)
+N∑
+i=1
+wi = 0 (273)
+So, if the total investment level is I = IL + IS, where IL is the total long investment,
+and IS is the absolute value of the total short investment, 39 then the stock labeled
+by i has I× wi dollars invested in it, where wi > 0 for long stocks, and wi < 0
+for short stocks. One can simply take modulus-uniform weights, where wi = 1/2NL
+for all NL long stocks, and wi =−1/2NS for all NS short stocks. However, other
+weighting schemes are possible, e.g., as above, weights suppressed by σi, σ2
+i , etc.40
+3.2 Strategy: Earnings-momentum
+This strategy amounts to buying winners and selling losers as in the price-momentum
+strategy, but the selection criterion is based on earnings. One way to deﬁne such a
+37 Albeit, e.g., a long-only portfolio may have to be liquidated before the end of this holding
+period due to unforeseen events, such as market crashes.
+38 That is, assuming the stock is bought at the price Pi(0), which does not account for slippage.
+39 For dollar-neutral portfolios IL =IS and I = 2×IL.
+40 For some additional literature on momentum strategies, see, e.g., [Antonacci, 2017], [Asem
+and Tian, 2010], [Barroso and Santa-Clara, 2014], [Bhojraj and Swaminathan, 2006], [Chordia and
+Shivakumar, 2002], [Chuang and Ho, 2014], [Cooper, Gutierrez and Hameed, 2004], [Daniel and
+Moskowitz, 2016], [G´ eczy and Samonov, 2016], [Griﬃn, Ji and Martin, 2003], [Grundy and Martin,
+2001], [Hwang and George, 2004], [Jegadeesh and Titman, 2001], [Karolyi and Kho, 2004], [Kora-
+jczyk and Sadka, 2004], [Liu and Zhang, 2008], [Moskowitz and Grinblatt, 1999], [Rouwenhorst,
+1998], [Sadka, 2002], [Siganos and Chelley-Steeley, 2006], [Stivers and Sun, 2010].
+41
+Electronic copy available at: https://ssrn.com/abstract=3247865
+
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+selection criterion is via standardized unexpected earnings (SUE) [Chan, Jegadeesh
+and Lakonishok, 1996]:41
+SUEi = Ei− E′
+i
+σi
+(274)
+Here: Ei is the most recently announced quarterly earnings per share of the stock
+labeled by i; E′
+i is the earnings per share announced 4 quarters ago;σi is the standard
+deviation of the unexpected earnings Ei−E′
+i over the last 8 quarters. Similarly to the
+price-momentum strategy, the trader can, e.g., construct a dollar-neutral portfolio
+by buying stocks in the top decile by SUE, and shorting stocks in the bottom decile.42
+3.3 Strategy: Value
+This strategy amounts to buying winners and selling losers as in the price-momentum
+and earnings-momentum strategies, but the selection criterion is based on value.
+Value can be deﬁned as the Book-to-Price (B/P) ratio (see, e.g., [Rosenberg, Reid
+and Lanstein, 1985]). Here “Book” is the company’s book value per share outstand-
+ing (so the B/P ratio is the same as the Book-to-Market ratio, where now “Book”
+stands for its total book value,not per share outstanding, and “Market” is its market
+capitalization). The trader can, e.g., construct a zero-cost portfolio by buying stocks
+in the top decile by the B/P ratio, and shorting stocks in the bottom decile. There
+can be variations in the deﬁnition of the B/P ratio. Thus, e.g., [Asness, Moskowitz
+and Pedersen, 2013] uses current (i.e., most up-to-date) prices, while [Fama and
+French, 1992] and some others use prices contemporaneous with the book value. 43
+3.4 Strategy: Low-volatility anomaly
+This strategy is based on the empirical observation that future returns of previously
+low-return-volatility portfolios outperform those of previously high-return-volatility
+portfolios,44 which goes counter to the “na¨ ıve” expectation that higher risk assets
+41 Also see, e.g., [Bartov, Radhakrishnan and Krinsky, 2005], [Battalio and Mendenhall, 2007],
+[Bernard and Thomas, 1989], [Bernard and Thomas, 1990], [Bhushan, 1994], [Chordia et al, 2009],
+[Chordia and Shivakumar, 2006], [Czaja, Kaufmann and Scholz, 2013], [Doyle, Lundholm and
+Soliman, 2006], [Foster, Olsen and Shevlin, 1984], [Hew et al , 1996], [Hirshleifer, Lim and Teoh,
+2009], [Jansen and Nikiforov, 2016], [Livnat and Mendenhall, 2006], [Loh and Warachka, 2012],
+[Mendenhall, 2004], [Ng, Rusticus and Verdi, 2008], [Rendleman, Jones and Latan´ e, 1982], [Stickel,
+1991], [Watts, 1978].
+42 Typically, the holding period is 6 months, with diminishing returns for longer holding periods.
+43 The holding period typically is 1-6 months. For some additional literature on value strategies,
+see, e.g., [Erb and Harvey, 2006], [Fama and French, 1993], [Fama and French, 1996], [Fama and
+French, 1998], [Fama and French, 2012], [Fisher, Shah and Titman, 2016], [Gerakos and Linnain-
+maa, 2012], [Novy-Marx, 2013], [Piotroski, 2000], [Piotroski and So, 2012], [Stattman, 1980], [Suho-
+nen, Lennkh and Perez, 2017], [Zhang, 2005].
+44 See, e.g., [Ang et al , 2006], [Ang et al , 2009], [Baker, Bradley and Wurgler, 2011], [Black,
+1972], [Blitz and van Vliet, 2007], [Clarke, de Silva and Thorley, 2006], [Clarke, de Silva and
+42
+Electronic copy available at: https://ssrn.com/abstract=3247865

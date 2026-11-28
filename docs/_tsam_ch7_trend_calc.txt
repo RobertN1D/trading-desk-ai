@@ -1,0 +1,702 @@
+279
+T
+he purpose of all trend identifi  cation methods is to remove the underlying noise in 
+the market, those erratic moves that seem to be meaningless, and fi nd the current 
+direction of prices. But trends are somewhat dependent upon your time horizon. 
+There may be more than one trend at any one time, caused by short-term events and long-
+term policy, and it is likely that one trader will search for the strongest, or most domi-
+nant trend, while another will seek a series of shorter-term moves. There is no “right” or 
+“wrong” trend but a choice of benefi  ts and compromises. 
+The technique that is used to uncover a particular trend can depend upon whether 
+any of the underlying trend characteristics are known. Does the stock or futures market 
+have a clear seasonal or cyclic component, such as the travel industry or coffee prices; 
+or does it respond to long-term monetary policy based on the cost of servicing debt or 
+interest income? If you know more about the reasons why prices trend, you will be able 
+to choose the best method of fi  nding the trend and the calculation period.
+Chapter 6 used regression to fi  nd the direction of a single price series (based on 
+one market and time), the relationship between two markets, and the ranking of both 
+similar and diverse markets. Once you know that there is a fundamental relationship 
+between data, a formula can be found that expresses one price movement in terms of 
+the other prices and economic data. The predictive qualities of these methods are best 
+when applied to data that have been seen before, that is, prices that are within the range 
+of historic data. Forecasting reliability decreases when values are extrapolated outside 
+the previous range of value. The most popular trend models, discussed in this chapter, 
+ignore the reasons why trends exist and generalize the process of smoothing prices in 
+order to fi  nd a trend’s direction.
+FORECASTING AND FOLLOWING
+There is a clear distinction between forecasting the trend and fi nding the current trend. 
+Forecasting, predicting the future price, is much more desirable but very complex. As 
+Time-Based 
+Trend Calculations
+CHAPTER 7
+c07.indd   279c07.indd   279 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+280 TRADING SYSTEMS AND METHODS
+shown in the previous chapter, it involves combining those data that are most important 
+to price change and assigning a value to each one. The results are always expressed with 
+a confi  dence level, the level of uncertainty in the forecast. There is always lower confi -
+dence as you try to forecast further into the future.
+The techniques most commonly used for evaluating the direction or tendency of pric-
+es both within prior ranges or at new levels are called autoregressive functions. Unlike 
+forecasting models, they are only concerned with evaluating the current price direction. 
+This analysis concludes that prices are moving in an upward, downward, or sideways 
+direction, with no indication of confi  dence. From this simple basis, it is possible to form 
+rules of action and develop complex trading strategies.
+All of these techniques make the assumptions that past data can be used to predict 
+future price movement, and that the direction of prices today is the most likely forecast 
+of the direction of prices tomorrow. For the most part, these assumptions have proved 
+to be true. From a practical viewpoint, these trending methods are more fl  exible than the 
+traditional regression models, but to achieve success they introduce a lag. A lag is a delay 
+in the identifi cation of the trend. Great effort has been spent trying to reduce this lag in 
+an attempt to identify the trend sooner; however, the lag is the zone of uncertainty that 
+allows the technique to ignore most of the market noise.
+In an autoregressive model, one or more previous prices determine the next sequen-
+tial price. If p
+t represents today’s price, pt–1 yesterday’s price, and so on, then tomorrow’s 
+expected price will be
+pt+1 = a0 + a1pt + a2 pt–1 + . . . + at p1 + e
+where each price is given a corresponding weight a i and then combined to give the re-
+sultant price for tomorrow pt+1 + e (where e represents an error factor, usually ignored). 
+The simplest example is the use of yesterday’s price alone to generate tomorrow’s price:
+pt+1 = a0 + a1 pt–1 + e
+which you may also recognize as the formula for a straight line, y = a + bx, plus an error 
+factor.
+The autoregressive model does not have to be linear; each prior day can have a non-
+linear predictive quality. Then each expected price pt+1, could be represented by a curvi-
+linear expression, pt+1 = a0 + a1 pt + a2 p2t–1 + e, or by an exponential or logarithmic formu-
+la, ln pt+1 = a0 + a1 ln pt + a2 ln pt–1 + e, which is commonly used in equity analysis. Any of 
+these expressions could then be combined to form an autoregressive forecasting model 
+for p
+t+1. In going from the simple to the complex, it is natural to want to know which of 
+these choices will perform best. Theoretically, the best method will be the one that, when 
+used in a strategy, yields the highest return for the lowest risk; however, every investor 
+has a personal risk preference. The answer can only be found by applying and comparing 
+different methods, and experiencing how they perform when actually traded. It turns out 
+that the best historic results often comes from overfi  tting the data, and is a poor choice 
+for trading. At the end of Chapter 8 there is a comparison of popular trending systems, 
+c07.indd   280c07.indd   280 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Time-Based Trend Calculations 281
+and Chapter 21 will show testing methods that are most likely to lead to robust results. 
+Throughout the book there will be comparisons of systems and methods that are similar.
+Least-Squares Model
+The least-squares regression model is the same technique that was used in the previous 
+chapter to fi  nd the relationship between two markets—Barrick Gold and cash gold, corn 
+and soybeans—or to fi  nd how price movement could be explained by the main factors in-
+fl uencing them, supply and demand. Most trading systems depend only on price; therefore, 
+we will look again using the least-squares model with time as the independent variable and 
+price as the dependent variable. The regression results will be used in an autoregressive way 
+to forecast the price n-days ahead, and we will look at the accuracy of those predictions. The 
+slope of the resulting straight line or curvilinear fi  t will determine the direction of the trend.
+Error Analysis 
+A simple error analysis can be used to show how time works against the predictive quali-
+ties of regression, or any forecasting method. Using 10 years of General Electric (GE) 
+prices, ending February 15, 2010, the slope and y-intercept are calculated for a rolling 
+20 days. The 1-, 2-, 3-, 5-, and 10-day ahead forecast is found by projecting the slope by 
+that number of days. The forecast error is the difference between the projected price 
+and the actual price. Figure 7.1 shows the price for GE from December 31, 2010, through 
+February 15, 2011, along with the fi  ve forecast prices. Even though the price move seems 
+to be increasing steadily, the forecasts get farther away as the days ahead become larger. 
+This result is typical of forecasting error, regardless of the method, and argues that the 
+smallest forecast interval is the best.
+18
+19
+20
+21
+22
+23
+24
+1/3/2011
+1/10/2011
+1/17/2011
+1/24/2011
+1/31/2011
+2/7/2011
+2/14/2011
+General Electric Price 
+GE actual price
+1-day
+2-day
+3-day
+5-day
+10-day
+FIGURE 7.1 General Electric price from December 31, 2010, through 
+ February 15, 2011. Forecast accuracy decreases as the  forecast period in-
+creases.
+c07.indd   281c07.indd   281 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+TABLE 7.1  General Electric Analysis of Regression Error Based on a 20-Day Rolling Calculation Period
+ 
+GE
+Close
+Regression Forecast Forecast error
+Seq Date Slope Intercept 1-day 2-day 3-day 5-day 10-day 1-day 2-day 3-day 5-day 10-day
+n 2/1/2011 20.80 0.118 −351.689 20.438 20.556 20.675 20.911 21.502 −0.616 −0.669 −0.769 −1.128 −1.404
+n + 1 2/2/2011 20.71 0.131 −390.484 20.673 20.804 20.934 21.195 21.848 −0.272 −0.420 −0.478 −0.791 −1.406
+n + 2 2/3/2011 20.75 0.141 −422.673 20.886 21.027 21.168 21.449 22.154 −0.077 −0.194 −0.354 −0.535 −1.657
+n + 3 2/4/2011 20.56 0.144 −432.439 21.019 21.162 21.306 21.594 22.314 0.326 0.244 0.115 −0.128 −1.616
+n + 4 2/7/2011 20.87 0.146 −440.206 21.166 21.313 21.459 21.752 22.484 0.149 0.157 0.064 −0.262 −1.588
+n + 5 2/8/2011 21.28 0.152 −458.803 21.367 21.519 21.672 21.976 22.738 −0.114 −0.118 −0.112 −0.369 −1.615
+n + 6 2/9/2011 21.31 0.156 −471.628 21.544 21.700 21.857 22.169 22.952 0.057 0.003 −0.004 −0.115 −1.301
+n + 7 2/10/2011 21.27 0.157 −471.985 21.675 21.831 21.988 22.301 23.084 0.274 0.249 0.189 0.179 −0.957
+n + 8 2/11/2011 21.33 0.152 −459.262 21.769 21.921 22.074 22.379 23.141 0.345 0.370 0.342 0.264 −0.654
+n + 9 2/14/2011 21.50 0.150 −452.185 21.879 22.029 22.180 22.480 23.231 0.269 0.331 0.357 0.252 −0.566
+n + 10 2/15/2011 21.46 0.140 −419.686 21.914 22.054 22.193 22.473 23.173 0.419 0.461 0.528 0.516 −0.322
+282
+c07.indd   282c07.indd   282 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Time-Based Trend Calculations 283
+The method of fi nding the forecast error is shown in Table 7.1 (the full spreadsheet 
+can be found on the Companion Website as TSM General Electric regression error 
+forecast). Only the closing prices are needed, and they appear in column 3. The slope 
+and intercept use the sequential numbers in column 1 for X, and the GE prices for Y. The 
+n-day ahead forecast is
+yt+n = Interceptt + Slopet × Pricet + n × Slopet
+The standard deviations of the fi  ve forecast errors (Table 7.2), taken over the entire 
+10 years, shows the error increasing as the days-ahead increase. This confi  rms the ex-
+pectation that forecasting accuracy decreases with time and that confi  dence bands will 
+get wider with time. For this reason, any forecasts used in strategies will be 1-day ahead.
+Limiting the Forecast to Direction
+To be profi  table trading a trending system, it is only necessary to be correct in one of the 
+following two cases:
+ 1. In more than 50% of the days you are correct in predicting whether prices will go up 
+or down and the average up move is equal to the average down move.
+ 2. Your forecast accuracy is less than 50% but the size of the correct moves is greater 
+than the size of the incorrect moves.
+Unfortunately, there is no way to prove that a particular method of forecasting, moving 
+average, regression, or other techniques will be accurate over all calculation periods. 
+The fact is that some calculation periods are profi  table and others are not. Those that are 
+profi table must satisfy one of the two conditions stated above. Therefore, the answer is 
+it’s true when it works and not true when it doesn’t work.
+Experience shows that the best choice of trending method will be the one that is 
+profi table over most markets and most calculation periods. Even then, shorter calcula-
+tion periods have no trend (this was discussed in Chapter 1), so we need to restrict our 
+statement to longer periods.
+The methods discussed in the remainder of this chapter are all intended to identify 
+the direction of prices based on past data. The trading systems that use them all assume 
+that there is a better chance of prices continuing in that direction the next day. If the sys-
+tems are profi  table then the assumption was correct. There is suffi  cient performance his-
+tory for macrotrend funds that justify this conclusion. These systems will be discussed 
+in the next chapter.
+TABLE 7.2 The Standard Deviation of Errors for Diff  erent “Days Ahead” Forecasts
+Days Ahead 1235 1 0
+Stdev of Errors 1.137 1.336 1.519 1.860 2.672
+c07.indd   283c07.indd   283 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+284 TRADING SYSTEMS AND METHODS
+PRICE CHANGE OVER TIME
+The most basic of all trend indicators is the change of price over some period of time. 
+This is written as
+Mt = pt – pt–n
+where M is called momentum, t is today, and n is the number of days. Sometimes this 
+is called rate of change, but both momentum and rate of change are incorrect names. In 
+mathematics, this is the fi  rst difference, and in physics it is speed (distance covered over 
+time). The next chapter will discuss this and many variations of momentum.
+If the change in price is positive, we can say that the trend is up, and if negative, 
+the trend is down. Of course, this decision is based only on two data points, but if those 
+points are far enough away from each other, that is, if n is large, then the trend as deter-
+mined by this method will be very similar to a simple moving average, discussed in the 
+next section. The simplest method can often be the most robust; therefore, as you read 
+about many other approaches to analyzing price, keep asking, “Is it better than the simple 
+change in price?”
+THE MOVING AVERAGE
+The most well-known of all smoothing techniques, used to remove market noise and fi nd 
+the direction of prices, is the moving average (MA). Using this method, the number of 
+elements to be averaged remains the same, but the time interval advances. This is also re-
+ferred to as a rolling calculation period. Using a series of prices, p
+0, p1, p2, . . . , pt, a moving 
+average measured over the most recent n of these prices, or data points, at time t would be
+∑= ++ + =−+ −+
+=− +
+/midhorizellipsisMA pp p
+nn p1
+t
+tn tn t
+iitn
+t12
+1  , n ≤ t
+Then today’s moving average value is the average (arithmetic mean) of the most recent n 
+data points. For example, using three points (n = 3) to generate a moving average starting 
+at the beginning of the data:
+=+ +MA p p p() / 3
+31 2 3
+=+ +MA p p p() / 342 3 4
+/vertellipsis
+=+ +−−MA p p p() / 3tttt 21
+If pt represents a price at a specifi c time t, the moving average would smooth the price 
+changes. When more prices, n, are used in the average, each price will be a smaller part 
+of the average and have less effect on the fi  nal value. Using fi  ve successive prices is 
+called a 5-day moving average. When the next sequential price is added and the oldest 
+c07.indd   284c07.indd   284 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Time-Based Trend Calculations 285
+is dropped off, the prior average is changed by ½½½½½½ of the difference between the old and 
+the new values. If
+MA5 = (p1 + p2 + p3 + p4 + p5)/ 5
+and
+MA6 = (p2 + p3 + p4 + p5 + p6)/5
+then c = p2 + p3 + p4 + p5 can be substituted for the common part of the moving average. 
+MA6, the most recent value, can be solved in terms of MA5, the previous value, to get
+MA6 = MA5 + (pt – pt–n)/5
+This also gives a faster way to calculate a moving average. It can be seen that the more 
+terms in the moving average, the less effect the addition of a new term will have:
+MAt = MAt–1 + (pt – pt–n)/n
+The selection of the number of terms, called the calculation period, is based on both the 
+predictive quality of the choice (measured by the error but more often by the profi tabil-
+ity) or the need to determine price trends over specifi  c time periods, such as a season. 
+For outright trading, the calculation period is chosen for its accuracy in identifying trend 
+and the risk tolerance of the trader. Slower trends, using longer calculation periods, are 
+usually better indicators of price direction, but involve larger risk. The stock market has 
+adopted the 200-day moving average as its benchmark for direction; however, traders 
+fi  nd this much too slow for timing buy and sell signals.
+The length of a moving average can be tailored to specifi  c needs. A 63-day moving 
+average, ¼ of 252 business days in the year, would refl  ect quarterly changes in stock 
+price, minimizing the signifi  cance of price fl  uctuations within a calendar quarter. A sim-
+ple yearly calculation period, 252 days, would ignore all seasonality and emphasize the 
+annual growth of the stock. Any periodic cycle that is the same length as the moving aver-
+age length is lost; therefore, if a monthly cycle has been identifi  ed, then a moving average 
+of less than 10 days (half the cycle length) would be best for letting the moving average 
+show that cycle. Using a moving average to fi nd seasonal and cyclic patterns is covered 
+in Chapters 10 and 11. At this point it is suffi  cient to remember that if there is a possibility 
+of a cyclic or seasonal pattern within the data, care should be taken to select a moving 
+average that is out of phase with that pattern (that is, not equal to the cycle period).
+The length of the moving average may also relate to its commercial use. A jeweler may 
+purchase silver each week to produce bracelets. Frequent purchases of small amounts 
+keeps the company’s cash outlay small. The purchaser can wait a few extra days during 
+a week while prices continue to trend downward but will buy immediately when prices 
+turn up. A 6-month trend cannot help him because it gives a long-term answer to a short-
+term problem; however, a 5-day moving average may give the trend direction within the 
+jeweler’s time frame.
+c07.indd   285c07.indd   285 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+286 TRADING SYSTEMS AND METHODS
+User-Friendly Software
+Fortunately, we have reached a time when it is not necessary to perform these calcula-
+tions the long way. Spreadsheet programs and specialized testing software provide sim-
+ple tools for performing trend calculations as well as many other more complex func-
+tions discussed in this book. The notation for many of the different spreadsheets and 
+software is very similar and self-explanatory:
+Function Spreadsheet Notation TradeStation Notation
+Sum =sum(list) summation(value, period)
+Moving average =average(list) average(value, period)
+Standard deviation =stdev(list) stddev(value, period)
+Maximum value =max(list) highest(value, period)
+Minimum value =min(list) lowest(value, period)
+In the spreadsheet notation, list is a series of rows. For example, (D11:D30) would be 
+20 rows in column D, and in TradeStation notation, period is the calculation period and 
+value is the closing daily price series, close or C.
+What Do You Average?
+The closing or daily settlement is the most common price applied to a moving average. 
+It is generally accepted as the “true” price of the day and is used by many analysts for 
+calculation of trends. It is the price used to reconcile brokerage accounts at the end of 
+the day, create the Net Asset Value (NAV) for funds, and for futures trading it is called 
+marked-to-market accounting. A popular alternative is to use the average of the high, 
+low, and closing prices, representing some sort of center of gravity. You may also try the 
+average of the high and low prices, ignoring the closing price entirely.
+Another valid component of a moving average can be other averages. For example, if 
+p
+1 through pt are prices, and MAt is a 3-day moving average on day t, then
+MA3 = (p1 + p2 + p3)/3
+MA4 = (p2 + p3 + p4)/3
+MA5 = (p3 + p4 + p5)/3
+and
+MA′5 MA MA MA /3345()=+ +
+where MA′5 is a double-smoothed moving average, which gives added weight to the center 
+points. Double smoothing can be very effective and is discussed later in this chapter. 
+Smoothing the highs and lows independently is another technique that creates a repre-
+sentation of the daily trading range, or volatility. This has been used to identify normal 
+and extreme moves, and is also discussed in Chapter 8.
+c07.indd   286c07.indd   286 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Time-Based Trend Calculations 287
+Types of Moving Averages 
+Besides varying the length of the moving average and the elements that are to be aver-
+aged, there are a great number of variations on the simple moving average. In the meth-
+ods that follow, the notation assumes that the most recent day is t and the average is 
+found over the past n days.
+The Simple Moving Average
+The simple moving average is the average (mean) of the most recent n days. It has also 
+been called a truncated moving average, and it is the most well-known and commonly 
+used of all the methods. Repeating the formula from earlier in this chapter, 
+MA pp p
+nn p1
+t
+tn tn t
+iitn
+t12
+1
+/midhorizellipsis
+∑= ++ + =−+ −+
+=− +
+ , n ≤ t
+The main objection to the simple moving average is its abrupt change in value when an im-
+portant old piece of data is dropped off, especially if only a few days are used in the calcula-
+tion. We also know that, if the new data, p
+t, is greater than the oldest data item that will be 
+dropped off, pt−n, then the new average, MAt will be greater than the previous average, MAt–1.
+Average-Modifi  ed or Average-Off Method
+To avoid the end-off problem of the simple moving average, each time a new piece of data 
+is added the previous average can be dropped off. This is called an average-modifi  ed or 
+average-off method. It is computationally convenient because you only need to keep the 
+old average value rather than all the data that was used to fi  nd the average. In general, 
+the average-off method is
+()= −× + −AvgOff n AvgOff p
+n
+1
+t
+tt 1
+The substitution of the moving average value for the oldest data item tends to smooth the 
+results even more than a simple moving average and dampens the end-off impact.
+Weighted Moving Average
+The weighted moving average opens many possibilities. It allows the signifi  cance of 
+individual or groups of data to be changed. It may restore perceived value to parts of a 
+data sample, or it may incorrectly bias the data. A weighted moving average is expressed 
+in its general form as
+∑
+∑
++−+ −+ − −
+−
+W = w P +w P ++ w P w P
+w +w ++ w
+=
+w P
+w
+t
+tn tn n t n t
+n
+i=
+n
+i ti +
+i=
+n
+i
+1 1 2 2 1 1
+12
+1
+1
+1
+…
+…
+The weighted moving average at time t is the average of the previous n prices, each 
+price having its own weighting factor w i. There is no restriction on the values used as 
+c07.indd   287c07.indd   287 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+288 TRADING SYSTEMS AND METHODS
+weighting factors; that is, they do not have to be percentages that all total to 1. The most 
+popular form of this technique is called front-loaded because it gives more weight to the 
+most recent data (n) and reduces the signifi  cance of the older elements. For the front-
+loaded weighted moving average (see Figure 7.2)
+ww w n12 /midhorizellipsis≤≤ ≤
+The weighting factors w i may also be determined by regression analysis, but then they 
+may not necessarily be front-loaded. A common modifi  cation to front-loading is called 
+step-weighting in which each successive w
+i differs from the previous weighting factor 
+wi–1 by a fi xed increment
+c = wi – wi–1
+The most common 5-day front-loaded, step-weighted average would have weighting fac-
+tors increasing by c = 1 each day, w
+1 = 1, w2 = 2, w3 = 3, w4 = 4, and w5 = 5. In general, for 
+an n-day frontloaded step-weighted moving average:
+wt–n+1 = 1
+:
+wt–1 = n – 1
+wt = n
+A TradeStation program for calculating an n-day, front-loaded, linearly weighted moving 
+average is called waverage.
+If simple linear step-weighting is not what you want, then a percentage relationship 
+a between w
+i elements can be used,
+wi–1 = a × wi
+FIGURE 7.2 A comparison of moving averages. The simple moving average, linearly weighted 
+average, triangular weighted, and average off   methods are applied to the S&P , April through 
+December 2010.
+c07.indd   288c07.indd   288 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Time-Based Trend Calculations 289
+If a = 0.90 and w 5 = 5, then w 4 = 4.5, w3 = 4.05, w2 = 3.645, and w 1 = 3.2805. Each older 
+data item is given a weight of 90% of the more recent value. This is similar to exponential 
+smoothing which will be discussed later in this chapter.
+Weighting by Group
+Prices may also be weighted in groups. If every two consecutive data elements have the 
+same weighting factor, and p
+t is the most recent price, n is the calculation period (prefer-
+ably an even number), and there are n/2 number of weights, then
+= ++++ + +
+×+ + +
+−+ −+ −+ −+ −W wp wp wp wp w p w p
+ww w2( )
+t
+tn tn tn tn n t n t
+n
+11 12 23 24 / 2 1 / 2
+12 / 2
+/midhorizellipsis
+/midhorizellipsis
+For two or more data points using the same weighting, this formula can be regrouped as
+= ++ ++ + +
+×+ + +
+−+ −+ −+ −+ −W wp p wp p w p p
+ww w
+() () ( )
+2( )
+t
+tn tn tn tn n t t
+n
+11 2 23 4 / 2 1
+12 / 2
+/midhorizellipsis
+/midhorizellipsis
+Any number of consecutive data elements can be grouped for a step-weighted moving 
+average. 
+If the purpose of weighting is to reproduce a pattern that is intrinsic to price move-
+ment, then either the geometric average, G = (p
+1 × p2 × p3 . . . pn)1/n, discussed in Chapter 2, 
+or exponential smoothing, explained later in this chapter, may be a better tool.
+Triangular Weighting
+While the simple moving average or linear regression treats each price equally, exponen-
+tial smoothing and linear step-weighting put greater emphasis on the most recent data. 
+There is an entire area of study in which the period of the dominant cycle is the basis 
+for determining the best trend period. Triangular weighting or triangular fi ltering
+1 at-
+tempts to uncover the trend by reducing the noise in both the front and back of the cal-
+culation window, where it is expected to have the greatest interference. Therefore, if a 
+20-day triangular weighting is used, the 10th day will have the greatest weight, while days 
+1 and 20 will have the smallest.
+To implement triangular weighting, begin with the standard formula for a weighted 
+average, calculated for n days as of the current day t,
+∑
+∑
+−
+W =
+w P
+w
+t
+i=
+n
+i tn +
+i=
+n
+i
+1
+1
+1
+1 J. J. Payne, “A Better Way to Smooth Data,” Technical Analysis of Stocks & Commodities 
+ (October 1989).
+c07.indd   289c07.indd   289 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+290 TRADING SYSTEMS AND METHODS
+where n is also called the size, or width, of the window. For triangular weighting, the 
+weighting factors w i will increase linearly from 1 to the middle of the window, at n/2, 
+then decrease to the end at n. This has a slightly different form when the period is odd 
+or even,
+wi = i, for i = 1 to int((n + 2)/2)
+n − i + 1, for i = int((n + 2)/2) + 1 to n (even values of n)
+n − i, for i = int((n + 2)/2) + 1 to n (odd values of n)
+where int is a function that returns the integer portion by truncation. For odd values of 
+n, the weighting factor has the value i, where i ranges from 1 to n/2 (rounded up with the 
+help of the function int) and the value of n – i from n/2 to n. Instead of a triangular fi lter, 
+which climbs in equal steps to a peak at the middle value, a Gaussian fi lter can be used, 
+which weights the data in a form similar to a bell curve. Here, the weighting factors are 
+more complex, but the shape of the curve may be more appealing,
+wa n d x i
+n10 3
+2 1 2
+i
+x
+2
+== × − ⎛
+⎝⎜ ⎞
+⎠⎟
+Triangular weighting is often used for cycle analysis. Two techniques that use this meth-
+od successfully, Hilbert and Fischer transforms, can be found in Chapter 11.
+Pivot-Point Weighting
+Too often we limit ourselves by our perception of the past. When a weighted moving 
+average is used, it is normal to assume that all the weighting factors should be positive; 
+however, that is not a requirement. The pivot-point moving average uses reverse linear 
+weights (e.g., 5, 4, 3, . . .) that begin with a positive value and continue to decline even 
+when they become negative.
+2 In the following formula, the pivot point, where the weight 
+is zero, is reached about 2 3 through the data interval. For a pivot-point moving average of 
+11 values, the eighth data point is given the weight of 0:
+PPMAt (11) = (–3pt–10 – 2pt–9 – 1pt–8 + 0pt–7 + 1pt–6 + 2pt–5
+          + 3p t–4 + 4pt–3 + 5pt–2 + 6pt–1 + 7pt) / 22
+The intent of this pattern is to reduce the lag by front-loading the prices. The  divisor is 
+smaller than the usual linear weighted average (where the sum of 1 through 11 is 66) 
+because it includes negative values. The general formula for an n-day pivot-point moving 
+average is
+3
+∑ −−PPMA n= nn + in P() 2
+(1 ) (3 1)t
+i=
+n
+i
+1
+2 Patrick E. Lafferty, “End-Point Moving Average,” Technical Analysis of Stocks & Commodities 
+(October 1995).
+3 Don Kraska, “Letters to S&C,” Technical Analysis of Stocks & Commodities (February 1996), 12.
+c07.indd   290c07.indd   290 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Time-Based Trend Calculations 291
+A computer program and indicator that calculates and displays the pivot-point moving 
+average, both called TSM Pivot Point Average, are available on the Companion Website. 
+The negative weighting factors actually reverse the impact of the price move for the old-
+est data points rather than just give them less importance. For a short interval this can 
+cause the trendline to be out of phase with prices. This method seems best when used 
+for longer-term cyclic markets, where the infl  ection point, at which the weighting factor 
+becomes zero, is aligned with the cyclic turn or can be fi  xed at the point of the last trend 
+change.
+Standard Deviation Moving Average
+A unique trend calculation technique uses the standard deviation of prices. 4 This 
+method creates a comparatively smooth trendline, StdAvg, by modifying the moving 
+average value with a percentage of the standard deviation of prices. The following 
+instructions are from the program TSM Stdev Mvg Avg, available on the Companion 
+Website. It uses 5% of a 30-period standard deviation, and a 15-period moving average; 
+however, each of these values can be changed. The result is shown for S&P futures in 
+Figure 7.3.
+SD = StdDev(close,30);
+SDV = (SD – SD[1]) / SD;
+StdAvg = Average(close,15) + .05*SDV;
+4 Robert T. H. Lee, Power Tools for Traders (Hong Kong: MegaCapital Limited, 1997).
+FIGURE 7.3 S&P continuous futures, April through December 2010, with examples of the sim-
+ple moving average, standard deviation average, geometric average, and exponential smoothing, 
+all with calculation periods of 40 days.
+c07.indd   291c07.indd   291 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+292 TRADING SYSTEMS AND METHODS
+GEOMETRIC MOVING AVERAGE
+The geometric mean is a growth function that is very applicable to long-term price 
+movement. It was introduced in Chapter 2. It is especially useful for calculating the 
+components of an index. The geometric mean can also be applied to the most recent n 
+points at time t to get a geometric average similar in function to a moving average
+∏()=× × × ×= ⎛
+⎝⎜
+⎞
+⎠⎟
+()
+()
+−+ −+ − − +
+=
+Gp p pp ptt n t n t t
+n
+ti
+i
+n n
+12 1
+1/
+1
+1
+1/
+/midhorizellipsis
+The daily calculation is more complicated but, as shown in Chapter 2, could be rewritten as
+G pp p p
+n
+n p
+ln ln ln ln ln
+1 ln
+t
+tn tn t t
+ti
+i
+n
+12 1
+1
+1
+/midhorizellipsis
+∑
+= ++ + +
+= ⎛
+⎝⎜
+⎞
+⎠⎟
+−+ −+ −
+−+
+=
+This is similar in form to the standard moving average based on the arithmetic mean and 
+can be written in either spreadsheet or program code as
+GA = average(log(price),n)
+Note that some software will use the function log although the calculation is actually 
+the natural log, ln. Other programs will allow the choice of log( value) or ln( value). A 
+weighted geometric moving average, for n days ending at the current day t , would have 
+the form
+∑
+∑
+= ++ ++
+++ +
+=
+−+ −+ − −
+−+
+=
+=
+G wp wp w p w p
+ww w
+wp
+w
+ln ln ln ln ln
+ln
+t
+tn tn n t n t
+n
+it i
+i
+n
+i
+i
+n
+11 22 1 1
+12
+1
+1
+1
+/midhorizellipsis
+/midhorizellipsis
+The geometric moving average itself would give greater weight to lower values without 
+the need for a discrete weighting function. This is most applicable to long data intervals 
+where prices had a wide range of values. In applying the technique to recent index or 
+stock prices, this distinction is not as apparent. For example, if the historical index val-
+ues vary from 10 to 1000, the simple average of those two values is 505, and the geometric 
+average is 100, but for the three sequential prices of 56.20, 58.30, and 57.15, the arithmetic 
+mean is 57.2166, and the geometric is 57.1871. A 5-, 10-, or 20-day moving average of stock 
+prices, compared to geometric averages of the same intervals, show negligible differ-
+ences. The geometric moving average is best applied to long-term historic data with wide 
+variance, using yearly or quarterly average prices.
+c07.indd   292c07.indd   292 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk

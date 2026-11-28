@@ -1,0 +1,890 @@
+Adaptive Techniques 781
+and
+fastest = 2 / (fastest moving average period + 1)
+slowest = 2 / (slowest moving average period + 1)
+ 
+∑
+= −
+−
+−
+=− + −
+ER pp
+pp
+t
+tt n
+itn
+t
+ii1 1
+The fastest and slowest values represent the range of calculation periods over which 
+KAMA can vary, each converted to its exponential smoothing constant equivalent. Nomi-
+nally, these values are set to 2 and 30. By squaring the smoothing constant components, 
+the slow end becomes 30 × 30, equal to an extremely unresponsive 900-period trend. The 
+effect of this is to stop the movement of the trendline when the market becomes very 
+noisy. On the other end, when the market goes up steadily, without a reversal for n days, 
+the speed of the trend can reach a very fast 4-period equivalent.
+The effi  ciency ratio, ER, is also now known as fractal effi ciency. It has the value 
+of 1 when prices move in the same direction for the full n  periods, and a value of 0 
+when prices are unchanged over the n  periods. When prices move in wide swings 
+within the interval, the sum of the denominator becomes very large compared to the 
+numerator, and ER approaches zero. Smaller values of ER result in a smaller smooth-
+ing constant and a slower trend. Both KAMA and the changing smoothing constant 
+are shown in Figure 17.2. The 10-day KAMA is plotted in the upper part of the chart 
+along with NASDAQ 100 prices during September 2003. The trendline moves steadily 
+higher, turns down quickly, then begins up again. It appears to move in steps caused 
+by the acceleration of the trendline, followed by its slowing down. The trendline never 
+FIGURE 17.2 Kaufman’s Adaptive Moving Average and the smoothing constant values on each 
+day, emini NASDAQ futures, November 2010 to July 2011.
+c17.indd   781c17.indd   781 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+782 TRADING SYSTEMS AND METHODS
+retreats. Trading signals will be taken from the direction of the trendline, with some 
+qualifi cations.
+The lower part of Figure 17.2 shows the changing value of the smoothing constant, 
+sc. In this example it reaches a high of just over 0.40, equivalent to a 5-day moving aver-
+age, and a low near zero, which would cause the formula to assign the maximum 900-day 
+calculation period. In the upper part of the chart, during January and May, the trendline 
+appears to go sideways when the smoothing constant is very small.
+If you choose to use the default values for KAMA, where ER is calculated over 
+10 periods, the smoothing constant ranges from 2
+2 to 302, and C is the closing price; its 
+calculation can be expressed in TradeStation code as
+KAMA = KAMA[1] + ((absvalue(C-C[10])/
+summation(absvalue(C-C[1]),10)* .6022) + .O645)*2*(C -KAMA[1])
+where the bracketed numbers (e.g., [10]) represent days back.
+Time Period for ER
+In Kaufman’s Adaptive Moving Average, the time period only affects the calculation of 
+the effi  ciency ratio. The purpose is to keep that calculation period, n, as small as possi-
+ble, so that the evaluation of only a few days will allow the speed of the trend to change 
+from fast to slow and back again. Users may begin testing in the range of 8–10 days. 
+It is not necessary to test calculation periods greater than the number of consecutive 
+days that prices have moved in one direction. If prices rarely close more than 10 days 
+in the same direction, then a 10-day ER is a good choice. Using more than 10 days will 
+simply scale ER to a smaller number but not add any additional value to the calculation 
+results.
+Choice of Volatility
+The use of the volatility function, summation(absvalue(C-C[1]),10) in TradeStation code 
+adds all the individual close-to-close price changes rather than using the high-low range. 
+The idea behind the method is to capture the effi  ciency of the price move. A very noisy 
+move can be compared to a drunken sailor’s walk, wandering from side to side (never 
+backwards) yet still moving forward. Noise is not just volatility. If the Dow had a range 
+of 100 points during the week, it matters whether it went up 20 points each day, or if it 
+rose 100 points on Monday, dropped 100 on Tuesday, rose 100 on Wednesday, and so on. 
+Clearly, going back and forth has more noise than a steady rise. Therefore, it is not as 
+important that the price moved from a low point to a high point, but the pattern of how 
+it was done. 
+Practical Matters 
+Occasionally there is a series of price moves that progresses in very small increments in 
+one direction without a reversal, causing ER = 1. Although this is theoretically correct, 
+it may prove best to include a fi  lter for those cases where the average daily change for 
+c17.indd   782c17.indd   782 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Adaptive Techniques 783
+some period (say 5 days) is less than a minimum threshold. Leaving the smoothing con-
+stant unchanged to avoid false signals may be the safest solution. 
+A second issue is caused by the use of exponential smoothing. While this tech-
+nique is very convenient because changing the smoothing constant is all that is needed 
+to change the speed of the trend, the negative feature is that the trendline always 
+changes direction when it is penetrated by the price. This is counterproductive when 
+trying to force the trendline to move sideways based on a very small smoothing con-
+stant. In Figure 17.2, there is a 2-week period at the far right where the KAMA trend-
+line appears to go sideways while prices move above and below it. A very close look 
+will show that the trendline actually changes direction at the same time prices pen-
+etrate the line, although these changes are very small. In the formula for KAMA, the 
+expression p
+t – KAMA t–1 is where the new trend is positive when pt > KAMAt–1 and 
+negative when p t < KAMAt–1.
+To solve this, a very small fi  lter is used to stop trend changes based on minor price 
+penetrations. This fi  lter can be a variable value, for example, 0.1 standard deviations of 
+the trendline changes.
+Trading the KAMA
+The Adaptive Moving Average should be traded using the trendline to determine 
+direction, buying when the trend turns up and selling when it turns down. Two other 
+rules will be
+ • Keep the calculation period less than 14, 8 to 10 days is preferable. There are few 
+occasions when prices move in the same direction 14 days in a row; therefore, any 
+period longer than 14 will not change the values, only make them all smaller.
+ • Leave the upper bound of 30 days fi  xed. To make the trendline less sensitive, make 
+the lower bound greater than 2.
+ • Use a small threshold to fi  lter the changes in trend direction.
+The Companion Website has one strategy, TSM Adaptive Systems, that allows test-
+ing of the KAMA as well as the Adaptive Correlation and VIDYA, which are discussed in 
+the next sections. Additional indicators of the same names are available to plot these 
+trendlines.
+Fractal Adaptive Moving Average
+John Ehlers has a number of variations on the Adaptive Moving Average, but one 
+of the most interesting uses fractals.
+2 Fractals are similar shapes (self-similarity) 
+that can be pieced together to represent any contour or other fi  gure. An important 
+characteristic is that these shapes can be applied at any level of detail with similar 
+results. The classic example is using a ruler to measure the shoreline of an island 
+2 John F. Ehlers, “Fractal Adaptive Moving Average,” Technical Analysis of Stocks & Commodities 
+(October 2005).
+c17.indd   783c17.indd   783 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+784 TRADING SYSTEMS AND METHODS
+(using a map). If we have a very large map and place a long ruler so that each end 
+touches the coastline, we will get a smoothed value of the periphery of the island. The 
+ruler will span some of the jagged parts of the coast. If we make the ruler smaller, the 
+measurement of the coastline will increase because the ruler will include many of the 
+irregularities skipped using a longer ruler. By following this logic, the coastline will 
+be infi  nitely long if we use an infi  nitely small ruler. However, that is not a practical 
+solution for trading. 
+Fractal dimension is a measure that describes the characteristic shape (or sparse-
+ness) of the fi  gure (in our case a price series) at all levels of detail. The method of calcula-
+tion is to cover the pattern with N number of the same patterns (objects) of various sizes, 
+s. Then one solution might have 100 square boxes (N = 100) of 5 different sizes (s = 5).
+According to Ehlers, the relationship of the number of objects in two sets of sizes is 
+N
+N
+s
+s
+D
+2
+1
+1
+2
+= ⎛
+⎝⎜
+⎞
+⎠⎟
+D
+N
+N
+s
+s
+log
+log
+2
+1
+2
+1
+=
+As a simple example, we would like to fi  nd the fractal dimension of a line that is 10 feet 
+long. We will place boxes of two sizes on the line, s 1 = 1 foot and s2 = 0.1 foot. If we use 
+1-foot boxes, we can fi  t 10 boxes (N1 = 10); if we use 0.1 foot boxes we can fi  t 100 boxes 
+(N2 = 100). Then the fractal dimension is
+=
+⎛
+⎝⎜ ⎞
+⎠⎟
+⎛
+⎝
+⎞
+⎠
+=D
+log 100
+10
+log 1
+0.1
+1.0
+Ehlers has used this to create an adaptive trend with features that include upper and 
+lower bands, a trailing stop, and profi  t-taking. His original strategy has been modifi  ed 
+and appears as the program TSM AMA Fractal (with a function and indicator) on the 
+Companion Website.
+Chande’s Variable Index Dynamic Average (VIDYA)
+Tushar Chande’s Variable Index Dynamic Average (VIDYA) 3 fi rst appeared in Tech-
+nical Analysis of Stocks & Commodities in March 1992. Both VIDYA and Kaufman’s 
+KAMA use an exponential smoothing as a base for varying the speed of the trend each 
+day. VIDYA starts with a fi  xed smoothing constant of 0.20 and varies that according to 
+the relative volatility. Using two time periods, 9 and 30 days, we fi  nd the ratio of the 
+3
+ Tushar S. Chande and Stanley Kroll, The New Technical Trader (New York: John Wiley & Sons, 
+1994).
+c17.indd   784c17.indd   784 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Adaptive Techniques 785
+standard deviation of the closing prices. When the volatility is currently higher, the 
+ratio is higher, resulting in an increase in the smoothing constant and subsequently a 
+slower trend. Then higher volatility slows down the trend and lower volatility speeds 
+it up. 
+VIDYA
+t = k × s × Ct + (1 − k × s) × VIDYAt−1
+where     s =  a fi  xed smoothing constant, suggested as a 9-day equivalent 
+(i.e., s = 2 / (9 + 1) = .20) 
+ C = the closing price 
+ t = the current period 
+ t − 1 = the previous period 
+ k = the relative volatility, calculated as
+k = stdev(C,n) / stdev(C,m)
+where stdev = the standard deviation function 
+ n  = the recent past n days and 
+ m = a longer historic interval in days, m > n
+Chande uses a very practical relative volatility measure based on the standard devia-
+tion, or distribution of price moves over the past n  days, compared to a longer historic 
+pattern, taken over m days. When k > 1 the current volatility is greater than the historic 
+volatility; when k < 1 the current volatility is lower. Typically, the standard deviation is 
+taken using price changes, or returns, rather than actual prices. It is possible that the 
+results might benefi  t from this change. VIDYA is included in the program TSM Adaptive 
+Systems available on the Companion Website. An illustration and a comparison of its 
+performance appear after the next section.
+Correlation Coeffi cient, r 
+2
+Another intuitive choice, suggested by Chande, uses the correlation coeffi cient, r 2. This 
+value is the result of measuring the residuals from a linear regression calculation. When 
+the regression fi  t is very strong, the value of r2 is close to 1; when there is no apparent 
+market direction, r 2 is near 0. This fi  ts neatly into the pattern of smoothing constants for 
+KAMA and VIDYA.
+When programming this technique, the calculation of the correlation of the residu-
+als is different from the standard correlation but can be done using the formulas found 
+in Chapter 6. To avoid unnecessary complications, the following program calculates a 
+similar technique (Method 1) by evaluating the correlation of the closing prices and a 
+time series containing the sequential values 1, 2, 3, . . . . It then calculates the current 
+value of the residual based on a linear regression of closing prices (Method 2) and 
+fi nds the correlation coeffi cient of the series of current residuals. In the code for TSM 
+c17.indd   785c17.indd   785 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+786 TRADING SYSTEMS AND METHODS
+Adaptive Systems, Method 2 is plotted and the result of Method 1 appears in comment 
+braces.
+MESA Adaptive Moving Average
+Ehlers uses the phase rate of change to create the MESA Adaptive Moving Average 
+(MAMA), also fondly called the Mother of Adaptive Moving Averages.
+4 The phase rate of 
+change is 360° per cycle; therefore, if the price cycle is 36 bars in length, then the phase 
+rate of change is 10° per bar. If there are only 10 bars in the cycle, then the phase rate of 
+change is 36° per bar. The phase rate of change is the number of degrees in the cycle that 
+is captured by the time it takes to produce a single bar. To fi nd the phase rate of change, 
+a solution similar to the Hilbert Transform is used (an explanation and example of the 
+Hilbert Transform can be found in Chapter 11).
+The calculation of MAMA uses the same basic exponential formula as KAMA; how-
+ever, the value of the smoothing constant, sc, must remain between the fast limit of 0.5 
+and the slow limit of 0.05. The smoothing constant is
+sc = fast limit / phase rate of change
+where  if sc < 0 then sc = fast limit
+if sc > slow limit then sc = slow limit
+Another indicator, the Following Adaptive Moving Average (FAMA), is created by 
+applying the MAMA technique to the MAMA line itself, rather than to the price series, 
+using a smoothing constant for FAMA that is half the value of the smoothing constant 
+used for MAMA. The result is that FAMA is a smoother, less volatile version of MAMA. 
+This serves as a signal line in the same way as the MACD or stochastic indicators. The 
+crossover of MAMA and FAMA increases the reliability of the trend signal. A program to 
+test MAMA is TSM MAMA, available on the Companion Website.
+Comparison of Adaptive Methods
+Figure 17.3 shows the two MESA adaptive trends (MAMA and FAMA are the dotted 
+lines) along with KAMA, the adaptive correlation, and VIDYA, all applied to daily U.S. 
+bonds futures from November 2010 through July 2011. During this period, there was one 
+sustained downtrend and a similar uptrend.  If we consider that a trading signal would 
+have occurred on the cross of MAMA and FAMA, or when the other trendlines changed 
+direction, then KAMA appears to be the slowest, followed by the correlation and MAMA 
+methods, with VIDYA the most active.
+The specifi  c results for the four methods over 20 years of selected futures markets 
+are shown in Table 17.1. Averages are along the bottom. It is interesting to note that 
+4 John F. Ehlers, Rocket Science for Traders (New York: John Wiley & Sons, 2001).
+c17.indd   786c17.indd   786 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Adaptive Techniques 787
+FIGURE 17.3 Four adaptive methods shown for 30-year bonds, November 2010 to July 2011. KAMA, 
+Correlation (r 2), and VIDYA are the solid lines and MAMA and FAMA the dotted lines.
+TABLE 17.1  Performance Comparison of KAMA, Correlation, VIDYA, and MAMA, 1990–July 
+2011 wherever possible.
+ 
+KAMA (per 10,5 to 
+30)
+Correlation 
+(per 20)
+VIDYA 
+(per 9,30)
+MAMA 
+(.05 to .50)
+ 
+Profi t 
+Factor Trades
+Prof/ 
+Ctr
+Profi t 
+Factor Trades
+Prof/ 
+Ctr
+Profi t 
+Factor Trades
+Prof/ 
+Ctr
+Profi t 
+Factor Trades
+Prof/ 
+Ctr
+Eurodollars 2.27 143 308 2.00 230 182 1.64 376 97 2.35 173 286
+U.S. 30-
+  year 
+bonds
+1.31 175 189 1.16 215 150 1.14 455 87 1.18 206 170
+EuroBund 1.83 145 415 1.59 179 301 1.33 386 120 1.28 188 172
+emini S&P 
+ index
+1.11 139 92 0.66 273 –272 0.70 548 –181 0.98 224 –12
+NASDAQ 
+ index
+1.97 94 798 1.06 174 57 1.01 359 9 1.53 140 455
+Russell 
+ index
+1.69 126 587 0.82 232 –180 0.89 418 –84 1.16 170 151
+DAX 1.28 162 689 1.02 234 46 1.16 439 231 1.27 205 612
+EURUSD FX 1.30 174 480 1.33 220 461 1.26 452 247 1.19 205 312
+AUDUSD FX 1.14 188 110 0.90 239 –83 1.16 460 81 1.22 204 171
+Crude oil 1.54 168 646 1.21 198 286 1.14 465 124 1.03 212 42
+Heating oil 1.41 162 657 1.11 215 175 0.98 498 –18 1.14 220 212
+Unleaded 
+ gas
+1.41 193 565 1.13 221 213 1.10 471 116 1.27 217 429
+Natural gas 2.09 158 1762 1.25 216 407 1.53 418 688 1.4 198 916
+Gold 0.86 189 –118 0.92 203 –64 0.84 455 –90 1.16 222 112
+Copper 1.26 173 306 1.49 178 566 1.12 455 85 1.61 220 547
+Palladium 1.94 162 796 1.80 196 694 1.73 437 357 1.95 216 709
+Average 1.53 159 518 1.22 214 184 1.17 443 117 1.36 201 330
+c17.indd   787c17.indd   787 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+788 TRADING SYSTEMS AND METHODS
+each method is somewhat consistent in the number of trades, even though the markets 
+are unrelated. For KAMA, 3-year bonds, EURUSD, and copper are all within 1 trade 
+of each other. Success of the systems also seems to be inversely related  to the aver-
+age number of trades, as does the profi  ts per contract, the order being KAMA, MAMA, 
+r
+2, and VIDYA.
+One point of good news is that all methods generated profi  ts on average over 
+20 years, and very few of the markets posted losses. That speaks well of this method, 
+or trend-following in general. An average ratio of 1.53 for KAMA (even before costs), or 
+1.36 for MAMA, will translate into a very good portfolio return ratio.
+It is diffi  cult to compare the results of these methods with a standard moving aver-
+age. Which calculation period would you use? Perhaps, because KAMA can vary from 
+25 to 900 (5 to 30 squared), a sample of all those periods would be the only way to 
+measure results. When doing that, be sure that the distribution is progressive, such as 
+a modifi  ed log or exponential selection, otherwise it will weight the sample toward the 
+slow end.
+ADAPTIVE VARIATIONS 
+The fi  rst part of this chapter dealt with adaptive trends using exponential smoothing as 
+the means for changing the speed of the trend. The following sections show other ap-
+proaches to self-adjusting trading techniques.
+Making Momentum Calculations Adaptive
+There are many momentum calculations, such as RSI, that vary from 0 to 1, 0 to 100, 
+or from − 1 to +1. In order to use any of these as a smoothing constant in an adaptive 
+indicator, it is necessary to change the values to range between 0 and 1, where 0 is 
+less trend and 1 is more trend, which is the normal interpretation for the RSI and most 
+other indicators. If M  represents the value of the indicator, then those values can be 
+changed to fi  t the 0-to-1 pattern of the smoothing constant by using the transforma-
+tions
+Momentum values Use the transformation
+(1) M varies from 0 to 1 sc = M
+(2) M varies from −1 to +1 sc = absvalue(M)
+(3) M varies from 0 to 100 sc = M/100
+(4) M varies from −100 to +100 sc = absvalue(M/100)
+where sc = the smoothing constant to be used for the current period
+M = the current momentum value
+Transformation (2) recognizes that when the momentum is at +1 and − 1 there is 
+a stronger positive and negative trend. By taking the absolute values, the negatives 
+c17.indd   788c17.indd   788 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Adaptive Techniques 789
+are refl  ected so that 0 to − 1 take on the same pattern as the positive values from 
+0 to 1.
+The RSI, changed to an adaptive indicator, is compared with the KAMA and a 10-day 
+moving average, and applied to Eurodollar futures from February through July 2011, in 
+Figure 17.4. The moving average tends to be the middle trendline. During the sideways 
+periods, the adaptive RSI is more sensitive, the moving average next, and KAMA the 
+least sensitive. This could be corrected in the adaptive RSI by squaring the smooth-
+ing constant. Then a value of 0.75 would become 0.56. Any lower value means more 
+noise and a slower trend. A program to plot this is TSM Adaptive RSI , available on the 
+Companion Website.
+An adaptive stochastic can be created from the basic stochastic formula by chang-
+ing the look-back number of days in a way similar to KAMA, based on market noise. In 
+the following code, period is the 10 days over which the effi  ciency ratio is calculated, 
+the slowend and fastend are the same as KAMA, and per gives a changing number of 
+days over which to fi  nd the highest high and lowest low, the basis of the stochastic 
+calculation. The raw stochastic (K-fast) is then smoothed over 3 days to get the K-
+slow version. This indicator can be found on the Companion Website as TSM Adaptive 
+Stochastic.
+efratio = effratiofreq(period)/100;
+per = intportion(slowend - efratio*(slowend - fastend));
+raw =  (close - lowest(low,per))*100 / (highest(high,per) – 
+lowest(low,per));
+astoch = average(raw,3);
+MA
+RSI
+RSI
+MA
+KAMA
+KAMA
+FIGURE 17.4 Comparison of the adaptive RSI, KAMA, and a 10-day moving average, applied to 
+Eurodollar futures, February 2011–July 2011.
+c17.indd   789c17.indd   789 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+790 TRADING SYSTEMS AND METHODS
+McGinley Dynamics
+Among the work produced by John McGinley is a list of popular adaptive methods. His 
+own New McGinley Dynamics,5 is calculated as
+MD MD p MD k n p
+MD/tt t t
+t
+t
+11
+1
+4
+()=+ − × × ⎛
+⎝⎜
+⎞
+⎠⎟
+⎛
+⎝
+⎜
+⎞
+⎠
+⎟−−
+−
+where MDt = the current McGinley Dynamic 
+MDt–1 = the previous McGinley Dynamic
+k = the constant 0.60, 60% of a selected moving average period n
+n = the moving average period 
+p = the closing price
+The Parabolic Time/Price System
+The fi  rst well-known adaptive technique was the Parabolic Time/Price System,6 which 
+attempts to reduce the lag intrinsic to a trend system as the trend develops. To do this, 
+Wilder increased the speed of the trend by shortening the number of days in the calcula-
+tion whenever prices reached new profi  t levels. The philosophy of the Parabolic System 
+is that time is an enemy. Once a position is entered, it must continue to be profi table or 
+it will be liquidated.
+The Parabolic Time/Price System is always in the market; whenever a position is 
+closed out, it is also reversed. The point at which this occurs is called the  Stop and 
+Reverse (SAR). When plotted, the Stop and Reverse point seems similar to a trendline 
+although it has a decreasing lag. This is accomplished by making the SAR point, the dis-
+tance between the current price and the trendline, closer to the current price of each bar, 
+as shown in Figure 17.5. During periods of short, consistent trending, the Parabolic SAR 
+converges on the price trend, extracting excellent profi ts.
+To calculate the SAR value, fi  rst assume a long or short position. If the market has 
+recently moved lower and is now above the lows of that move, begin with a long. Call the 
+lowest point of the previous trade the SAR initial point (SIP) because it will be the start-
+ing point for the SAR calculation (SAR
+1 = SIP). Calculate each following SAR as
+SARt = SARt–1 + AFt × (Hight − SARt–1)
+This is an exponential smoothing formula using the high price for a long position and 
+the low price when a short is held. For this method, the smoothing constant is called the 
+acceleration factor (AF), and it is initially set to 0.02 at the beginning of each trade. After 
+5 John McGinley writes Technical Trends, P .O. Box 792, Wilton, CT 06897, and has compiled a selec-
+tion of adaptive techniques as well as developed the ones discussed here.
+6 J. Welles Wilder, Jr., New Concepts in Technical Trading Systems (Greensboro, NC: Trend Re-
+search, 1978).
+c17.indd   790c17.indd   790 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Adaptive Techniques 791
+a day in which a new extreme occurs (a new high when long, or a new low when short), 
+the AF is increased by 0.02. In terms of moving average days, the AF begins at 99 days and 
+increases speed to a maximum of a 9-day moving average, but not linearly. The accelera-
+tion factor, AF, cannot be increased above the value 0.20.
+In the SAR calculation, the highest high of the current move is used when a long posi-
+tion is held, and lowest low when a short is held. This feature keeps the SAR at its highest 
+possible level during an upwards move. An additional rule compensates for this strength 
+and prevents premature reversal by not allowing the SAR to get any closer than the price 
+range of the most recent 2 days:
+If long, the SAR may never be greater than the low of today or the prior day. If it is 
+greater than this low, set the SAR to that low value. A reversal will occur on a new 
+intraday low which penetrates the SAR.
+ For short positions, the SAR is initialized as the high of the recent move, 
+AF = 0.02, and the daily calculation uses the lowest low of the current price move. 
+To allow some price fl  uctuation, the SAR may never be below the high of today or 
+the prior day.
+Wilder’s Parabolic Time/Price System was unique in varying the smoothing constant to 
+satisfy the notion that time worked against the trade. The idea of increasing the speed of 
+the trend as the trade becomes more profi  table is still a concept that has validity and has 
+not yet been adopted in other adaptive methods. One weak point may be that AF always 
+FIGURE 17.5 Parabolic Time/Price System applied to emini S&P futures, February 
+through July 2011.
+c17.indd   791c17.indd   791 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+792 TRADING SYSTEMS AND METHODS
+begins at 0.02. Although this allows the trade latitude to develop without being stopped out, 
+a market that is moving quickly through the buy or sell signal would be better traded with 
+a faster trend. This method also requires fairly consistent price swings to produce profi ts.
+A strong point is that the initial stop and reversal is the market extreme high or low 
+rather than an arbitrary, computer-generated point. Also, the SAR does not get closer 
+than the previous day’s high or low, which prevents a reversal due to noise when the 
+market is moving strongly in a profi  table direction. For those readers interested in the 
+further development of this method, the Parabolic Time/Price System is combined with 
+Directional Movement (described in Chapter 23) to form the Directional Parabolic Sys-
+tem discussed in Chapter 9.
+The TradeStation function, available on the Companion Website as TSM Parabolic, 
+allows the user to specify the starting value of the smoothing constant AF
+min, the incre-
+ment AFinc, and the maximum value AFmax. This provides for more fl  exible testing. Opti-
+mization of these values has been reported to produce good results.
+Alternate Calculation of Acceleration Factor
+Volker Knapp suggests that the acceleration factor can be successfully replaced by a 
+variation of Kaufman’s effi  ciency ratio (ER).
+7 Using a 10-day ATR and a 10-day ER, the 
+rules are:
+ 1. Set the initial stop at 6 times the ATR from the entry price.
+ 2. If ER < 0.30, then leave the stop unchanged.
+ 3. If 0.30 < ER < 0.60 then reduce the distance of the long stop by 0.1 × ATR or the short 
+stop by 0.5 × ATR.
+ 4. If ER > 0.60, then reduce the distance of the long stop by 0.2 × ATR or the short stop 
+by 0.1 × ATR.
+ 5. The trailing stop is only advanced when the new stop is higher for longs or lower for 
+shorts.
+ 6. The stop applies to trading on the next day.
+Note that the rules are not symmetric for longs and shorts.
+The Master Trading Formula
+Another landmark method of creating a variable speed approach is Mart’s Master Trad-
+ing Formula.8 It is also based on an exponential smoothing formula where the smooth-
+ing constant and band formed around the trendline are calculated daily, based on market 
+volatility. Mart’s general technique is to combine the average true range for the past 
+7 Volker Knapp, “Parabolic Alternatives,” Active Trader Magazine (September 2010).
+8 Donald Mart, The Master Trading Formula (Brightwaters, NY: Winsor Books, 1981).
+c17.indd   792c17.indd   792 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Adaptive Techniques 793
+15 days with the net change over the same time period. Each of these volatility elements 
+is ranked from 1 to 21 by defi  ning a maximum value for each one and dividing that maxi-
+mum into 20 equal zones (the 21st being anything higher). The two rankings are then av-
+eraged to get a correlated volatility factor (CVF). Another ranking of 21 zones is created 
+by dividing the highest CVF into 20 equal parts. The CVF then relates linearly to a range 
+of smoothing constants from 0.084 to 0.330, representing the approximate exponential 
+equivalents of the moving average days from 5 to 23. The trendline value is then created 
+daily using the formula
+Trend
+t = Trendt–1 + CVFt × (HLCt – Trendt–1)
+where HLCt = the average of today’s high, low, and closing price
+As with the other adaptive methods, the speed of the trend increases as volatility 
+increases.
+A band is also placed around the trendline, based on an inverse relationship to 
+the correlated volatility factor. The band is widest when there is low volatility and the 
+smoothing constant produces a slow trend; it is narrowest in fast, highly volatile markets. 
+Rules for trading Mart’s Master Formula follow the basic band trading rules. The system 
+is always in the market, taking long positions when the upper band is broken and short 
+positions when the lower band is crossed.
+A number of observations can be made about the Master Trading Formula as com-
+pared to the previous adaptive methods. First is that the equivalent speed of the trend is 
+the fastest, from 5 to 23 days compared to KAMA which ranges from 25 to 900 (5
+2 to 302). 
+The second is that the band gets narrower as volatility increases, while the trend slows, 
+which is an attempt to enter faster on a penetration even while the trendline backs away. 
+The combination would generate a signal sooner, which might be best for short-term, or 
+intraday, trading. The last observation is that dividing the range into zones does not con-
+sider that there is less sensitivity in the calculation periods as the time increases. It might 
+be best to have a non-linear distribution, where the zone increased as the trend slowed.
+OTHER ADAPTIVE MOMENTUM CALCULATIONS
+Varying the period of calculation does not have to be limited to a trend formula. The 
+period for any technique can also be adaptive. The following techniques apply the same 
+concept to traditional indicators that are used to measure overbought and oversold price 
+movement.
+Trend-Adjusted Oscillator
+One problem that confronts many traders who use stochastics or other oscillators is 
+that the oscillator values tend to cluster in the lower half of the chart when the trend is 
+c17.indd   793c17.indd   793 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+794 TRADING SYSTEMS AND METHODS
+down and in the upper half when the trend is up. For a countertrend trader, this causes 
+many oversold conditions during a downtrend that can give false buy signals. A Trend-
+Adjusted Oscillator9 (TAO) can correct this bias by modifying the value of the oscillator 
+by the amount that the trend of the oscillator varies from its midpoint (50 for oscillators 
+that range from 0 to 100, and 0 for those ranging from –100 to +100). Therefore, if a 10-day 
+oscillator has been steadily declining and its 5-day moving average has a value of 40, then 
+the current oscillator value is raised by 10% (the midpoint of 50 minus the oscillator mov-
+ing average of 40). The calculations for this are:
+n Day oscillator O
+close low
+high low
+n-( )t
+ii
+iiitn
+t
+1
+∑
+=
+−
+−=− +
+n Day movingaverage of oscillator MAO
+O
+n-( )t
+i
+itn
+t
+1
+∑
+= =− +
+Trend adjusted oscillator TAO Midpoint MAO O-    tt t() ( ) =− −
+Correcting the sustained overbought and oversold situations in an oscillator is an ambi-
+tious goal. The trend-adjusted oscillator succeeds in many ways but at the cost of losing 
+some of the more extreme cases. In Figure 17.6, which applies the TAO to gold futures, 
+the peaks and valleys are well-aligned through April 2011. When gold begins a more 
+FIGURE 17.6 The Trend-Adjusted Oscillator applied to gold futures, November 2010 to 
+July 2011.
+9 E. Marshall Wall, “Rolling with the Punches,” Futures (July 1996).
+c17.indd   794c17.indd   794 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Adaptive Techniques 795
+sustained move up, the oscillator is gradually adjusted to compensate for the average 
+value increasing toward the overbought level. This can be seen in the decreasing oscil-
+lator values in April while the prices continue to rise. At the peak of gold prices on May 
+1, the TAO is near 50, its neutral value, rather than at an overbought level. It takes until 
+mid-July before the oscillator again adjusts to the price swings. While this fails to show 
+the highest high, the normal stochastic would have been overbought from the beginning 
+of April through May 1, also failing to isolate the high. This indicator is available on the 
+Companion Website as TSM Trend-Adjusted Oscillator.
+Dynamic Momentum Index
+This approach to creating a dynamic, variable-length relative strength index, which changes 
+the number of calculation days based on market volatility, can be used to change the period 
+of any technique.
+10 In the Dynamic Momentum Index (DMI, not to be confused with Wild-
+er’s Directional Movement  Indicator), the length of the calculation period increases as the 
+volatility declines. You may also select a pivotal period, around which the calculation period 
+will vary; for the RSI this will be 14 days. When the volatility increases, the period will be less 
+than 14 days, and when volatility declines, it will be greater. The calculations are
+= ⎛
+⎝⎜
+⎞
+⎠⎟DMI int P
+V
+t
+t
+∑
+σ
+σ()
+()
+()
+=
+=− +
+V Cn
+Cn m
+,
+,/
+t
+t
+itm
+t
+t1
+where Vt =  volatility today, the standard deviation over n days divided by the average 
+standard deviation over m days, where m = 2 × n
+P = pivotal period, nominally 14
+σt (c, n) = today’s standard deviation, using the closing prices over n days
+int = integer function, returns only the integer portion
+n = days over which the numerator is calculated, nominally 5
+m = days over which the denominator is calculated, nominally 10
+When the DMI is 14, the suggested pivotal value, the volatility is normal. That occurs 
+when the current n-day standard deviation (the shorter) is the same as the m-day (the 
+longer) average. When the current volatility increases, the ratio is greater than 1 and the 
+value of the DMI becomes larger than 14.
+A few alternatives in the DMI approach may improve results, and should be consid-
+ered when generalizing this technique. First, the standard deviation should always be 
+applied to the changes in price rather than the prices themselves. This removes the trend 
+10 Tushar Chande and Stanley Kroll, The New Market Technician (New York: John Wiley & Sons, 
+1994).
+c17.indd   795c17.indd   795 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+796 TRADING SYSTEMS AND METHODS
+component. Additionally, the volatility ratio may be more robust if the sum of the abso-
+lute value of the price changes is simply compared against the average of that sum, and 
+that m is much larger than n rather than limited to a factor of 2,
+∑=−
+=− +
+−Sum C Ct
+itn
+t
+ii
+1
+1
+∑()
+=
+=− +
+V Sum
+Sum m/
+t
+t
+itm
+i
+i1
+This indicator is available on the Companion Website as TSM Dynamic Momentum 
+Indicator.
+ADAPTIVE INTRADAY BREAKOUT SYSTEM
+An adaptive method developed for intraday stock trading, or stock index trading, has a 
+number of unique features. The method is based on the idea that the expected value of 
+the n-bar range is proportional to the square root of n, a concept derived from the classic 
+price-volatility relationship. Taking a different approach, Meyers
+11 fi rst defi nes the high 
+and low ranges as
+HRt = Ht − Lt−n (today’s high minus the low of n bars ago) 
+LRt = Lt − Ht−n (today’s low minus the high of n bars ago)
+Note that the high and low ranges do not use the highest high or lowest low of the past n 
+bars, but the actual high and low of a single bar located n bars ago. Next, a range ratio is 
+created from HR
+t and LRt by normalizing in two ways, (1) dividing by ATR (n), the aver-
+age true range over period n, and (2) dividing by a power function, na, to correct for the 
+characteristic that the range ratio gets larger as n  gets larger. These calculations allow 
+the different lookback periods to be compared. The normalized ranges are then
+NHRt = HRt / na / ATR(n)
+NLRt = LRt / na / ATR(n)
+Finally, the maximum range for NHR and NLR can be found over the most recent n pe-
+riods,
+HR
+max = highest(NHR,n)
+LRmax = highest(NLR,n)
+11 Dennis Meyers, “Range Roving,” Active Trader (March 2003).
+c17.indd   796c17.indd   796 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Adaptive Techniques 797
+The fi  nal elements are high and low threshold values which will be used to generate 
+trading signals.
+Buy when HRmax > threshold high and LRmax < threshold low
+Sell when LRmax > threshold low and HRmax < threshold high
+Close out all trades 5 minutes before the close of trading
+Four key variables—n, the lookback period, a, the power function, and the two thresh-
+old values—are all found by optimization. It is suggested that the maximum lookback 
+period n, should be no greater than 25. Tests performed on QQQ, the NASDAQ 100 ETF, 
+yielded the values n = 6, a = 0.75, threshold high = 0.50, and threshold low = 1.05. If this 
+method can be shown to be consistent over a reasonably long test period, producing 
+about one trade per day, it is well worth pursuing.
+AN ADAPTIVE PROCESS
+An adaptive method can be a process as well as a formula. Rather than using an index or 
+ratio to change the smoothing constant, which in turn alters the trend speed to be in tune 
+with the current market, you can retest your system regularly using more recent data. 
+The period being retested can always be a fi  xed number of days, or it can be selected 
+visually, beginning when the market has changed its pattern, become more volatile, un-
+dergone a price shock, or moved to new highs or lows. The problem is having enough 
+data to be satisfi  ed that the results are dependable; the faster you react, the less data 
+there is to make a decision. This approach, along with other testing methods, is covered 
+in detail in the Chapter 21.
+A Development Example
+The size of price changes can also be used to vary the period of a moving average. When 
+prices become more volatile, as measured by the standard deviation of the price changes, 
+a shorter calculation period can be used to follow the market more closely. When there 
+are smaller price changes, or stable volatility, the preference may be to slow the trend by 
+increasing the calculation period.
+12 The following steps can be used to build and person-
+alize a variable-speed moving average with those characteristics:
+ 1. Select the range over which the period of the moving average may fl  uctuate. For 
+example, a medium-to-fast program might range from 5 to 30 days.
+12 George R. Arringtion, “Building a Variable-Length Moving Average,” Technical Analysis of Stocks 
+& Commodities (June 1991).
+c17.indd   797c17.indd   797 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+798 TRADING SYSTEMS AND METHODS
+ 2. Calculate the mean and standard deviation of price changes over a separate, fi  xed 
+time period, recommended as the length of the longest trend period (in this case 
+30 days), but no less than 10 days so that there are enough days to have a reasonable 
+sample. Using a smaller period reduces the response time needed to switch from one 
+moving average speed to another, but causes the results to be more erratic.
+ 3. Select standard deviation threshold levels, which separate price changes in a way 
+that is seen to be relatively more active or less active. For example, we will defi  ne 
+low volatility as falling inside the bounds created by the mean ± 0.25 standard devia-
+tions. This will be a less active area where the longest calculation period would be 
+used. Outside the bounds of the mean ± 1.75 standard deviations would be a highly 
+active market requiring a fast trend.
+ 4. Establish the rate at which the moving average period will change as volatility (price 
+change) increases from the inside to outside boundary. This could be the linear 
+relationship
+()
+() ()=− ×
+− −⎛
+⎝⎜
+⎞
+⎠⎟
+− +
+−
+n
+pp
+s30 5
+0.25
+1.75 0.25 5t
+tt 1
+for > − >−pp
+s1.75 0.25tt 1
+where s is the standard deviation of the price changes (see step 2). When not between 
+1.75 and 0.25, n t is the maximum and minimum values, 30 and 5, respectively. The 
+general form is
+today’s moving average period = (max MA period – min MA  period)
+× (today’s change / stdev of changes
+− min stdev boundary) / (max stdev boundary
+− min stdev boundary) + min MA period
+CONSIDERING ADAPTIVE METHODS
+At fi  rst glance, using an adaptive technique appears to be in confl  ict with the sound statis-
+tical approach that encourages the choice of a simple set of rules applied to a long period 
+of test data. The classic result is a robust model, but one that might show considerable 
+variation in performance over the test period. To stabilize returns in a market that has 
+had enormous variations in volatility, we have  moved away from using fi  xed values in 
+our strategies, such as a $500 stop-loss, or a 50-point breakout, substituting risk and entry 
+criteria that are based on volatility. The simplest of these methods uses a percentage of 
+price; the most complex can be very intricate functions of volatility and cycles.
+c17.indd   798c17.indd   798 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Adaptive Techniques 799
+When a variable feature is incorporated into the strategy, the values smoothly adjust 
+to the market patterns. However, at each price or volatility level, in particular extreme 
+high or low volatility, there are few occurrences; therefore, we are not as certain that the 
+sliding scale works at all levels, or how it can work best at extremes. We can only judge 
+the success of the technique by the improvement in the performance profi  le of the entire 
+test period.
+If we follow that logic further, we eventually come to the adaptive, or self-adjusting 
+method, in which the most fundamental elements of a calculation can vary based on 
+price level, volatility, or a broad choice of patterns. The methods in this chapter focused 
+on trends and oscillators. The fi rst varies the trend calculation period. The choice of a 
+single trend does not serve us best for prolonged periods in the market. Slower trends 
+are not reversed often, and give back much of their profi  ts before ending; faster trends 
+work only during periods when prices move quickly and have persistence. The obvious 
+solution is that the calculation period should change, speeding up when there is a short-
+term, fast-moving price pattern. At other times, it should align itself with the long-term 
+direction. This concept is perfectly reasonable, although formulating the rules to vary the 
+period has not been perfected. The methods shown here may work better than a static 
+period, but are far from the fi nal solution.
+Other adaptive techniques include adjusting the period of an oscillator, which is simi-
+lar to the trend, and centering an oscillator to avoid prolonged periods where the value of 
+the indicator loses signifi cance by pushing against the upper or lower limits. By record-
+ing the high and low values of a past time interval, the oscillator values can be continually 
+readjusted to provide a more useful tool. Analysts are encouraged to look further into 
+these methods as an excellent way to improve system robustness.
+c17.indd   799c17.indd   799 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+c17.indd   800c17.indd   800 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk

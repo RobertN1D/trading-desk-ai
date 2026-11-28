@@ -1,0 +1,22 @@
+[package]
+name = "tg-persist"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Lean SQLite + compact ZSTD learning archive (Parquet-exportable)"
+
+[dependencies]
+tg-core = { workspace = true }
+rusqlite = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+tracing = { workspace = true }
+bincode = { workspace = true }
+zstd = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+uuid = { workspace = true }
+tg-learn = { workspace = true }
+tg-core = { workspace = true }

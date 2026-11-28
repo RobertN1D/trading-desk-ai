@@ -1,0 +1,173 @@
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+positions, e.g., as follows: 61
+Signal =
+
+
+
+Establish long position if Y > z1
+Liquidate long position if Y≤ z2
+Establish short position if Y <−z1
+Liquidate short position if Y≥− z2
+(341)
+Here, z1 and z2 are trader-deﬁned thresholds. This signal must be backtested out-
+of-sample. The number k of nearest neighbors can be optimized using a backtest
+(by trying a set of values of k). Alternatively, one can use a common heuristic, e.g.,
+k = ﬂoor(√T∗) or k = ceiling(√T∗). Also see, e.g., [Hall, Park and Samworth, 2008].
+3.18 Strategy: Statistical arbitrage – optimization
+Let Cij be the sample or model covariance matrix for the N stock returns in a
+portfolio.62 Let Di be the dollar holdings in our portfolio. The expected portfolio
+P&L P , volatility V and Sharpe ratio S are given by
+P =
+N∑
+i=1
+Ei Di (342)
+V 2 =
+N∑
+i,j=1
+Cij Di Dj (343)
+S = P/V (344)
+Here Ei are the expected stock returns. Instead of the dollar holdings Di, it is more
+convenient to work with dimensionless holding weights (which are positive/negative
+for long/short positions)
+wi = Di/I (345)
+61 For some literature on using machine learning for predicting stock returns, see, e.g., [Adam
+and Lin, 2001], [Ang and Quek, 2006], [Chen, 2014], [Chen, Leung and Daouk, 2003], [Creamer
+and Freund, 2007], [Creamer and Freund, 2010], [Gestel et al , 2001], [Grudnitski and Osborn,
+1993], [Huang, Nakamori and Wang, 2005], [Huang and Tsai, 2009], [Huerta, Elkan and Corbacho,
+2013], [Kablan, 2009], [Kakushadze and Yu, 2016b], [Kakushadze and Yu, 2017c], [Kakushadze
+and Yu, 2018a], [Kara, Boyacioglu and Baykan, 2011], [Kim, 2003], [Kim, 2006], [Kim and Han,
+2000], [Kordos and Cwiok, 2011], [Kryzanowski, Galler and Wright, 1993], [Kumar and Thenmozhi,
+2001], [Liew and Mayster, 2018], [Lu, Lee and Chiu, 2009], [Milosevic, 2016], [Novak and Veluˇ s¸ cek,
+2016], [Ou and Wang, 2009], [Refenes, Zapranis and Francis, 1994], [Rodr´ ıguez-Gonz´ alez et al ,
+2011], [Saad, Prokhorov and Wunsch, 1998], [Schumaker and Chen, 2010], [Subha and Nambi,
+2012], [Tay and Cao, 2001], [Teixeira and de Oliveira, 2010], [Tsai and Hsiao, 2010], [Vanstone and
+Finnie, 2009], [Yao and Tan, 2000], [Yao, Tan and Poh, 1999], [Yu, Wang and Lai, 2005].
+62 The sample covariance matrix based on a time series of historical returns is singular if T≤
+N + 1, where T is the number of observations in the time series. Even if it is nonsingular, unless
+T≫N, which is rarely (if ever) the case, the oﬀ-diagonal elements of the sample covariance matrix
+typically are unstable out-of-sample. Therefore, in practice, typically a model covariance matrix
+(which is positive-deﬁnite and should be suﬃciently stable out-of-sample) is used (see below).
+55
+Electronic copy available at: https://ssrn.com/abstract=3247865
+
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+where I is the total investment level. The holding weights satisfy the condition
+N∑
+i=1
+|wi| = 1 (346)
+We have P = I× ˜P , V = I×˜V and S = ˜P /˜V , where
+˜P =
+N∑
+i=1
+Ei wi (347)
+˜V 2 =
+N∑
+i,j=1
+Cij wi wj (348)
+To determine the portfolio weights wi, often one requires that the Sharpe ratio
+[Sharpe, 1966], [Sharpe, 1994] be maximized:
+S→ max (349)
+Assuming no additional conditions on wi (e.g., upper or lower bounds), the solution
+to Eq. (349) in the absence of trading costs is given by
+wi = γ
+N∑
+j=1
+C−1
+ij Ej (350)
+where C−1 is the inverse of C, and the normalization coeﬃcient γ is determined
+from Eq. (346) (and γ > 0 so ˜P > 0). The weights given by Eq. (350) generically
+do not correspond to a dollar-neutral portfolio. To have a dollar-neutral portfolio,
+we need to maximize the Sharpe ratio subject to the dollar-neutrality constraint.
+3.18.1 Dollar-neutrality
+We can achieve dollar-neutrality as follows. In the absence of bounds, trading costs,
+etc., the Sharpe ratio is invariant under simultaneous rescalings of all holding weights
+wi→ ζ wi, where ζ > 0. Due to this scale invariance, the Sharpe ratio maximization
+problem can be recast in terms of minimizing a quadratic objective function:
+g(w, λ) = λ
+2
+N∑
+i,j=1
+Cij wi wj−
+N∑
+i=1
+Ei wi (351)
+g(w, λ)→ min (352)
+where λ > 0 is a parameter, and minimization is w.r.t. wi. The solution is given by
+wi = 1
+λ
+N∑
+j=1
+C−1
+ij Ej (353)
+56
+Electronic copy available at: https://ssrn.com/abstract=3247865
+
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+and λ is ﬁxed via Eq. (346). The objective function approach – which is the mean-
+variance optimization [Markowitz, 1952] – is convenient if we wish to impose linear
+homogeneous constraints (which do not spoil the aforesaid scale invariance) on wi,
+e.g., the dollar-neutrality constraint. We introduce a Lagrange multiplier µ:63
+g(w, µ, λ) = λ
+2
+N∑
+i,j=1
+Cij wi wj−
+N∑
+i=1
+Ei wi− µ
+N∑
+i=1
+wi (354)
+g(w, µ, λ)→ min (355)
+Minimization w.r.t. wi and µ now gives the following equations:
+λ
+N∑
+j=1
+Cij wj = Ei + µ (356)
+N∑
+i=1
+wi = 0 (357)
+So we have dollar-neutrality. The solution to Eqs. (356) and (357) is given by:
+wi = 1
+λ
+[ N∑
+j=1
+C−1
+ij Ej−
+N∑
+j=1
+C−1
+ij
+∑N
+k,l=1 C−1
+kl El
+∑N
+k,l=1 C−1
+kl
+]
+(358)
+By construction, wi satisfy the dollar-neutrality constraint (357), and λ is ﬁxed via
+Eq. (346). The expected returns Ei can be based on mean-reversion, momentum,
+machine learning or other signals. Eq. (358) constructs a dollar-neutral portfolio
+with “risk management” built in. E.g., the weights wi (roughly) are suppressed by
+stock volatilities σi (where σ2
+i = Cii) assuming that on average|Ei| are of order σi.64
+The above implementation of the dollar-neutrality constraint via minimizing
+the quadratic objective function (354) is equivalent to imposing this constraint
+in Sharpe ratio maximization as no trading costs, position/trading bounds, non-
+linear/inhomogeneous constraints, etc., are present. More generally Sharpe ratio
+maximization is not equivalent to minimizing a quadratic objective function (see,
+e.g., [Kakushadze, 2015b]), albeit in practice usually the latter approach is used.
+63 By introducing multiple Lagrange multipliers, we can have multiple linear homogeneous
+constraints (see, e.g., [Kakushadze, 2015b]).
+64 Typically,Cij is a multifactor risk model covariance matrix. For a general discussion, see,
+e.g., [Grinold and Kahn, 2000]. For explicit implementations (including source code), see, e.g.,
+[Kakushadze, 2015e], [Kakushadze and Yu, 2016a], [Kakushadze and Yu, 2017a]. For multifactor
+models, the weights are approximately neutral w.r.t. the columns of the factor loadings matrix.
+The exact neutrality is attained in the zero speciﬁc risk limit, where optimization reduces to a
+weighted regression (see, e.g., [Kakushadze, 2015b]).
+57
+Electronic copy available at: https://ssrn.com/abstract=3247865

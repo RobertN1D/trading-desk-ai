@@ -1,0 +1,90 @@
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+Contents
+Praises of 151 Trading Strategies 7
+Author Biographies 9
+Preface (by Zura Kakushadze) 10
+1 Introduction and Summary 15
+2 Options 17
+2.1 Generalities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+2.2 Strategy: Covered call . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+2.3 Strategy: Covered put . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+2.4 Strategy: Protective put . . . . . . . . . . . . . . . . . . . . . . . . . 19
+2.5 Strategy: Protective call . . . . . . . . . . . . . . . . . . . . . . . . . 19
+2.6 Strategy: Bull call spread . . . . . . . . . . . . . . . . . . . . . . . . 19
+2.7 Strategy: Bull put spread . . . . . . . . . . . . . . . . . . . . . . . . 20
+2.8 Strategy: Bear call spread . . . . . . . . . . . . . . . . . . . . . . . . 20
+2.9 Strategy: Bear put spread . . . . . . . . . . . . . . . . . . . . . . . . 20
+2.10 Strategy: Long synthetic forward . . . . . . . . . . . . . . . . . . . . 21
+2.11 Strategy: Short synthetic forward . . . . . . . . . . . . . . . . . . . . 21
+2.12 Strategy: Long combo . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+2.13 Strategy: Short combo . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+2.14 Strategy: Bull call ladder . . . . . . . . . . . . . . . . . . . . . . . . . 22
+2.15 Strategy: Bull put ladder . . . . . . . . . . . . . . . . . . . . . . . . . 23
+2.16 Strategy: Bear call ladder . . . . . . . . . . . . . . . . . . . . . . . . 23
+2.17 Strategy: Bear put ladder . . . . . . . . . . . . . . . . . . . . . . . . 23
+2.18 Strategy: Calendar call spread . . . . . . . . . . . . . . . . . . . . . . 24
+2.19 Strategy: Calendar put spread . . . . . . . . . . . . . . . . . . . . . . 24
+2.20 Strategy: Diagonal call spread . . . . . . . . . . . . . . . . . . . . . . 25
+2.21 Strategy: Diagonal put spread . . . . . . . . . . . . . . . . . . . . . . 25
+2.22 Strategy: Long straddle . . . . . . . . . . . . . . . . . . . . . . . . . 26
+2.23 Strategy: Long strangle . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+2.24 Strategy: Long guts . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+2.25 Strategy: Short straddle . . . . . . . . . . . . . . . . . . . . . . . . . 27
+2.26 Strategy: Short strangle . . . . . . . . . . . . . . . . . . . . . . . . . 27
+2.27 Strategy: Short guts . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+2.28 Strategy: Long call synthetic straddle . . . . . . . . . . . . . . . . . . 28
+2.29 Strategy: Long put synthetic straddle . . . . . . . . . . . . . . . . . . 28
+2.30 Strategy: Short call synthetic straddle . . . . . . . . . . . . . . . . . 28
+2.31 Strategy: Short put synthetic straddle . . . . . . . . . . . . . . . . . 29
+2.32 Strategy: Covered short straddle . . . . . . . . . . . . . . . . . . . . 29
+2.33 Strategy: Covered short strangle . . . . . . . . . . . . . . . . . . . . . 29
+1
+Electronic copy available at: https://ssrn.com/abstract=3247865
+
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+2.34 Strategy: Strap . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+2.35 Strategy: Strip . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+2.36 Strategy: Call ratio backspread . . . . . . . . . . . . . . . . . . . . . 30
+2.37 Strategy: Put ratio backspread . . . . . . . . . . . . . . . . . . . . . 31
+2.38 Strategy: Ratio call spread . . . . . . . . . . . . . . . . . . . . . . . . 31
+2.39 Strategy: Ratio put spread . . . . . . . . . . . . . . . . . . . . . . . . 31
+2.40 Strategy: Long call butterﬂy . . . . . . . . . . . . . . . . . . . . . . . 32
+2.40.1 Strategy: Modiﬁed call butterﬂy . . . . . . . . . . . . . . . . . 32
+2.41 Strategy: Long put butterﬂy . . . . . . . . . . . . . . . . . . . . . . . 32
+2.41.1 Strategy: Modiﬁed put butterﬂy . . . . . . . . . . . . . . . . . 33
+2.42 Strategy: Short call butterﬂy . . . . . . . . . . . . . . . . . . . . . . 33
+2.43 Strategy: Short put butterﬂy . . . . . . . . . . . . . . . . . . . . . . 33
+2.44 Strategy: “Long” iron butterﬂy . . . . . . . . . . . . . . . . . . . . . 34
+2.45 Strategy: “Short” iron butterﬂy . . . . . . . . . . . . . . . . . . . . . 34
+2.46 Strategy: Long call condor . . . . . . . . . . . . . . . . . . . . . . . . 34
+2.47 Strategy: Long put condor . . . . . . . . . . . . . . . . . . . . . . . . 35
+2.48 Strategy: Short call condor . . . . . . . . . . . . . . . . . . . . . . . . 35
+2.49 Strategy: Short put condor . . . . . . . . . . . . . . . . . . . . . . . . 35
+2.50 Strategy: Long iron condor . . . . . . . . . . . . . . . . . . . . . . . . 36
+2.51 Strategy: Short iron condor . . . . . . . . . . . . . . . . . . . . . . . 36
+2.52 Strategy: Long box . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+2.53 Strategy: Collar . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+2.54 Strategy: Bullish short seagull spread . . . . . . . . . . . . . . . . . . 37
+2.55 Strategy: Bearish long seagull spread . . . . . . . . . . . . . . . . . . 38
+2.56 Strategy: Bearish short seagull spread . . . . . . . . . . . . . . . . . 38
+2.57 Strategy: Bullish long seagull spread . . . . . . . . . . . . . . . . . . 39
+3 Stocks 40
+3.1 Strategy: Price-momentum . . . . . . . . . . . . . . . . . . . . . . . . 40
+3.2 Strategy: Earnings-momentum . . . . . . . . . . . . . . . . . . . . . . 41
+3.3 Strategy: Value . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+3.4 Strategy: Low-volatility anomaly . . . . . . . . . . . . . . . . . . . . 42
+3.5 Strategy: Implied volatility . . . . . . . . . . . . . . . . . . . . . . . . 43
+3.6 Strategy: Multifactor portfolio . . . . . . . . . . . . . . . . . . . . . . 43
+3.7 Strategy: Residual momentum . . . . . . . . . . . . . . . . . . . . . . 44
+3.8 Strategy: Pairs trading . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+3.9 Strategy: Mean-reversion – single cluster . . . . . . . . . . . . . . . . 46
+3.9.1 Strategy: Mean-reversion – multiple clusters . . . . . . . . . . 47
+3.10 Mean-reversion – weighted regression . . . . . . . . . . . . . . . . . . 49
+3.11 Strategy: Single moving average . . . . . . . . . . . . . . . . . . . . . 49
+3.12 Strategy: Two moving averages . . . . . . . . . . . . . . . . . . . . . 50
+3.13 Strategy: Three moving averages . . . . . . . . . . . . . . . . . . . . 51
+3.14 Strategy: Support and resistance . . . . . . . . . . . . . . . . . . . . 51
+2
+Electronic copy available at: https://ssrn.com/abstract=3247865

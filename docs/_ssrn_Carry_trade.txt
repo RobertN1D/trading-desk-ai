@@ -1,0 +1,85 @@
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+6 Indexes 76
+6.1 Generalities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 76
+6.2 Strategy: Cash-and-carry arbitrage . . . . . . . . . . . . . . . . . . . 77
+6.3 Strategy: Dispersion trading in equity indexes . . . . . . . . . . . . . 77
+6.3.1 Strategy: Dispersion trading – subset portfolio . . . . . . . . . 78
+6.4 Strategy: Intraday arbitrage between index ETFs . . . . . . . . . . . 79
+6.5 Strategy: Index volatility targeting with risk-free asset . . . . . . . . 80
+7 Volatility 80
+7.1 Generalities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 80
+7.2 Strategy: VIX futures basis trading . . . . . . . . . . . . . . . . . . . 81
+7.3 Strategy: Volatility carry with two ETNs . . . . . . . . . . . . . . . . 82
+7.3.1 Strategy: Hedging short VXX with VIX futures . . . . . . . . 82
+7.4 Strategy: Volatility risk premium . . . . . . . . . . . . . . . . . . . . 83
+7.4.1 Strategy: Volatility risk premium with Gamma hedging . . . . 83
+7.5 Strategy: Volatility skew – long risk reversal . . . . . . . . . . . . . . 84
+7.6 Strategy: Volatility trading with variance swaps . . . . . . . . . . . . 84
+8 Foreign Exchange (FX) 85
+8.1 Strategy: Moving averages with HP ﬁlter . . . . . . . . . . . . . . . . 85
+8.2 Strategy: Carry trade . . . . . . . . . . . . . . . . . . . . . . . . . . . 86
+8.2.1 Strategy: High-minus-low carry . . . . . . . . . . . . . . . . . 87
+8.3 Strategy: Dollar carry trade . . . . . . . . . . . . . . . . . . . . . . . 88
+8.4 Strategy: Momentum & carry combo . . . . . . . . . . . . . . . . . . 88
+8.5 Strategy: FX triangular arbitrage . . . . . . . . . . . . . . . . . . . . 89
+9 Commodities 89
+9.1 Strategy: Roll yields . . . . . . . . . . . . . . . . . . . . . . . . . . . 89
+9.2 Strategy: Trading based on hedging pressure . . . . . . . . . . . . . . 90
+9.3 Strategy: Portfolio diversiﬁcation with commodities . . . . . . . . . . 90
+9.4 Strategy: Value . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 90
+9.5 Strategy: Skewness premium . . . . . . . . . . . . . . . . . . . . . . . 91
+9.6 Strategy: Trading with pricing models . . . . . . . . . . . . . . . . . 91
+10 Futures 92
+10.1 Strategy: Hedging risk with futures . . . . . . . . . . . . . . . . . . . 92
+10.1.1 Strategy: Cross-hedging . . . . . . . . . . . . . . . . . . . . . 93
+10.1.2 Strategy: Interest rate risk hedging . . . . . . . . . . . . . . . 93
+10.2 Strategy: Calendar spread . . . . . . . . . . . . . . . . . . . . . . . . 94
+10.3 Strategy: Contrarian trading (mean-reversion) . . . . . . . . . . . . . 95
+10.3.1 Strategy: Contrarian trading – market activity . . . . . . . . . 95
+10.4 Strategy: Trend following (momentum) . . . . . . . . . . . . . . . . . 96
+4
+Electronic copy available at: https://ssrn.com/abstract=3247865
+
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+11 Structured Assets 97
+11.1 Generalities: Collateralized Debt Obligations (CDOs) . . . . . . . . . 97
+11.2 Strategy: Carry, equity tranche – index hedging . . . . . . . . . . . . 99
+11.3 Strategy: Carry, senior/mezzanine – index hedging . . . . . . . . . . 99
+11.4 Strategy: Carry – tranche hedging . . . . . . . . . . . . . . . . . . . . 99
+11.5 Strategy: Carry – CDS hedging . . . . . . . . . . . . . . . . . . . . . 100
+11.6 Strategy: CDOs – curve trades . . . . . . . . . . . . . . . . . . . . . 100
+11.7 Strategy: Mortgage-backed security (MBS) trading . . . . . . . . . . 100
+12 Convertibles 101
+12.1 Strategy: Convertible arbitrage . . . . . . . . . . . . . . . . . . . . . 101
+12.2 Strategy: Convertible option-adjusted spread . . . . . . . . . . . . . . 102
+13 Tax Arbitrage 102
+13.1 Strategy: Municipal bond tax arbitrage . . . . . . . . . . . . . . . . . 102
+13.2 Strategy: Cross-border tax arbitrage . . . . . . . . . . . . . . . . . . 103
+13.2.1 Strategy: Cross-border tax arbitrage with options . . . . . . . 104
+14 Miscellaneous Assets 104
+14.1 Strategy: Inﬂation hedging – inﬂation swaps . . . . . . . . . . . . . . 104
+14.2 Strategy: TIPS-Treasury arbitrage . . . . . . . . . . . . . . . . . . . 105
+14.3 Strategy: Weather risk – demand hedging . . . . . . . . . . . . . . . 106
+14.4 Strategy: Energy – spark spread . . . . . . . . . . . . . . . . . . . . . 108
+15 Distressed Assets 108
+15.1 Strategy: Buying and holding distressed debt . . . . . . . . . . . . . 108
+15.2 Strategy: Active distressed investing . . . . . . . . . . . . . . . . . . 109
+15.2.1 Strategy: Planning a reorganization . . . . . . . . . . . . . . . 109
+15.2.2 Strategy: Buying outstanding debt . . . . . . . . . . . . . . . 109
+15.2.3 Strategy: Loan-to-own . . . . . . . . . . . . . . . . . . . . . . 110
+15.3 Strategy: Distress risk puzzle . . . . . . . . . . . . . . . . . . . . . . 110
+15.3.1 Strategy: Distress risk puzzle – risk management . . . . . . . 110
+16 Real Estate 111
+16.1 Generalities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 111
+16.2 Strategy: Mixed-asset diversiﬁcation with real estate . . . . . . . . . 111
+16.3 Strategy: Intra-asset diversiﬁcation within real estate . . . . . . . . . 112
+16.3.1 Strategy: Property type diversiﬁcation . . . . . . . . . . . . . 112
+16.3.2 Strategy: Economic diversiﬁcation . . . . . . . . . . . . . . . . 112
+16.3.3 Strategy: Property type and geographic diversiﬁcation . . . . 113
+16.4 Strategy: Real estate momentum – regional approach . . . . . . . . . 113
+16.5 Strategy: Inﬂation hedging with real estate . . . . . . . . . . . . . . . 113
+16.6 Strategy: Fix-and-ﬂip . . . . . . . . . . . . . . . . . . . . . . . . . . . 114
+5
+Electronic copy available at: https://ssrn.com/abstract=3247865

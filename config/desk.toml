@@ -1,0 +1,170 @@
+﻿[mode]
+# shadow = watch ticks + strategies + would-have blotter; NEVER send MT5 orders
+trading_mode = "shadow"
+require_live_confirmation = true
+allow_demo_submit = false
+
+[universe]
+# Full book — best-of-best ranks across symbols; greenpack arms only can open.
+symbols = [
+  ".DXA-",
+  "XAUUSD",
+  "XAGUSD",
+  "EURUSD",
+  "GBPUSD",
+  "USDJPY",
+  "AUDUSD",
+  "USDCAD",
+  "USDCHF",
+  "UKOIL.sp",
+]
+
+[scalp]
+target_profit_usd = 2.0
+max_loss_usd = 2.0
+min_reward_risk = 1.0
+max_lot_size = 0.01
+pick_best_of_best = true
+# Multi-open with diversity â€” not 60Ã— EURUSD mesh clones
+max_open_positions = 12
+max_per_symbol = 2
+max_same_family_side_per_symbol = 1
+# Cross-family clone cap (impulse-m1 + mh-breakout same side = one bet)
+max_same_symbol_side_per_symbol = 1
+block_opposite_side_same_symbol = true
+max_mesh_opens_per_symbol = 1
+min_hold_seconds = 35
+max_hold_seconds = 360
+min_reward_to_spread = 2.5
+min_confidence = 0.65
+exceptional_switch = true
+exceptional_min_confidence = 0.90
+exceptional_min_survive = 0.74
+exceptional_min_score_edge = 0.15
+exceptional_min_ev_usd = 0.55
+
+[adaptive_edge]
+enabled = true
+min_risk_usd = 0.40
+max_risk_usd = 25.0
+min_reward_usd = 0.55
+max_reward_usd = 80.0
+risk_equity_pct = 0.30
+reward_risk_base = 1.25
+reward_risk_max = 3.25
+cost_cover_mult = 3.0
+noise_sigma_mult = 2.0
+noise_horizon_secs = 60.0
+expand_on_survive = 0.76
+soft_bank_frac = 0.48
+scale_out_frac = 0.55
+
+[brain]
+exploration_strength = 0.10
+exploration_cap = 0.14
+meta_eta_min = 0.08
+meta_eta_max = 0.45
+meta_eta_base = 0.24
+regime_enable = true
+kelly_fraction = 0.25
+kelly_enable = true
+calibration_penalty_weight = 0.28
+micro_horizons_enable = true
+# Greenpack opens only @45s — don't emit longer horizons that rank-diet drops.
+micro_horizons_secs = [45]
+micro_horizons_max_emit = 2
+# 0.80 froze mesh (~0.71 emits); soft path allows 0.70+ when entry_p+EV are strong
+# Soft path (conf≥min−0.08 + strong EV) still applies; 0.78 froze mesh emits ~0.73
+entry_min_confidence = 0.75
+# Soften bayes poison from metal graveyard so FX cold cells can clear
+entry_min_calibrated_p = 0.53
+# Side-fill friction on FX ~$0.10–0.15/0.01 lot — EV must clear that, not mid theater.
+# Adaptive G floor now sizes for ~$0.55 EV @ p̂0.60; keep gate honest but reachable.
+entry_min_ev_usd = 0.25
+entry_min_score = 0.36
+entry_max_brier = 0.42
+entry_max_calib_err = 0.40
+entry_max_hc_loss_streak = 3
+soft_damp_when_hard_below = 40
+soft_damp_factor = 0.25
+disabled_arms = []
+uncertain_p_width = 0.22
+min_hard_trades_for_rank = 12
+challenger_explore_frac = 0.08
+meta_label_min_trials = 12
+
+[risk]
+max_risk_per_trade_pct = 0.35
+max_daily_loss_pct = 1.5
+kill_switch_flatten = true
+# Shadow experiment budget (also set via TG_EQUITY=1000 in Start-Desk.ps1)
+starting_equity_usd = 1000.0
+
+[costs]
+charge_spread = true
+commission_per_lot_side = 0.0
+slip_rel = 0.0
+slip_abs = 0.0
+side_fills = true
+
+[fill_model]
+enabled = true
+tp_miss_ticks = 1.0
+widen_reject_mult = 2.5
+open_reject_prob = 0.0
+
+[latency]
+max_lag_ms = 2500
+
+[exposure]
+# On with multi-open — XAU stacks + oil bleed dominated post-Q session (−$11)
+enabled = true
+max_metals = 2
+# One FX cluster bet at a time — still allows XAU vs EUR race for best-of-best.
+max_fx_correlated = 1
+block_dxy_vs_fx = true
+
+[defense]
+enabled = true
+loss_streak_defense = 5
+# Multi-open on $1k: 1.5%/3% halted the desk in ~2min; keep honest but not hair-trigger
+dd_pct_defense = 0.025
+dd_pct_halt = 0.05
+defense_score_bump = 0.06
+
+[alerts]
+webhook_url = ""
+quiet_signal_cycles = 120
+
+[persist]
+# Patched automatically by Start-Desk.ps1 to this PC's %LOCALAPPDATA%
+sqlite_path = "desk_lean.sqlite3"
+archive_dir = "archive"
+
+[api]
+bind = "127.0.0.1:8793"
+
+[bridge]
+sidecar_url = "http://127.0.0.1:8765"
+enabled = true
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

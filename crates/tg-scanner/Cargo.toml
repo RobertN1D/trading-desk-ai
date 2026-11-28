@@ -1,0 +1,12 @@
+[package]
+name = "tg-scanner"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Cross-symbol opportunity scanner"
+
+[dependencies]
+tg-core = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+tracing = { workspace = true }

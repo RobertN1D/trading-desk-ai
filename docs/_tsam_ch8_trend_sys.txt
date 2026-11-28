@@ -1,0 +1,945 @@
+309
+T rend Systems
+T
+he previous c hapters developed t he too ls for ca lculating tren ds—a tra ditional 
+moving average, various weighted averages, exponential smoothing, and regression. 
+To profi  t from identifying the trend requires the use of trading rules and the selection 
+of specifi  c parameters that defi  ne the trend speed and an acceptable level of risk, among 
+other factors. This chapter fi rst discusses those rules that are necessary to a ll trading 
+strategies and then gives examples of actual systems. The selection of trend speed is han-
+dled only briefl y here but is continued with a detailed analysis of these and other systems 
+throughout the book, and especially in Chapter 21. It is most important to fi nd trends that 
+are robust, that is, that work across many markets and under varied economic conditions. 
+At the same time they must satisfy an investor’s risk tolerance. It is a diffi cult balance.
+Trend systems are the preferred choice of Commodity Tradin g Advisors (CTAs). 
+Some advisors are reported to be using the same systems devised in 1980. Barclay Hedge 
+(BarclayHedge.com) reports that hedge funds had a total of $1,762.9 billion under man -
+agement as of the fi  rst quarter of 2012, and managed futures totalin g $328.9 billion. In-
+vestments from both institutions and individuals have been fl owing into the industry at
+an increasing rate, up almost 500% since 2002.
+WHY TREND SYSTEMS WORK
+Trend analysis is the basis for many successful trading programs, some with audited 
+performance published for more than 30 years. Being able to identify the trend is also 
+important if you are a discretionary trader looking to increase your chances for success
+by trading on 
+“the right side of the market.” Trend systems work because
+ • Long-term trends capture large price moves caused by fundamental factors. Eco -
+nomic trends are most often based on government interest rate policy, which is 
+both s low to develop an d persistent. In turn, interest rates directly a ffect foreign 
+exchange, the trade balance, mortgage rates, carrying charges, and the stock market. 
+C HAPTER 8
+c08.indd   309c08.indd   309 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+310 TRADING SYSTEMS AND METHODS
+ • Prices are not normally d istributed but have a fat ta il. The fat tail m eans that 
+there is an unusually large number of directional price moves that are longer than 
+would be expecte d i f prices were ran domly distributed. The fat tai l wi ll generate 
+ exceptional trend profi  ts, which are essential to a trend system’s long-term success.
+ • Money moves the markets. Most trends are supported by the fl ow of investor funds. 
+While this causes short-term noise, it also delivers the long-term trends. As trends 
+ 
+become c learer to t he genera l pu blic, a dditional money fl ows in to continue t he 
+trend.
+Trend trading works when the market is trending. It doesn’t work in markets that 
+are not trending. There is no magic solution that will generate profi ts for trending strate-
+gies when prices are moving si deways, an d there is no one tren ding technique that is 
+always best. You ’ll fi  nd that most trending methods have about the same returns ove r 
+time but with different risk profi les. It is the risk profi le and the trading frequency that 
+distinguish one method from another, and those features will be discussed throughout 
+this chapter.
+How Often Do Markets Trend?
+Is there a way to measure how often markets trend? One analyst defi  nes a trend as 10 
+consecutive closes in the same direction, but that seems arbitrary and a small window. 
+What if there were nine days up and one small down day? 
+A trend is a relative concept. It is relative to the trader’s time horizon, and it is relative 
+to the amount of noise and price swings that are acceptable within the trending period. 
+Ultimately, a trend exists if you can profi  t from the price moves using a trending strategy.
+The Fat Tail
+The fat tail is a statistical phenomenon caused by a combination of market fundamentals 
+and supported by human behavior. The net e ffect is t hat prices move in one direction 
+much longer than can be explained by a random distribution. As a simple example, con-
+sider coin fl  ipping as a classic way to produce a random distribution. In 100 coin tosses,
+ • 5 0 will be a head or a tail followed by the opposite head or tail.
+ • 25 will be two heads or two tails in a row .
+ • 12½ (if we could have halves tosses) will be three heads or three tails in a row.
+ • About 6 will be four heads or four tails in a row.
+ • About 3 will be fi  ve in a row.
+ • 1 or 2 will be six in a row of either heads or tails.
+If price moves are substituted for coin fl  ips, then heads would be a move up and 
+tails a move down. If the 
+pattern of up and down price moves follows a random distri-
+bution (and the up and down moves were of the same amount ), then it would not be 
+c08.indd   310c08.indd   310 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+T rend Systems 311
+possible to profi t from a trend s ystem. But prices are not normall y distributed. Price 
+runs have a fat tail, which means that, instead of one run of 6 out of 100 days of trading, 
+we may see a run of 12, or 3 runs of 6. That distribution is enough to make trend trading 
+profi table.
+Another factor is that these lon g runs translate into very lar ge trading profi  ts. It is 
+not necessary to have every day go in the same direction in order to profi t, only that the 
+downward reversals during an uptrend not be large enough to change the direction of the 
+trend and end the trade. The more tolerance for the size of the interim reversals, the more 
+likely the fat tail can be captured.
+If there are more runs of lon ger duration for every 100 daily price moves, what is 
+the shape of the rest of the distribution? Figure 8.1 gives a theoretical representation
+of an actual price distribution compared to a random distribution. The extra movement
+that goes into creatin g the fat tail comes from the frequency of short runs. There are 
+ fewer runs of 1 and 2 and more runs greater than 6. The total remains the same. Readers 
+ interested in this subject should read the section “Gambling Techniques—The Theory o f 
+Runs” in Chapter 22.
+Distribution of Profi ts and Losses
+As a trader , you would want to know “How often is there a profi  t from a fat tail?” To 
+fi nd the answer, we’ll apply the most basic trendin g system, a simple movin g average 
+that buys when the trendline turns u p and sells short when it turns down. This will be 
+FIGURE 8.1 Distribution of runs. The shaded area shows the normal
+ distribution of random runs. The solid dark line represents the distribution
+when there is a fat tail. In the fat tail distribution, there are fewer short
+runs and an unusually large  number of longer runs or a single exceptionally
+long run.
+Random versus Actual Price Distribution
+0
+10
+20
+30
+40
+50
+60
+70
+80
+90
+100
+1 2 3 4 56 7 8 91 01 1 12
+Random Actual
+There are fewer runs
+at the short end ofa t te so t ed o
+the distribution
+The "fat tail" shows
+actual runs are longer
+than expectedp
+c08.indd   311c08.indd   311 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+312 TRADING SYSTEMS AND METHODS
+discussed in m ore detail in the next sections. For now we need to know that results 
+depend on both the market and the calculation period. Applyin g a simple 4 0-day mov-
+ing average strate gy to fi  ve diverse futures markets, 30-year bonds, the S&P , the euro 
+currency, crude oil, and gold, the results of individual trades can be collected and dis-
+played as a histo gram (frequency distribution ). The results of the S&P are shown in 
+Figure 8.2.
+In the frequency distribution, the bottom axis s hows the starting value of the bins 
+that hold the size of the profi  table or losing trades, and the left scale shows the numbe r 
+of trades that fall into that bin. If the distribution was normal, then the shape would be 
+a bell curve. This distribution is c learly extended far to t he right, with one very large 
+profi t showin g in the $18750 bin. That one profi  t offsets more than 30 losses in the 
+largest bar marked −$1250. But the S&P is not the only market with this distribution ;
+actually, the S&P has relatively smaller fat tails than other markets. Table 8.1 shows 
+the distribution sample. The tails to the ri ght are very lon g and those to the left very 
+short. It is important to remem ber that a pure tren d strategy nee ds this distribution to 
+be profi table.
+FIGURE 8.2 Frequency distribution of returns for S&P futures using
+a 40-day simple moving average strategy. Results show a fat tail to the
+right.
+0
+10
+20
+30
+40
+50
+60
+70
+–5000
+–3750
+–2500
+–1250
+0
+1250
+2500
+3750
+5000
+6250
+7500
+8750
+10000
+11250
+12500
+13750
+15000
+16250
+17500
+18750
+Frequency of Occurrence 
+Starting Value of Bin 
+TABLE 8.1  Frequency Distribution for a Sample of Five Diverse Markets, Showing the Fat Tail to
+the Right and a Short Tail to the Left
+Bin 1 2 3 4 5 6 7 8 9 10 11 12 13 14 1 5 16 17 18 19 20
+Bonds 0 2 8 17 53 27 6 3 2 3 1 0 0 11 0 0 0 1 0
+S&P 2 2 12 58 17 2 4 2 3 1 0 0 1 1 0 0 0 0 0 1
+Euro 1 0 4 7 26 75 20 22 3 1 0 211 0 0 2 0 0
+Crude 0 3 22 9 220 4 0 1 0 0000000 1 00
+Gold 0 1 4 8 20 70 16 4 0 2 0 3 0 0 0 0 0 1 0 0
+c08.indd   312c08.indd   312 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+T rend Systems 313
+Time Intervals, Market Maturity, and Trends
+Trends are most easily seen using long-term charts, weekly rather than daily data, or daily TT
+rather than hourly data. The farther you step back from a chart, the clearer the trend. I f 
+you display a daily chart, there will be some obvious trending periods and some equall y 
+clear sideways moves. Change that to a weekly chart, and the trends will seem much 
+clearer. Change that to an hourly chart, and you’ll see mostly noise. Lower frequency data 
+trans
+late into better performance when using longer-term trends. While there are always 
+fast trends that show profi  ts in backtesting, they tend to be less stable and inconsistent in 
+their returns. Trends using longer calculation periods are more likely to track economic 
+policy, such as the progressive lowering of interest rates by the central bank or a plan to 
+allow the currency to weaken in order to stimulate exports and reduce debt.
+Diverse markets may have very different trendin g qualities. Interest rate futures, 
+money markets, and utility stocks are amon g the many investment vehicles closely tied 
+to government rate policy and refl ect the same long-term trend; this trend can persist for 
+years. Foreign exchange is more complex and is constrained by monetary policy. Govern-
+ments are more accepting of changes in the exchange rates if they occur slowly, but they 
+will work hard to keep them within a target range. Most foreign exchange markets show 
+clear but shorter trends compared to interest rates.
+The stock market presents anot her level of diffi culty. Individual stocks are driven
+by many factors, including earnings, competition, government regulation, management 
+competence, an
+d consumer con fi dence. Because t he vo lume o f tra ding in in dividual
+shares may vary considerably from day to day , these factors do not often net out as a 
+clear trend. Stock prices may run up sharply on anticipation of better earnin gs or ap-
+proval of a new drug, and reverse just as quickly within a few days. Liquidity, or volume, 
+is an important element in the existence of a steady trend.
+Individual stocks are also affected by concurrent trading in the index markets. When 
+the S&P futures or the ETF SPY is bou ght and sold, all stocks within that index are 
+bought and sold. If one company in the S&P 500 has just announced the loss of a major 
+contract, but the overall market is stron g, the share price of the suffering company may 
+be dragged higher by arbitrage due to massive buying of the S&P index. This behavior 
+makes for erratic price patterns in individual stocks.
+Emerging markets are the exception. The introduction of a new market, such as the
+fi ctitious East European Stock Index, would be lightly traded but may be very trending. 
+Initial activity would be dominated by commercials , such as banks , all of which would 
+have a similar opinion on the economy of Eastern Europe. A small number of traders 
+with the same opinion will cause very clear trends in the price. As the general public 
+starts to participate, it adds liquidity while it also introduces noise, which in turn makes 
+t
+he trends less clear. Finding the trend then requires a longer time interval. Readers inter-
+ested in this process should review the discussion of noise in Chapter 1.
+When using a trending strategy, select both the markets and the time frame that work
+with you. Longer calculation periods, lower frequency data, and markets that are more 
+closely linked to their underlying fundamentals will all perform better.
+c08.indd   313c08.indd   313 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+314 TRADING SYSTEMS AND METHODS
+BASIC BUY AND SELL SIGNALS
+Trends are based on the average always lagging price movement. It is the advantage and 
+the disadvantage of the method. As the calculation period gets larger, the average lags
+further. Figure 8.3 shows Amazon prices from April 2010 through February 2011 with a 
+4
+0-day moving average. Clearly, the moving average smoothes prices. The basic idea be-
+hind using the moving average as a trend signal is to be long when prices are above the 
+average and short when below. The rules are stated as
+• Bu
+y when prices cross above the trendline.
+• Sell short when prices cross below the trendline.
+Even with these simple rules, there are important choices to be made. Do you buy at 
+the moment rising prices cross t he trendline during the trading session, or do you wait 
+for the price to close above the trendline? As seen in Figure 8.3, prices may cross back 
+and forth through the trendline before settling on a fi nal direction. If you subscribe to the 
+belief that the closing price of the day is the most reliable price, then the number of trad-
+ing signals can be reduced by using the rules:
+• Buy when prices close above the trendline.
+• Sell short when prices close below the trend line.
+Another school of thought prefers the average of high and low prices, or the average 
+of the high, low, and closing prices. A buy or short sale signal occurs when the (high +
+low)/2 or (high + low + close)/3 crosses above or below the current trendline value. In 
+both of these cases, t he averages cou ld not be calculated until the end of the trading 
+session because none of the three component values would be known until then.
+FIGURE 8.3 Amazon (AMZN) with a 40-day moving average.
+c08.indd   314c08.indd   314 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+T rend Systems 315
+Using the Trendline for Signals
+The trendline represents the netting of all prices. Its purpose is to remove the price noise 
+and show you the underlying price direction. Then it seems more reasonable to use the 
+trendline to generate the trading signal. The change in the value of the trendline from the 
+previous calculation to the current one is its direction—up, down, or unchanged. The 
+direction of the trendline is a candidate for generating trading signals.
+ • Bu y when the change in the trendline is up.
+ • Sell short when the change in the trendline is down.
+The penalty for using the trendline as a trading signal is its lag. Figure 8.3 shows 
+that, using a 4 0-day moving average, prices cross above the trendline during July a few 
+days ahead of t he point w here the trendline turns up. The benefi t using t he trendline
+signal is that the trend turn is c lear and more stable. During July and November, prices
+crossed back and forth through the trendline, but the trendline did not change direction; 
+ therefore, the trading signal remained the same. 
+Comparing Basic Trading Signals
+The main differences between using a price penetration or t he tren dline to generate 
+ signals is that the trendline produces fewer trading signals, and those signals are delayed. 
+If Amazon prices are used as an example, both methods of entry can be compared for a 
+sample of calculation periods to see if one approach is consistently better than the other.
+Although this is a single example, it represents the general case.
+As shown in Table 8.2, fi  ve calculation periods are used beginning with 5 days and
+doubling the period for each test. This maintains the percentage change in the calculation 
+period and gives a better distribution sample (this is discussed further in  Chapter 21).
+The two co lumns headed Number of Trades show that the trendline method has from
+TABLE 8.2 Comparison of Entry Methods for 10 Years of Amazon (AMZN) 
+Signals using the trendline direction are shown on the left, and price penetration on 
+the right.
+Signal Using Trendline Signal Using Price Cross
+Trend
+Calculation
+Period
+Total
+Profi t
+/
+Loss
+Profi  t
+Factor
+Number 
+of 
+Trades
+Total
+Profi t
+/
+Loss
+Profi  t
+Factor
+Number 
+of 
+Trades
+Increase 
+in Trades
+80 48.24 1.34 84 57.1 6 1. 311 06 26%
+40 94.42 1.46 120 32.21 1.1 2 164 37%
+20 111.97 1.45 196 (7.31) 0.98 252 29%
+10 (87.67) 0.812 92 (90.82) 0.82 370 27%
+5 (90.31) 0.844 39 (49.15) 0.92 597 36%
+c08.indd   315c08.indd   315 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+316 TRADING SYSTEMS AND METHODS
+26% to 37% fewer trades and, for the most part, better performance. The Profi  t Factorisr
+the performance ratio used by TradeStation equal to the gross profi  ts divided by the gross 
+losses. While not as good as the information ratio or Sharpe ratio, the results allow you
+to compare performance.
+It appears that using the trendline signals is always better, but that is not necessar-
+ily the case. To be certain, you would need to compare a wide range of diverse markets
+rather than just Amazon. Even if these results seem compelling, it is always necessary to 
+confi rm the numbers to be confi dent of the answers and to be sure that you understand 
+the process.
+While it seems convincing t hat the trendline is best for the slower trends, it is not 
+as clear for faster trading. For the case using a 5-day moving average, both methods 
+netted a loss, but the price penetration shows a smaller loss. It is very possible that, for 
+faster trading, the lag in the trendline is too much of a burden to overcome and the price 
+ penetration is better. This will be discussed further in Chapter 16, Day Trading.
+Anticipating the Trend Signal
+Consistency is im portant. The s ystem that is tested and the one that is traded should
+be the same. In this book, the closing price is used for most of the calculations; how-
+ever, any com
+bination o f open, high, low, and close could be substituted. The normal
+process for generating a tra ding signa l is to wait unti l prices c lose, then calculate the 
+new moving average or trendline value, then see whether a crossing occurred or the
+direction of the trendline changed according to the basic buy and sell rules. But using 
+the closing price for the calculation of the entry signa l implies that you could enter on
+the close.
+The process of waiting for the close price to perform the necessary calculations and 
+generate a signal requires that orders be placed in the after-hours market or on the next 
+open. While the trading system is indicating a new buy or sell signal as of the close o f 
+trading, you are entering t he market signifi cantly late. You are not following the system 
+as it was tested. A practical solution to this dilemma is to record the prices shortly before 
+the close, generate the trading signals, then enter the buy and sell orders for execution 
+on the close. Occasionally, the order will be wrong because prices changed direction
+in the last few minutes of tradin g, but the cost of exitin g the trade will usually be small 
+compared to the improvement in overall execution.
+The other alternative is to calculate, in advance, the closin g price that will generate 
+a signal using either the trendline method or the price crossin g method. For an n-da y 
+moving average the calculation is simple—t he new moving average value will be greater 
+than the previous value if today’s price is greater than the price dropped off n-days ago. 
+Because all of the other values in the avera ge remain the same except for the fi rst and
+last, the answer only needs those two values. If a 4 0-day average is used and the oldest 
+price pt−0 was 30.25, then any price greater than 30.25 today would cause the trendline to 
+move up, and any price greater than 30.25 would also cause an upwards price penetra-
+tion. Then an order can be placed in advance to buy at 30.26 stop.
+c08.indd   316c08.indd   316 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+T rend Systems 317
+How important is this? A lot depends on the trending nature of the market. In 
+ Chapter 1, the discussion of market noise showed that the short-term interest rates had 
+the lowest amount of noise, and the equity index markets had the most noise. Using the 
+Eurodollar interest rates and the S&P 500 futures as the extremes, the method that  enters 
+using t he tren dline was compare d w hen entries were ta ken on t he current c lose, t he 
+next open, and the next close to assess the sensitivity of the total profi ts to entry delays. 
+Table 8.3 shows the results.
+All Eurodollar results show a profi t for trades entered on the close of the day that 
+a signal occurred. Longer trend periods were generally more profi table, confi rming the 
+premise t hat tren ds are more dominant in t he long term due to government po licy. 
+When entries were delayed to the next open or next close, the results were worse. This 
+is best seen in t he profi t factors, w hich measure rewar d to ris k rather than only total 
+profi ts.
+The S&P is also clear but not as clean as Eurodollars. Equity index markets are noisy; 
+that is, prices moving up are not expected to continue up for any sustained number of 
+days. 
+A new buy signal will usually happen on a day when prices are moving higher, but 
+waiting until the next open or t he next close could be better because of the noise. This 
+was true for all calculation periods except 5 days. As for the calculation period, there 
+was no particular pattern, although absolute losses were smaller as the trend period got 
+longer, a modest confi rmation that longer trends are better. We know from other tests 
+and other markets that this limited example is generally true, but market characteristics
+always create exceptions.
+Profi le of a Simple Moving Average System
+Using the moving average trendline as the basis for system signals, we chose a 4 0-day 
+ calculation period because it ten ds to be the fastest one t hat also identifi es t he major 
+price trends. The profi  le of results is typical of any moving average system. Figure 8.4
+shows the NASDAQ 100 for one year, ending February 2011. Buy and sell signals are gen-
+erated from the direction of the trendline; there were no transaction fees.
+The trading signals in Figure 8.4 show that the major upwards move is captured, but 
+not before there are a number of false signals due to the trendline changes during side-
+ways price periods. However, given enough tries, the trend surfaces, and the system gains 
+a large profi t, similar to the fat tail discussed at the beginning of this chapter. The profi le 
+of this NASDAQ example, shown in Table 8.4, is typical of lon ger-term trend-following
+systems. Of the 150 trades over 10 years , only 52 of them were profi  table, about 35%.
+However, the average winning trade was much larger than the average losing trade, with
+a ratio of 2.22, and winning trades were held much longer than losing trades, supporting 
+the adage “cut your losses and let your profi  ts run.” Finally, there were more consecutive 
+losses than consecutive profi ts, but that follows because there are many more losses. The
+performance picture is that trend following gets in and out quickly when it has a loss but
+holds the trade whenever trends and profi  ts develop. This category of strategy is called
+conservation of capital, referring to the feature that cuts losses quickly.
+c08.indd   317c08.indd   317 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+318 
+TABLE 8.3 Comparison of Entries on the Close, Next Open, and Next Close
+Results vary with the trending nature of the market. Analysis uses 10 years of S&P and Eurodollar interest rate futures, 
+back-adjusted, ending in February 2011.
+Eurodollar Interest Rates S&P 500
+Today’s Close Next O pen Next Close Today’s Close Next O pen Next Close
+Calculation 
+Period
+Total
+Profi t
+or Loss
+Profi t
+Factor
+Total
+Profi t
+or Loss
+Profi t
+Factor
+Total 
+Profi t
+or Loss
+Profi t
+Factor
+Total
+Profi t
+or Loss
+Profi t
+Factor
+Total
+Profi t
+or Loss
+Profi t
+Factor
+Total
+Profi t
+or Loss
+Profi t
+Factor
+80 16150 2.87 16325 2.89 15630 2.75 (12325) 0.87 (10463) 0.89 16363 1.20
+40 9603 1.61 9050 1.55 9383 1.61 (29138) 0.75 (26013) 0.78 5013 1.05
+20 7745 1.37 6258 1.29 3850 1.16 13088 1.12 13900 1.13 22738 1.20
+10 10773 1.40 87651 . 311 1 651 . 04 (27925) 0.83 (22738) 0.86 (12550) 0.93
+ 5 3368 1.09 (1715) 0.96 (870) 0.98 (21725) 0.90 (19588) 0.91 (56350) −0.76
+c08.indd   318c08.indd   318 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+T rend Systems 319
+We can generalize the trend-following profi le as:
+ • The percentage of profi  table trades is low—often less than 30%.
+ • The average winning trade must be signifi cantly larger than the average losing trade; 
+actually, given only 30% profi table trades, the ratio must be greater than 100:30 to be 
+profi table.
+ • The average winning trades are held much longer than losses.
+ • There is a high frequency of losing trades; therefore, there are also long sequences of 
+losing trades.
+There are many analysts that have a lifetime goal of improving these statistics, that 
+is, capturing the long-term trend but improving the percentage of profi table trades. Some 
+FIGURE 8.4 A trend system for NASDAQ 100. Applying a 40-day moving average and taking 
+the trading signals from the direction of trendline results gives a typical trend system profi le.
+TABLE 8.4  Performance Statistics for NASDAQ 
+Futures, 10 Years Ending February 2011
+Total profi t $11,880
+Number of trades 150
+Number of winning trades 52
+Percentage of winning trades 34.7%
+Average winning trade 1424.71
+Average losing trade −41.28
+Win/loss ratio 2.22
+Average bars in winners 31.65
+Average bars in losers 6.64
+Consecutive winner 6
+Consecutive losses 10
+c08.indd   319c08.indd   319 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+320 TRADING SYSTEMS AND METHODS
+small amount o f success is possi ble but not wit hout changing the risk characteristics 
+of trend-following systems. For example, if you add profi  t-taking (discussed through-
+out the book ) or stop-losses (Chapter 23), then you reduce or eliminate the chance 
+of capturing t he fat tail, which has been shown to be necessary for a long-term profi t. 
+Still, many traders do not like the idea of holding the trades for such a long time and 
+giving 
+back so much of the unrealized profi ts when the major tren d changes direction. 
+Different traders make different choices. A program to test the entry rules and execu-
+tion options, inc
+luding long-only, is TSM Moving Average, available on the Companion 
+Website.
+BANDS AND CHANNELS
+A good way to improve the reliability of signals without altering the overall trend profi le 
+is by constructing a band, or channel, around the trendline. It can be used to effectively 
+slow down trading without sacrifi  cing the biggest profi  ts. If we accept the premise that 
+t
+he point o f trend change is a lso the time o f greatest in decision, then a simp le way to
+avoid frequent false signals is by using a band. 
+Bands Formed by Highs and Lows
+The most natural band is one formed from the daily high and low prices. Instead o f 
+applying the n-day moving average to t he closing prices, it is app lied separately to the 
+highs and lows. Long positions are entered when today ’s high crosses the average o f 
+the highs and short sales when today’s low crosses the average of the lows. To get a 
+broad view o f whether this is an improvement to entry points, t he two most extreme
+markets (the  Eurodollar considered the trendiest and the S&P the noisiest ) are tested 
+for 10 years with the fi  ve calculation periods used in an earlier example. Results are 
+shown in Table 
+8.5.
+TABLE 8.5 Results of Using a Moving Average of the Highs and Lows, Compared to the Closes
+Eurodollar Interest Rates S&P 500
+Close Crossing High-Low Close Crossing High-Low
+Calculation
+Period
+Total
+Profi t
+or Loss
+Profi t
+Factor
+Total
+Profi t
+or Loss
+Profi t
+Factor
+Total
+Profi t or 
+Loss
+Profi t
+Factor
+Total
+Profi t
+or Loss
+Profi t
+Factor
+80 16320 2.94 13842 2.18 30027 1. 54 36443 1.74
+40 16035 2.18 15000 2.02 (10337) 0.91 124 02 1.14
+20 10172 1.44 5167 1.2 0 59871 . 05 16512 1.1 5
+10 2727 1. 08 3667 1.11 (49000) 0.76 (33751) 0.82
+ 5 7812 1.20 (337) 0.99 (106950) 0.64 (43760) 0.81
+c08.indd   320c08.indd   320 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+T rend Systems 321
+For a highly trending market, such as the Eurodollar interest rates, entering later, on 
+a penetration of either the highs or lows, is not as good as entering on a price penetra-
+tion of the close. If this had not been determined from the noise study in Chapter 1, these 
+results would cause us to draw the same conclusion. Just the opposite is seen in the S&P 
+results. Waiting longer to enter improves results noticeably, and, in the case of the 40-day 
+tren
+d, it turns a loss into a profi t. 
+We can conc lude t hat a band can be a pro fi table variation to a simp le tren d 
+system, but not for all markets. The next question is “Are there other bands that work 
+better?
+”
+Keltner Channels
+One of the original band calculations was by Keltner,1 which goes as follows:
+(Average daily price) APt = (H(( tHH + Lt + CtCC )/3
+(10-day moving average) MAt = average(CtCC ,10)
+(Upper band) UBt = MAt + APt
+(Lower band) LBt = MAt + APt
+These days we would tend to use true range, rather than the high-low range as a 
+ better representation of volatility.
+Percentage Bands
+Another simple construction is a percentage band, formed by adding and subtracting
+the same percentage of price from the trendline based on the closing prices. I f c is the 
+ percentage to be used (where c = 0.03 means 3%), then 
+ (Upper band) BU = (1 + c) × MAt
+ (Lower band) BLB = (1 − c) × MAt
+where MAt = today’s moving average value
+Therefore, if the moving average value for Merck (MRK) is $33, and the band is 3%, 
+then the upper band is 33.99 and the lower band is 32.01. Because the movin g average 
+is much smoother than the price series, the band will be uniform around the movin g 
+ average, narrowing and widening slightly as prices decline and rise.
+The band can be more sensitive to change if the current price pt is used to calculate 
+the band instead of the moving average trendline. The bands are then
+(Upper band) BU = (1 + c) × pt−1 + MAt
+(Lower band) BLB = (1 − c) × pt−1 + MAt
+1 Chester W. Keltner, How to Make Money in Commodities (Kansas City, MO: The Keltner  Statistical 
+Service, 1960).
+c08.indd   321c08.indd   321 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+322 TRADING SYSTEMS AND METHODS
+The band is still oriented around the moving average trendline to prevent it from 
+jumping up and down too often. Using the price to generate the band also requires that 
+yesterday’s price be used; otherwise the band would never be penetrated. Using a per -
+centage band would work for stocks but not for futures. Most futures analysis uses back-
+adjusted data, an d i f t he carry is most ly negative, t hen t he o ldest back-adjusted data 
+could actually become negative. That doesn’t affect a moving average trading signal, but 
+it does make any percentage price ca lculation wrong. Back-adjusted historic prices are 
+simply not correct.
+If only a small buffer zone is nee ded, rather than one that adjusts over time, t hen a 
+band based on absolute point value could be used. For example, stocks trading between 
+$20 and $40 could have a $1 band. If your goal is to avoid a few very small variations
+around t he time o f trend change, then an a bsolute point va lue band may be a simp le 
+alternative solution.
+Volatility Bands
+To the degree that volatility increases as prices increase, the percentage band is a 
+ vo
+latility band; however, that relationship is both long term and not as good as actually 
+ measuring the individual volatility for many stocks and futures markets. Regardless o f 
+the method, creating a band that is responsive to volatility may improve the reliability of 
+trend signals. The independent smoothing of the high and low prices over any ca lcula-
+tion period forms a natural volatility band. Although it may be practical to use the same
+smoothing technique or the same calculation period as the underlying trend (e.g., 10-day 
+or 1
+0% smoothing constant) for the high, low, and closing prices, it is not a requirement. 
+If the same smoot hing criterion is use d, the band will be uniform with respect to t he 
+moving average of the closing price; if not, all three trendlines may weave around one 
+anot
+her, which creates some practical problems.
+There are many c hoices for measuring vo latility an d creating a band aroun d t he
+trendline. All of the methods of forming bands are subject to scaling. Scaling is accom-
+plished by using a constant value as a multiplier or scaling factor; it increases or reduces 
+the sensitivity o f the band. If s is a sca ling factor and c is a fi xed percentage, t hen the 
+ following bands can be constructed:
+Bt = MAt ± s × c × MAt (Percentage of trendline)
+Bt = MAt ± s × c × pt (Percentage of price)
+Bt = MAt ± s × ATRt−1 × MAt (Average true range)
+Bt = MAt ± s × stdevt−1 × MAt (Standard deviation)
+When s = 1, the scaling effect is nullifi ed; for s > 1, the width of the band is increased; 
+and for s < 1, the band width is reduced. In the choices above,MA was used to indicate a 
+moving average, but any method of calculatin g the trend can be substituted, such as an 
+exponential smoothing or a regression. Figure 8.5 shows the four types of bands applied 
+to the S&P futures. All use a scaling factor of 2, which may be too close for some methods 
+c08.indd   322c08.indd   322 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+T rend Systems 323
+and too far for others. The purpose of the chart is to show the relative shape of the bands 
+and distance from the prices.
+In Figure 8.5 the center line is a 20-day moving average. The fi  rst two methods of cal-
+culating bands, the percentage of trendline and percentage of price, are almost identical, 
+very smooth, and are t he farthest from the center. The next band closer to t he moving 
+average is t he average true range. It moves slightly farther apart when prices are more 
+volatile. The band closest to the trendline is the annualized volatility, which is most sensi-
+tive to price changes.
+Because the same scaling factor produces bands that are different for each method, 
+it is diffi cult to compare t hem without fi nding the scaling factors that come c losest to 
+average band width for each technique. The bigger decision is whether it is more sensible 
+to use a very smooth band or one that reacts to changes in price volatility. That decision
+is up to each trader.
+It may be convenient to have separate exit and entry bands, the entries less sensitive 
+than the exits so that the strategy exits quickly but enters slowly. Or, if the entry occurs
+on a penetration of the band, but the exit is based on the trendline, then trades are not re-
+versed from long to short. That improves slippage because only half the number of shares 
+or contracts are traded on each order, and may avoid some false signals. 
+Bollinger Bands
+Perhaps the simplest and most robust measurement of price volatility is the standard 
+deviation o f the prices t hemselves, calculated over recent price history. This was t he 
+last met hod listed in t he previous section. John Bollinger has popu larized t he com-
+bination of a 20-day moving average with bands formed using 2 standard deviations 
+of the price changes over the same 20 day period. They are now frequently called 
+Moving Average
+(a)
+(c)
+(b)
+(d)
+FIGURE 8.5 Four volatility bands around a 20-day moving average, based on, (a) 2% of trendline, 
+(b) 2% of price, (c) 2 × average true range, and (d) annualized 20-day volatility.
+c08.indd   323c08.indd   323 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+324 TRADING SYSTEMS AND METHODS
+Bollinger bands .2 Because t he stan dard deviation represents a con fi dence level, and
+prices are not norma lly distributed, the choice of two stan dard deviations equates to 
+an 87% confi dence band (if prices were normally distributed, two standard deviations 
+would contain 95.4% of the data). In their normal use, Bollinger bands are combined 
+with other techniques to identify extreme price levels. These are discussed later in this 
+section. 
+Figure 8.6 shows Ford (F) plotted with a traditional Bollinger band. One of the char-
+acteristics of this band is t hat, once t he price moves outsi de either the upper or lower 
+band, it remains outside for a number of days in a row. This type of pattern was typical of 
+what used to be called high momentum. Note that the width of the band varies consid-
+erably with the volatility of prices and that a period of high volatility causes a “bubble,” 
+w
+hich extends past the period where volatility declines. These features and more about 
+volatility will be discussed in Chapter 20.
+Figure 8.6 was created using the TradeStation indicator Bollinger Bands, which lets
+you vary both the calculation perio d for the trend and the number of standard devia-
+tions. But then, if it’s not a 20-day average and 2 standard deviations, it ’s not a Bollinger 
+band. 
+Bollinger bands can also be applied effectively to multiple time frames. An excellent 
+example that uses a combination of weekly and daily data applied to the S&P 500 is seen 
+in Figure 8.7. The price pattern follows the weekly Bollinger band higher, where the daily 
+and weekly prices come together during the week of July 14.
+Modifi  ed Bollinger Band
+s
+One of the signifi  cant problems with Bollinger bands, as well as any volatility measure
+based on historic data, is t hat the bands will expand after increasing vo latility but are 
+FIGURE 8.6 Bollinger bands applied to Ford.
+2 John A. Bollinger, Bollinger Capital Management, Inc. P .O. Box 3358, Manhattan Beach, CA 90266,
+www.bollingerbands.com. Also Bollinger on Bollinger Bands (New York: McGraw-Hill, 2001).
+c08.indd   324c08.indd   324 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+T rend Systems 325
+slow to narrow as volatility declines. An excellent correction3 for this requires the follow-
+ing calculations for the center line, D,
+MtMM  = α  × α CtC + (1 − α ) α × MtMM −1
+UtUU  = α  × α MtMM + (1 − α ) α × UtUU −1
+α
+α
+)(= −×α )
+−D MU−2
+1tDD tt U
+where C is the closing price andC α  is the smoothing constant, set to 0.15 to approximate α
+a 20-day moving average. In order to correct the bulge in the bands following a volatile 
+period, the upper and lower bands (BU((  and U BL) are calculated as
+)( −mC=×α mD )(+ −×α )1tt αα= α tt α )( mα ) ×α ) 1
+ut = α  × α mt + (1 − α ) α × ut−1
+FIGURE 8.7 Combining daily and weekly Bollinger bands.
+Source: Chart created using The Fibonacci Trader by Robert Krausz. Used with permission :
+from Fibonacci Trader Corporation, St. Augustine, FL. www.fi bonaccitrader.com.
+3 Dennis McNicholl, “Better Bollinger Bands,”Futures (October 1998).
+c08.indd   325c08.indd   325 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+326 TRADING SYSTEMS AND METHODS
+α
+α
+)(= −×α )
+−d mu−2
+1
+t
+tt u
+BUtUU  = Dt + f × dt
+BLt = Dt − f × dt
+where f is the multiplier for the width of the band, suggested at 2.5 compared to Bol-f
+linger’s 2.0. Figure 8.8 shows the modifi ed Bollinger bands along with the original (lighter 
+lines) for gold futures during the fi  rst part of 2009. While the new bands do not remove 
+the bulge, they are faster to correct and more uniform in the way they envelop prices. 
+Programs to ca lculate and display the original and modifi ed bands are T SM Bollinger 
+bands and TSM Bollinger Modifi  ed, available on the Companion Website.
+Rules for Using Bands
+Regardless of the type of band that is constructed, rules for using bands to generate trad-
+ing signals are limited. The fi rst decision to be made is whether the trading strategy is one 
+that is always in the market (a reversal strategy), changing from long to short and back 
+again as the bands are penetrated. If so, the following rules apply:
+ • Bu y (close out shorts and go long) when the prices close above the upper band.
+ • Sell short (close out longs and go short) when the prices close below the lower band.
+This technique is always in the market with a maximum risk (without execution 
+costs) equal to the width of the band, which changes each day (see Figure 8.9). Alter-
+nately, you may prefer to exit from each trade when prices move into the zone between 
+the bands or when prices cross the original trendline.
+FIGURE 8.8 Modifi ed Bollinger bands shown with original bands (lighter lines), applied to gold 
+futures, February–August 2009.
+c08.indd   326c08.indd   326 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+T rend Systems 327
+• Bu y (go long) when prices close above the upper band. Close out longs when prices 
+reverse and close below the moving average value (the center of the band). 
+• Sell short when prices close below the lower band. Cover your shorts when prices 
+close above the moving average value.
+The band is then used to enter into new long or short trades, and the actual trend-
+line at the center of the band is used for liquidation. If prices are not strong enough to 
+penetrate the opposite band on the close of the same day, the trade is closed out but not 
+reversed. The next day, penetration of either the upper or lower band will signal a new
+long or short trade, respectively.
+This technique allows a trade to be reentered in the same direction in the event of a 
+false trend change. If a pullback occurs after a close-out while no position is being held
+(as shown in Figure 8.10), an entry at a later date might be at a better price. It also  reduces 
+FIGURE 8.9 Simple reversal rules for using bands.
+FIGURE 8.10 Basic rules for using bands.
+Upper Band
+Moving Average
+Lower Band
+SELL
+Stay neutral
+BUY CLOSE-OUT
+c08.indd   327c08.indd   327 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+328 TRADING SYSTEMS AND METHODS
+the order size by 50%, which is likely to improve the execution price and add liquidity for 
+large traders. The disadvantage is when the price changes direction and moves so fast 
+t
+hat both the close-out and the new signal occur on the same day. Reversing the position 
+immediately would be better in a fast market.
+The high and low of the day may also be used as penetration criteria. Again using the 
+outer bands for entry and the moving average for exit, apply the following rules:
+ • Buy when the high of the day penetrates the upper band, and close out longs when 
+the low of the day penetrates the moving average.
+ • Sell short when the low of the day penetrates the lower band, and cover shorts when 
+the high penetrates the moving average.
+Using the trendline as an exit, ris k is limited to half of the full band width. If the 
+bands are narrow, there is a greater chance that an entry on an intraday high might also
+see an exit below the trendline on the close of the same day.
+Timing the Order
+The type of execution order placed when following a system wi ll affect its results over 
+the long term. The use of a moving average band identifi  es a change of trend when a 
+breakout occurs. Buying at the point of the upside breakout or selling during a downside 
+breakout often results in poor entry prices, and has been known to place the trader in a 
+new trend at the point where prices are ready for a technical correction. In an attempt to
+overcome these problems, a number of rules can be used:
+ • Buy (or sell) on the close after an entry (intraday) signal has been indicated.
+ • Buy (or sell) on the next day’s open following a signal.
+ • Bu y (or sell) with a delay of 1, 2, or 3 days after the signal.
+ • Buy (or sell) after a price retracement of 50% (or some other value) following a  signal.
+ • Buy (or sell) when prices move to within a specifi ed risk level relative to a reversal 
+or exit point.
+The object is to enter a new position an d see an imme diate profi t, or re duce risk.
+Some of these rules can be cate gorized as timing and others as risk mana gement. If in-
+traday prices are used to signal new entries and exits, a rule may be added that states:
+Only one order can be executed in one day; either the liquidation of a current posi-
+tion or an entry into a new position.
+While better entry points will improve overall performance, an entry rule that is con-
+tingent on price action, such as a pullback, risks the possibility of not enterin g at all. A 
+contingent order that is missed is guaranteed to be a profi  t. It might be better to combine
+the entry order, for example,
+Buy (or sell) after prices reverse by 0.50 × ATR or enter on the next close.
+c08.indd   328c08.indd   328 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+T rend Systems 329
+Once you have decided on a timing rule, you must test it carefully. The perception 
+of improvement does not always live up to expectations. In tests on trend-following 
+systems con ducted over many years, positions ca lculated on t he c lose but delayed 
+until the next open improved execution prices about 75 % of the time but resulted in 
+smaller overa ll tota l pro fi ts. Why? Fast breakouts t hat never retrace resu lt in misse d 
+trades. Therefore, while three out of four executions returne d a better price by a small 
+amount, t hose improvements were o ften o ffset by the profi table breakouts t hat were 
+never  entered.
+The Compromise between Reliability and Delay
+As with most trading techniques, the benefi  ts of one approach can also have negative 
+factors. The use of a band around a trendline improves the reliability of the trading sig-
+nal and reduces the total number of signals. The wider the band, the fewer signals. Both 
+of these characteristics are signifi cant benefi ts. But wider bands mean delayed entries;
+therefore, you cannot capture as much of the trend, and the average profi  ts will be small-
+er. 
+If the bands are too wi de, then the average pro fi ts can decline to zero. The use o f 
+wider bands also means greater risk on each trade. It will be necessary to trade smaller 
+positions or capitalize the account with a larger investment.
+These are serious choices that must be made with every trading program. 
+Although 
+there are classic solutions to this problem discussed in Chapters 23 and 24, traders must 
+choose the methods that complement their risk preference.
+Bollinger on Bollinger Bands
+While most trading strategies buy when there is an upwards penetration of the top band 
+and sell when prices move below the lower band, the use of Bollinger bands is usually 
+mean-reverting, or counter to the price direction. However, this can be unnecessarily 
+ris
+ky, especially when prices are volatile. Bollinger recommends confi rming a downside 
+penetration using other indicators, primarily those based on volume and market breadth. 
+If prices are moving lower but volume is not increasing and negative breadth is not con-
+fi rming the downward move, then a buy signal is realistic.4
+Bollinger uses the concept that volatility is cyclic, but without a re gular period. He 
+sees very low volatility as a forecast for high volatility and very high volatility forecasting
+low volatility, similar to the way traders use the CME Volatility Index (VIX). Based on 
+this, a major price rally with dramatically hi gher volatility, that expands the bandwidth 
+to extremes, should be sold when the bandwidth begins to narrow. This only applies to 
+upwards price moves.
+4John Bollinger, “John Bollinger of Bollinger Bands Fame,” Technical Analysis of Stocks & Com-
+modities (May 2002).
+c08.indd   329c08.indd   329 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+330 TRADING SYSTEMS AND METHODS
+Combining Bollinger with Other Indicators
+Williams5 suggests that a number of indicators can be combined to capture volatile moves 
+after a price contraction, using:
+ 1. A standard 20-day, 2-standard deviation Bollinger band
+ 2. A 20-day Keltner Channel
+ 3. A 21-day Chaikin Oscillator to monitor the fl  ow of funds
+To enter a long position, the following conditions must be satisfi ed:
+ • The Bollin ger bands constrict to inside the Keltner Channel while the Chaikin 
+ Oscillator is below zero.
+ • The Chaikin Oscillator crosses above the zero line.
+For shorts,
+ • The Bollin ger bands constrict to inside the Keltner Channel while the Chaikin 
+ Oscillator is above zero.
+ • Th e Chaikin Oscillator crosses below the zero line.
+APPLICATIONS OF A SINGLE TREND
+For any trend technique, the selection of the calculation period—t he interval over which 
+you will defi ne the trend—is t he most important decision in the ultimate success of the 
+trading system. Entry rules and timing improve performance but are considered refi ne-
+ments. The calculation period determines the frequency of trading and the nature of the 
+underlying trend that will be targeted. Deciding the calculation period is more important 
+than the method of identifying the trend. You can be profi table using a simp le moving
+average, regression, breakout, or any other technique—i f you can settle on the right time 
+interval.
+The previous sections have used examples of calculation periods without any claim 
+that one time interva l was better t han anot her. We have discussed t hat the long-term 
+trend mimics government policy of interest rates or economic growth; therefore, there 
+is good reason to choose a longer calculation period. We also saw that the trends were
+c
+learer when looking at a weekly chart rather than at a daily, and it was not clear that an 
+intraday chart had any persistent trends. But for most traders, the risk of using this long 
+time frame is unacceptable; they prefer smaller profi  ts and smaller losses associated with
+5 Billy Williams, “Biting Off Profi  ts with the Rattlesnake Breakout Method,”Futures (October 2010).
+c08.indd   330c08.indd   330 12/7/12   5:41 PM12/7/12   5:41 PM
+Courtesy www.pdfbooksfree.pk

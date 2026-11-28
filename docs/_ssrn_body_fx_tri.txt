@@ -1,0 +1,148 @@
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+8.5 Strategy: FX triangular arbitrage
+This strategy is based on 3 currency pairs. 150 Let these currencies be A, B and C.
+Then we have 2 chains: i) exchange A for B, exchange B for C, and exchange C for A;
+and ii) exchange A for C, exchange C for B, and exchange B for A. We will focus on
+the ﬁrst chain as the second one is obtained by swapping B for C. Each currency pair
+has the bid and the ask; e.g., Bid(A→ B) and Ask(B→ A) for the A-B pair. So,
+the rate at which A is exchanged into B is Bid(A→ B), while the rate at which B
+is exchanged into A is 1 /Ask(B→ A). Therefore, Bid(B→ A) = 1/Ask(B→ A),
+and Ask(A→ B) = 1/Bid(A→ B). In the chain i) above, the trader starts with A
+and loops back to A with the overall exchange rate
+R(A→ B→ C→ A) = Bid(A→ B)× Bid(B→ C)× 1
+Ask(C→ A) (453)
+If this quantity is greater than 1, then the trader makes a proﬁt. Such opportunities
+are ephemeral, so fast market data and trade execution systems are critical here. 151
+9 Commodities
+9.1 Strategy: Roll yields
+When commodity futures are in backwardation (contango), i.e., when the term struc-
+ture of futures prices is downward (upward) sloping, long (short) futures positions
+on average generate positive returns due to the roll yield. Roll yields come from re-
+balancing futures positions: when the current long (short) futures contract is about
+to expire, it is sold (covered) and another futures contract with longer expiration is
+bought (sold). Let
+φ = P1/P2 (454)
+where P1 is the front-month futures price, and P2 is the second-month futures price.
+The ratio φ is a measure of backwardation ( φ > 1) and contango ( φ < 1). A zero-
+cost long-short portfolio can then be built based on φ, e.g., by buying commodity
+futures with higher values of φ and selling futures with lower values thereof. 152
+150 Albeit one can also consider more than 3 pairs, which is known as multi-currency arbitrage
+(see, e.g., [Moosa, 2003a]).
+151 For some literature on triangular arbitrage and related topics, see, e.g., [Aiba and Hatano,
+2006], [Aiba et al , 2002], [Aiba et al , 2003], [Akram, Rime and Sarno, 2008], [Choi, 2011], [Cross
+and Kozyakin, 2015], [Fenn et al , 2009], [Goldstein, 1964], [Gradojevic, Gen¸ cay and Erdemlioglu,
+2017], [Ito et al , 2012], [Moosa, 2001], [Morisawa, 2009], [Mwangi and Duncan, 2012], [Osu, 2010].
+152 For some pertinent literature, see, e.g., [Anson, 1998], [Arnott et al , 2014], [Erb and Harvey,
+2006], [Fama and French, 1987], [Fama and French, 1988], [Feldman and Till, 2006], [Fuertes, Miﬀre
+and Fernandez-Perez, 2015], [Gorton, Hayashi and Rouwenhorst, 2013], [Gorton and Rouwenhorst,
+2006], [Greer, 2000], [Leung et al , 2016], [Ma, Mercer and Walker, 1992], [Mou, 2010], [Mouakhar
+and Roberge, 2010], [Symeonidis et al , 2012], [Taylor, 2016], [Telser, 1958].
+89
+Electronic copy available at: https://ssrn.com/abstract=3247865
+
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+9.2 Strategy: Trading based on hedging pressure
+This strategy is based on hedgers’ and speculators’ position data provided (weekly)
+by the U.S. Commodity Futures Trading Commission (CFTC) in the Commitments
+of Traders (COT) reports. For each commodity, the “hedging pressure” (HP), sep-
+arately for hedgers and speculators, is calculated as the number of long contracts
+divided by the total number of contracts (long plus short). So, HP is between 0
+and 1. High (low) hedgers’ HP is indicative of contango (backwardation), while
+high (low) speculators’ HP is indicative of backwardation (contango). A zero-cost
+portfolio can be constructed, e.g., as follows. First, the cross-section of commodities
+is divided into the upper half and the lower half by the speculators’ HP. Then, the
+upper half commodity futures are bought if they are in the bottom quintile by the
+hedgers’ HP, and the lower half commodity futures are sold if they are in the top
+quintile by the hedger’s HP. Typical formation and holding periods are 6 months.153
+9.3 Strategy: Portfolio diversiﬁcation with commodities
+Commodity markets typically have a low correlation with equity markets, which can
+be used to improve performance characteristics of equity portfolios by combining eq-
+uity and commodity investments. There are diﬀerent ways to do this. A “passive
+approach” would amount to buying commodities with a preset portion of the avail-
+able funds, holding them, and rebalancing the portfolio with some periodicity (e.g.,
+monthly or annually). An “active approach” would amount to a tactical asset allo-
+cation approach via increasing/decreasing the exposure to commodities based on an
+increase/decrease in the Fed discount rate (empirically, commodity returns tend to
+be sizably correlated with the Fed monetary policy) or some other methodology. 154
+9.4 Strategy: Value
+This strategy is similar to the value strategy for stocks (see Subsection 3.3). Value
+for commodities can be deﬁned as, e.g., the ratio (see, e.g., [Asness, Moskowitz and
+153 For some literature on trading strategies based on such data and related topics, see, e.g., [Basu
+and Miﬀre, 2013], [Bessembinder, 1992], [Carter, Rausser and Schmitz, 1983], [Cheng and Xiong,
+2013], [de Roon, Nijman and Veld, 2000], [Dewally, Ederington and Fernando, 2013], [Fernandez-
+Perez, Fuertes and Miﬀre, 2016], [Fishe, Janzen and Smith, 2014], [Fuertes, Miﬀre and Fernandez-
+Perez, 2015], [Hirshleifer, 1990], [Lehecka, 2013], [Miﬀre, 2012], [Switzer and Jiang, 2010].
+154 For some literature on diversiﬁcation strategies using commodities and related topics, see,
+e.g., [Adams and Gl¨ uck, 2015], [Bernardi, Leippold and Lohre, 2018], [Bjornson and Carter, 1997],
+[Blitz and Van Vliet, 2008], [Bodie, 1983], [Bodie and Rosansky, 1980], [Chan et al, 2011], [Chance,
+1994], [Chong and Miﬀre, 2010], [Conover et al , 2010], [Creti, Jo¨ ets and Mignon, 2013], [Daumas,
+2017], [Draper, Faﬀ and Hillier, 2006], [Edwards and Park, 1996], [Elton, Gruber and Rentzler,
+1987], [Frankel, 2006], [Gorton and Rouwenhorst, 2006], [Greer, 1978], [Greer, 2007], [Hess, Huang
+and Niessen, 2008], [Jensen, Johnson and Mercer, 2000], [Jensen, Johnson and Mercer, 2002],
+[Kaplan and Lummer, 1998], [Lummer and Siegel, 1993], [Marshall, Cahan and Cahan, 2008],
+[Miﬀre and Rallis, 2007], [Nguyen and Sercu, 2010], [Taylor, 2004], [Vrugt et al , 2007], [Wang and
+Yu, 2004], [Weiser, 2003].
+90
+Electronic copy available at: https://ssrn.com/abstract=3247865
+
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+Pedersen, 2013])
+v = P5/P0 (455)
+where P5 is the spot price 5 years ago, 155 and P0 is the current spot price. Then one
+can build a zero-cost portfolio by, e.g., buying the commodities in the top tercile by
+value, and selling those in the bottom tercile. The portfolio is rebalanced monthly.
+9.5 Strategy: Skewness premium
+This strategy is based on the empirically observed negative correlation between the
+skewness of historical returns and future expected returns of the commodity futures.
+The skewness Si is deﬁned as ( i = 1, . . . , N labels diﬀerent commodities):
+Si = 1
+σ3
+i T
+T∑
+s=1
+[
+Ris− Ri
+]3
+(456)
+Ri = 1
+T
+T∑
+s=1
+Ris (457)
+σ2
+i = 1
+T− 1
+T∑
+s=1
+[
+Ris− Ri
+]2
+(458)
+where Ris are the time series of historical returns (with T observations in each time
+series). A zero-cost strategy can be built by, e.g., buying the commodity futures in
+the bottom quintile by skewness, and selling the futures in the top quintile. 156
+9.6 Strategy: Trading with pricing models
+Commodity futures term structure is nontrivial. One way to model it is via stochas-
+tic processes. Let S(t) be the spot price, and let X(t) = ln( S(t)). Then X(t)
+can be modeled using, e.g., a mean-reverting Brownian motion (i.e., the Ornstein-
+Uhlenbeck process [Uhlenbeck and Ornstein, 1930]): 157
+dX(t) = κ [a− X(t)] dt + σ dW (t) (459)
+155 Or the average spot price between 5.5 and 4.5 years ago.
+156 See, e.g., [Fernandez-Perez et al , 2018]. For some additional pertinent literature, see, e.g.,
+[Barberis and Huang, 2008], [Christie-David and Chaudry, 2001], [Eastman and Lucey, 2008],
+[Gilbert, Jones and Morris 2006], [Junkus, 1991], [Kumar, 2009], [Lien, 2010], [Lien and Wang,
+2015], [Mitton and Vorkink, 2007], [Stulz, 1996], [Tversky and Kahneman, 1992].
+157 This is a one-factor model. More complex models including multifactor models, noncon-
+stant/stochastic volatility models, etc., can be considered instead. For some literature on model-
+ing futures prices via stochastic processes and related topics, see, e.g., [Andersen, 2010], [Bessem-
+binder et al, 1995], [Borovkova and Geman, 2006], [Casassus and Collin-Dufresne, 2005], [Chaiyapo
+and Phewchean, 2017], [Choi et al , 2014], [Geman and Roncoroni, 2006], [Gibson and Schwartz,
+1990], [Hilliard and Reis, 1998], [Jankowitsch and Nettekoven, 2008], [Litzenberger and Rabinowitz,
+1995], [Liu and Tang, 2011], [Milonas, 1991], [Miltersen and Schwartz, 1998], [Ng and Pirrong,
+1994], [Nielsen and Schwartz, 2004], [Paschke and Prokopczuk, 2012], [Pindyck, 2001], [Routledge,
+Seppi and Spatt, 2000], [Schwartz, 1997], [Schwartz, 1998], [Schwartz and Smith, 2000].
+91
+Electronic copy available at: https://ssrn.com/abstract=3247865

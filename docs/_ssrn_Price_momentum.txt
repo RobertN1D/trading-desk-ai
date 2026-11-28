@@ -1,0 +1,90 @@
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+2.34 Strategy: Strap . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+2.35 Strategy: Strip . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+2.36 Strategy: Call ratio backspread . . . . . . . . . . . . . . . . . . . . . 30
+2.37 Strategy: Put ratio backspread . . . . . . . . . . . . . . . . . . . . . 31
+2.38 Strategy: Ratio call spread . . . . . . . . . . . . . . . . . . . . . . . . 31
+2.39 Strategy: Ratio put spread . . . . . . . . . . . . . . . . . . . . . . . . 31
+2.40 Strategy: Long call butterﬂy . . . . . . . . . . . . . . . . . . . . . . . 32
+2.40.1 Strategy: Modiﬁed call butterﬂy . . . . . . . . . . . . . . . . . 32
+2.41 Strategy: Long put butterﬂy . . . . . . . . . . . . . . . . . . . . . . . 32
+2.41.1 Strategy: Modiﬁed put butterﬂy . . . . . . . . . . . . . . . . . 33
+2.42 Strategy: Short call butterﬂy . . . . . . . . . . . . . . . . . . . . . . 33
+2.43 Strategy: Short put butterﬂy . . . . . . . . . . . . . . . . . . . . . . 33
+2.44 Strategy: “Long” iron butterﬂy . . . . . . . . . . . . . . . . . . . . . 34
+2.45 Strategy: “Short” iron butterﬂy . . . . . . . . . . . . . . . . . . . . . 34
+2.46 Strategy: Long call condor . . . . . . . . . . . . . . . . . . . . . . . . 34
+2.47 Strategy: Long put condor . . . . . . . . . . . . . . . . . . . . . . . . 35
+2.48 Strategy: Short call condor . . . . . . . . . . . . . . . . . . . . . . . . 35
+2.49 Strategy: Short put condor . . . . . . . . . . . . . . . . . . . . . . . . 35
+2.50 Strategy: Long iron condor . . . . . . . . . . . . . . . . . . . . . . . . 36
+2.51 Strategy: Short iron condor . . . . . . . . . . . . . . . . . . . . . . . 36
+2.52 Strategy: Long box . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+2.53 Strategy: Collar . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+2.54 Strategy: Bullish short seagull spread . . . . . . . . . . . . . . . . . . 37
+2.55 Strategy: Bearish long seagull spread . . . . . . . . . . . . . . . . . . 38
+2.56 Strategy: Bearish short seagull spread . . . . . . . . . . . . . . . . . 38
+2.57 Strategy: Bullish long seagull spread . . . . . . . . . . . . . . . . . . 39
+3 Stocks 40
+3.1 Strategy: Price-momentum . . . . . . . . . . . . . . . . . . . . . . . . 40
+3.2 Strategy: Earnings-momentum . . . . . . . . . . . . . . . . . . . . . . 41
+3.3 Strategy: Value . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+3.4 Strategy: Low-volatility anomaly . . . . . . . . . . . . . . . . . . . . 42
+3.5 Strategy: Implied volatility . . . . . . . . . . . . . . . . . . . . . . . . 43
+3.6 Strategy: Multifactor portfolio . . . . . . . . . . . . . . . . . . . . . . 43
+3.7 Strategy: Residual momentum . . . . . . . . . . . . . . . . . . . . . . 44
+3.8 Strategy: Pairs trading . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+3.9 Strategy: Mean-reversion – single cluster . . . . . . . . . . . . . . . . 46
+3.9.1 Strategy: Mean-reversion – multiple clusters . . . . . . . . . . 47
+3.10 Mean-reversion – weighted regression . . . . . . . . . . . . . . . . . . 49
+3.11 Strategy: Single moving average . . . . . . . . . . . . . . . . . . . . . 49
+3.12 Strategy: Two moving averages . . . . . . . . . . . . . . . . . . . . . 50
+3.13 Strategy: Three moving averages . . . . . . . . . . . . . . . . . . . . 51
+3.14 Strategy: Support and resistance . . . . . . . . . . . . . . . . . . . . 51
+2
+Electronic copy available at: https://ssrn.com/abstract=3247865
+
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+3.15 Strategy: Channel . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+3.16 Strategy: Event-driven – M&A . . . . . . . . . . . . . . . . . . . . . 52
+3.17 Strategy: Machine learning – single-stock KNN . . . . . . . . . . . . 53
+3.18 Strategy: Statistical arbitrage – optimization . . . . . . . . . . . . . . 55
+3.18.1 Dollar-neutrality . . . . . . . . . . . . . . . . . . . . . . . . . 56
+3.19 Strategy: Market-making . . . . . . . . . . . . . . . . . . . . . . . . . 58
+3.20 Strategy: Alpha combos . . . . . . . . . . . . . . . . . . . . . . . . . 59
+3.21 A few comments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 60
+4 Exchange-traded funds (ETFs) 61
+4.1 Strategy: Sector momentum rotation . . . . . . . . . . . . . . . . . . 61
+4.1.1 Strategy: Sector momentum rotation with MA ﬁlter . . . . . . 62
+4.1.2 Strategy: Dual-momentum sector rotation . . . . . . . . . . . 62
+4.2 Strategy: Alpha rotation . . . . . . . . . . . . . . . . . . . . . . . . . 63
+4.3 Strategy: R-squared . . . . . . . . . . . . . . . . . . . . . . . . . . . 63
+4.4 Strategy: Mean-reversion . . . . . . . . . . . . . . . . . . . . . . . . . 64
+4.5 Strategy: Leveraged ETFs (LETFs) . . . . . . . . . . . . . . . . . . . 64
+4.6 Strategy: Multi-asset trend following . . . . . . . . . . . . . . . . . . 65
+5 Fixed Income 66
+5.1 Generalities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 66
+5.1.1 Zero-coupon bonds . . . . . . . . . . . . . . . . . . . . . . . . 66
+5.1.2 Bonds with coupons . . . . . . . . . . . . . . . . . . . . . . . 66
+5.1.3 Floating rate bonds . . . . . . . . . . . . . . . . . . . . . . . . 67
+5.1.4 Swaps . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 67
+5.1.5 Duration and convexity . . . . . . . . . . . . . . . . . . . . . . 68
+5.2 Strategy: Bullets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 69
+5.3 Strategy: Barbells . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 69
+5.4 Strategy: Ladders . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 70
+5.5 Strategy: Bond immunization . . . . . . . . . . . . . . . . . . . . . . 70
+5.6 Strategy: Dollar-duration-neutral butterﬂy . . . . . . . . . . . . . . . 71
+5.7 Strategy: Fifty-ﬁfty butterﬂy . . . . . . . . . . . . . . . . . . . . . . 72
+5.8 Strategy: Regression-weighted butterﬂy . . . . . . . . . . . . . . . . . 72
+5.8.1 Strategy: Maturity-weighted butterﬂy . . . . . . . . . . . . . . 73
+5.9 Strategy: Low-risk factor . . . . . . . . . . . . . . . . . . . . . . . . . 73
+5.10 Strategy: Value factor . . . . . . . . . . . . . . . . . . . . . . . . . . 73
+5.11 Strategy: Carry factor . . . . . . . . . . . . . . . . . . . . . . . . . . 74
+5.12 Strategy: Rolling down the yield curve . . . . . . . . . . . . . . . . . 74
+5.13 Strategy: Yield curve spread (ﬂatteners & steepeners) . . . . . . . . . 75
+5.14 Strategy: CDS basis arbitrage . . . . . . . . . . . . . . . . . . . . . . 75
+5.15 Strategy: Swap-spread arbitrage . . . . . . . . . . . . . . . . . . . . . 76
+3
+Electronic copy available at: https://ssrn.com/abstract=3247865

@@ -1,0 +1,1166 @@
+Diversifi cation and Portfolio Allocation 1101
+stress. Minimizing and avoiding market risk is t he subject of this and other sections in 
+this chapter.
+Practical diversifi cation can begin with a broad se lection of mar kets an d a sing le
+tactical approach, a selection of different trading strategies for one product, or a combi-
+nation of multiple systems an d many mar kets. The following sections give t he primary 
+components for achieving diversifi cation.
+Selecting Individual Assets from Unrelated Groups
+Risk is reduced when trading is spread among those markets with as little relationship 
+to one another as possible. This can be measured as a low covariance or low correlation
+as discussed in Chapter 6. Limiting the assets to exchange-traded stocks, futures, and 
+funds, market groups can be roug hly c lassifi ed, in or der of liquidity, as fi xed income,
+currencies, equities an d equity in dexes, energy, industrial and precious meta ls, grains, 
+livestock, foods, and miscellaneous. The last group accounts for fi  ber, wood, and other 
+products. Equities are classifi  ed into many industrial groups, such as technology, health 
+care, industrials, and utilities; however, the extent of diversifi cation among those groups
+is limited because they all tend to react to the same broad economic conditions.
+There is a larger category called fi nancials that encompasses fi  xed income, curren-
+cies, and index markets. While these sectors can move independently over the short term, 
+they are recognized as having strong fundamental interrelationships. When an economic 
+report is released, there is a predictable pattern to the relative direction of all markets 
+within the fi  nancials. For example, a better-than-expected announcement of U. S. GDP 
+will fi  rst cause Treasury prices to drop (yields rise because a strong economy eventually 
+causes infl  ation), then the U.S. dollar to strengthen (people buying dollars to invest in the 
+United 
+States), and the stock market to rise (unless it is sensitive to higher interest rates, 
+in which case it will fall). When the attack of 9/11 occurred, investors moved away from 
+the stock market into fi  xed income in a fl  ight to safety, and away from the U.S. dollar, if 
+possible. These patterns must be considered when allocating assets within a portfolio.
+Aside from the fi  nancial markets themselves, other commodities react to changes 
+in interest rates and the U.S. dollar. As the dollar gets weaker, the price of oil, gold, and
+grain increase. 
+As actively traded world markets, these products hold an international 
+value. If the price of crude oil is $80/bbl when 1 dollar buys 30 rubles , then a barrel of 
+similar Russian oil will sell for 2,400 rubles in Russia. When the dollar drops to 25 rubles, 
+down 16.7%, the price of crude oil remains at 2,400 rubles in Russia, but the U.S. price 
+rises to $93 on the world market to maintain the same competitive price. Therefore
+, if 
+interest rates directly affect exchange rates, and exchange rates directly affect the price 
+of oil, then the price of oil will move when there is a chan ge in interest rates or the U.S. 
+dollar. The same is true for gold, which is quoted worldwide in U.S. dollars.
+Although most news coverage comes when prices are volatile and there is correlated 
+movement between groups, there are long intervals when prices of commodities are not 
+driven by fi nancials. During those periods, agricultural markets have little to do with met-
+als, and each class of assets moves accordin g to its own fundamentals. When the S&P 
+c24.indd   1101c24.indd   1101 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1102 TRADING SYSTEMS AND METHODS
+index is moving sideways, the individual stocks within the S&P will also have greater 
+independence. Barring a price shock and its aftermath, there is considerable independ -
+ent movement in most commodity prices each day, and in many stocks. However, a price
+shock causes all the markets to be highly correlated. Money moves the market, not fun-
+damentals, and money seeks safety. There is no diversifi cation during a crisis.
+When selecting those markets to be used in a diversifi ed portfolio, it is necessary 
+to c heck t he historical simi larity o f returns as we ll as consi der t he major forces t hat 
+currently drive the markets. When properly selected, diversifi cation will reduce risk, al-
+though not necessarily on any one day, as shown in Figure 24.1. As diversifi cation in-
+creases from 1 to 4 assets, risk falls quickly; however, as the number of markets, or assets 
+increases above 4, the reduction in risk decreases. With perfect diversifi  cation, where
+each investment is independent of the others, diversifi cation into 2 assets would reduce
+risk to 50% of the initial risk, 3 would reduce risk to 33.3%, 4 to 25%, and so on. In the real 
+world, a fully diversifi  ed portfolio might reduce the initial risk by 50%. More assets still 
+offer better diversifi  cation than fewer assets.
+Multiple Strategies
+Given the higher degree of correlation between markets under stress, using varied strat-
+egies may give better diversifi cation during uncertainty. Although some techniques may 
+0
+10
+20
+30
+40
+50
+60
+70
+80
+90
+100
+123456789 1 0
+Risk (% of maximum) 
+Number of Assets 
+Ideal diversification Maximum of 50%
+FIGURE 24.1 Eff  ect of diversifi  cation on risk.
+c24.indd   1102c24.indd   1102 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Diversifi cation and Portfolio Allocation 1103
+appear different, they may actually be highly correlated. A moving average system, ARIMA 
+model, and point-and-fi  gure are very different methods, but all are trend-following. I f 
+all trend-following systems are profi table, then they must extract those profi ts from the 
+same price moves an d hold the same position at some time. For system diversifi cation, 
+it is best to select strategies with different functional attributes. The following list gives 
+methods that are likely to be less correlated, and techniques within each approach that 
+tend to be different. 
+ 1. Trend-following (moving averages, point-and-fi gure, breakout).
+ 2. Countertrend or mean-reverting (stochastic, contrary opinion, Hilbert).
+ 3. Spreading (pairs trading, sector neutral, interdelivery, intercommodity, arbitrage, 
+product).
+ 4. Fundamental (value, supply and demand, P/E ratio).
+ 5. Carry programs, convenience yield, and implied yield.
+All fi  ve techniques are conceptually different. Trend-following tries to take positions 
+in the direction of the major price move, w hile mean-reverting strategies target s hort 
+holding periods and the opposite position. Spreads are normally neutral on direction and 
+only benefi  t from the relative move between two markets, and fundamentals use value 
+an
+d various ot her statistics to ta ke a long-term position wit hout the benefi t o f timing.
+Carry programs and yield extraction target components of price although their methods 
+are similar to arbitrage. These different strategies can be holding confl icting positions in 
+the same market at any one time, reducing overall risk.
+Balanced Risk
+Equalizing risk is necessary if the selection of different assets and systems is to offer the 
+best possible diversifi cation. In securities, risk is often balanced by investing equal dollar 
+amounts in each stock, but two stocks trading at the same price can have very different 
+volatilities. Banking stocks that were once trading at $30 or $50 per share and have now 
+dropped to $5 tend to be much more volatile than a stock that has always been trading at 
+$5. Companies in the news tend to be more volatile than those that are under the radar
+.
+The three most popular ways to allocate equal risk are
+ 1 . Investing equal dollar amounts in each asset
+ 2. Investing equal risk as measured by the annualized standard deviation
+ 3. Investing equal risk as measured by the average true range
+If the hi gh, low, and closin g prices are available, then the avera ge true ran ge gives 
+the best measure of volatility. If only the closing prices are available, then the annualized 
+standard deviation seems to be the most popu lar choice. Using equal dollar amounts, 
+which was once an industry standard, is rarely used. However, when trading stocks, you
+must be sure that the total value of all shares matches the amount you want to invest. For 
+c24.indd   1103c24.indd   1103 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1104 TRADING SYSTEMS AND METHODS
+example, if we plan to invest $10,000 in three stocks, Bank of America (BAC), Microsoft 
+(MSFT), and Apple (AAPL), we can follow the steps in Table 24.1.
+Line 1 shows the price as of October 28, 2011. Line 2 is the annualized standard de-
+viation (volatility) of the past 200 days. Note that BAC, which has the lowest price has 
+twice the volatility of the other stocks. Line 4 assigns a 1. 0 to the stock with the lowest
+volatility, then fi  nds the inverse relationship for the other stocks by dividing the M SFT 
+volatility by the BAC and AAPL volatilities. Then a value of 0.40 for BAC indicates that
+it is 2.5 times as volatile as MSFT. By dividing the individual percentages on line 3 by the
+sum of line 3, we get the scaled percentages on line 4. Those are the percentages of the 
+investment to be used to purchase each stock. Based on a $10,000 investment, line 5 now 
+shows the dollar amount that can be used to invest in eac h stock. Dividing the number 
+on line 5 by the price of a share (line 1), line 6 shows the number of shares that should 
+be bought. As a comparison, the number of shares based on an equal dollar investment 
+of $3333 are shown on line 7. Most of the risk was removed from BAC, which is highly 
+volatile even though it is trading at a very low price. The spreadsheet with the formulas
+for calculating Table 24.1 are available on the Companion Website as TSM Adjust Shares 
+for Risk. An additional discussion of this can be found in Chapter 23.
+Diversifi cation has its negative side as well. If assets are equally weighted, diversifi -
+cation gives you the average return. A classic example of diversifi  cation is the use of one 
+strategy that has a zero net return (System B in Figure 24.2) but a negatively correlated B
+TABLE 24.1 Finding the Number of Shares to Trade Based on Volatility
+BAC MSFT AAPL Total
+10/28/2011 7.05 26.98 404.95
+Ann Stdev 59.12% 23.78% 27.90%
+% of smallest 0.40 1.00 0.85 2.25
+Scale 0.18 0.44 0.38 1.00
+10000 1784.08 4435.45 3780.47
+Shares 253 164 9  
+Equal $ shares 473 124 8  
+FIGURE 24.2 Improving the return ratio using negatively correlated 
+systems.
+c24.indd   1104c24.indd   1104 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Diversifi cation and Portfolio Allocation 1105
+performance to another asset (System A), which has a high return. While the average
+returns of the two assets are half the return of S ystem B, the combined risk could drop 
+by more than 5 0%. If the objective function is a return-to-risk ratio, then the combined
+portfolio of two assets is better than either one of the assets. Lower returns can be recov-
+ered by leveraging up, where possible.
+CHANGING CORRELATIONS
+Finding the correlation between two assets is the standard way of assessing the amount 
+of diversifi cation that can be achieved by allocating to both. Typically, the correlation is 
+evaluated over a single long period of time or taken as the average of a rolling period. But
+averages do not explain what can happen during shorter time periods. During the fall of 
+2008, when the S&P plunged, all markets reversed, effectively making all correlations 1. 
+Figure 24.3 shows the 60-day rolling correlation of the S&P against futures markets for 
+10-year Treasury notes, the euro, and gold. Treasury notes would normally move oppo-
+site to the S&P , that is, when the S&P rallies, interest rates would increase (T-note futures 
+prices decrease
+).
+On the far right, we can see that the subprime crisis caused both gold and the euro to 
+quickly post a negative –0.6 correlation to the S&P . That is interpreted as the S&P drop-
+ping and gold and the euro rallying at essentially the same time. If we had used a shorte
+r 
+calculation period, the correlations would have been more extreme.
+Many of the statistics that we use to make decisions are good under normal market 
+conditions. The most common of these are correlations and value at risk. When a price
+s
+hock occurs, they go to extremes for which we are always unprepared. In other parts of 
+the book, we have discussed the only ways to avoid this unexpected risk,
+ • Be out of the market as much as possible.
+ • Cap the portfolio leverage.
+ • Use uncorrelated strategies.
+Orderly changes in volatility can be managed using various volatility stabilization meth-
+ods, discussed in the section “Volatility Stabilization.”
+TYPES OF PORTFOLIO MODELS
+In his book, Inside the Black Box,2 Rishi Narang gives four basic ways in which portfolios 
+are constructed, along with their advantages and disadvantages.
+2 Rishi K. Narang, Inside the Black Box (Hoboken, NJ: John Wiley & Sons, 2009), Chapter 6.
+c24.indd   1105c24.indd   1105 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1106 
+–0.8
+–0.6
+–0.4
+–0.2
+0
+0.2
+0.4
+0.6
+0.8
+3/28/1990
+8/28/1990
+1/28/1991
+6/28/1991
+11/28/1991
+4/28/1992
+9/28/1992
+2/28/1993
+7/31/1993
+12/31/1993
+5/31/1994
+10/31/1994
+3/31/1995
+8/31/1995
+1/31/1996
+6/30/1996
+11/30/1996
+4/30/1997
+9/30/1997
+2/28/1998
+7/31/1998
+12/31/1998
+5/31/1999
+10/31/1999
+3/31/2000
+8/31/2000
+1/31/2001
+6/30/2001
+11/30/2001
+4/30/2002
+9/30/2002
+2/28/2003
+7/31/2003
+12/31/2003
+5/31/2004
+10/31/2004
+3/31/2005
+8/31/2005
+1/31/2006
+6/30/2006
+11/30/2006
+4/30/2007
+9/30/2007
+2/29/2008
+7/31/2008
+12/31/2008
+5/31/2009
+10/31/2009
+3/31/2010
+8/31/2010
+1/31/2011
+6/30/2011
+SP-Notes
+SP-EUR
+SP-Gold
+FIGURE 24.3 Rolling correlation of S&P futures against 10-year notes, the euro, and gold futures.
+c24.indd   1106c24.indd   1106 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Diversifi cation and Portfolio Allocation 1107
+Equal-Dollar Weighting
+Once a trade signal has been given, each asset in the portfolio receives equal weight, that is,
+it gets an equal share of the investment. In the case of stocks, each of 20 assets will receive
+5% of the current account value. This expresses the belief that forecasting which asset will 
+perform better than another is extremely unreliable, and that the direction of trading signal 
+itself is the only indication of value. Unequal weighting concentrates risk, which is a prob
+-
+lem if the trade does not meet expectations. Equal-dollar weighting is not the same as equal-
+risk weighting because two stocks trading at the same price can have different volatilities.
+Equal-Risk Weighting
+As discussed in the previous chapter, equal-risk weighting attempts to equalize the risks 
+of each trade using a vo latility measurement or estimate o f drawdown. For example, if 
+a portfolio has two assets A and B, with volatility of 4% and 1% respectively, then A will
+get 20% of the allocation and B will get 80%. As with equal-dollar weighting, it attempts to B
+give every trade an equal chance to affect performance.
+Alpha-Driven Weighting
+In this method, those assets with higher alphas will get larger allocations; however, these
+are not simply scaled to the estimated alpha. Instead, the assets are typically ranked by 
+expected alpha and those at the top given larger allocations. This avoids creating severe 
+distortions in allocations but favors those assets that have performed best in the past.
+Decision-Tree Models
+A more complex approach, the decision-tree allows you to match each asset with certain 
+characteristics to get a net allocation. For example, if there are three strategies within a 
+portfolio, and three levels of risk under each of those strategies, then we need to associ-
+ate each asset with a strategy and a risk level in order to arrive at the allocation for that 
+asset. Either of these decisions can be dynamic.
+A fi fth and hi ghly popular model is where allocations are determined by a classic 
+mean-variance optimization. In this approach, the volatility and correlation of the assets
+are evaluated with regard to their returns, and an optimal allocation is determined. The sec-
+tions that follow will discuss the various ways in which an optimal portfolio can be found.
+CLASSIC PORTFOLIO ALLOCATION CALCULATIONS
+Deciding which systems and markets should be traded at the same time, in an effort to re-
+duce risk through diversifi cation, is an entire fi  eld of expertise called portfolio manage-
+ment or asset allocation.r  While the price patterns have always evolved with structural
+c24.indd   1107c24.indd   1107 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1108 TRADING SYSTEMS AND METHODS
+changes in the economy, technology, and investment participation, globalization has 
+made portfolio management much more diffi  cult, causing higher correlations and often 
+greater volatility. Nevertheless, the classic approach, based on Modern Portfolio Theory 
+(MPT), continues to be popular.
+The principle of classic portfolio allocation remains sound even in a changing envi-
+ronment: Diversifi  cation reduces risk. Once the assets are selected that will be used in 
+the portfolio, the expected return, E (R), for the portfolio is the weighted average of the 
+expected returns on the individual assets of the portfolio,
+3
+/midhorizellipsis=++ +ER w ER wER wER() ( ) ( ) ( ) nn11 22
+ 
+∑∑==
+==
+w E R where w( ), 1.0ii i
+i
+n
+i
+n
+11
+The worth of a portfolio is not only its return, but its risk; therefore, the covariance 
+of the portfolio assets becomes an important criterion in deciding which combination of 
+those assets creates the best results:
+ 
+∑∑ ∑σσ =+
+== =
+ww w c o vR
+i
+n
+ii
+i
+n
+j
+n
+ij i j
+2
+1
+22
+11
+where σ i
+2  is the variance of the returns of market i, and covij is the covariance between 
+the returns of market i and the returns of market j. The covariance between two markets 
+is the product of their standard deviations times the correlation coeffi  cient (the correl 
+function in Excel) of the same two markets
+covij = corrijσiσj
+Given two portfolios with the same returns, the one with the smaller variance is more 
+desirable; when the variances are the same, the portfolio with the highest return is best. 
+This is the same conclusion drawn in the discussion of the effi cient frontier. For a port-
+folio of only two assets, the calculations needed for expected return and variance are:
+E(R) = w
+1E(R1) + w2E(R2)
+σσ σ=++ww w w c o v 2R
+2
+1
+2
+1
+2
+2
+2
+2
+2
+12 1 2
+It is important to compare portfolios using this basic measurement of return and risk; 
+however, it is not the entire picture. When evaluating the relationship over a long time 
+interval, there may only be one case where a very high correlation would have caused a 
+fatal loss of equity. That one case can be lost in the statistics because the large number 
+of normal cases overwhelms one extreme event. For safety, it is also necessary to look at 
+the maximum portfolio loss. In addition, it is safe to assume that the largest historic loss 
+will be exceeded sometime in the future, if only by chance or the fact that the probability 
+3 Peter L. Bernstein, ed., The Portable MBA in Investment (New York: John Wiley & Sons, 1995), 252.
+c24.indd   1108c24.indd   1108 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Diversifi cation and Portfolio Allocation 1109
+of a run increases as the amount of data increases. In today ’s more complex market 
+environment, the worst-case scenario becomes more likely. Globalization has increased 
+the correlations, and the past patterns of returns are not likely to represent all of the pat-
+terns that will be seen in the near future. It is also wise to run a value-at-risk analysis on
+the fi nal portfolio to see how many times risk exceeded a conservative threshold, even if 
+it did not result in a large loss. An excessive number of risk spikes is a sign of too much
+leverage. Value at risk was discussed in Chapter 23.
+Spreadsheet Approach
+A practical way of evaluating a portfolio that does not require special mathematical 
+knowledge or expensive software is to use a spreadsheet. Using a classic stock and bond 
+mix, Table 24.2 shows the monthly returns of the S&P 500 (S&P) and the Lehman Broth-
+ers Treasury Index (LBTI) combined into a portfolio of 60% stocks and 40% bonds. Col-
+umns B andB  C show the monthly percentage returns of these two series, and columns C E
+and F have the corresponding NAVs. At the bottom of columnsF  B andB  C are some basicC
+calculations that describe the performance. The S&P has an annualized return of 21.88% 
+with an annualized standard deviation of 11.64%; bonds have a 9.15% annualized return 
+with a 
+0.92% annualized standard deviation. The return ratio of 1.88 shows that the stock 
+market was a better investment during these four years. Combining the two assets, which 
+show a 0.55 correlation over these four years, gives a return of 16.46% and a ratio of 1.73, 
+showing that the combination did not provide the diversifi  cation that was expected.
+Using the standard 60% stock and 40% bond portfolio mix, shown as values in row 4, 
+columns B and B C, the combined returns are in columnCC Dn  (row 5), and can be calculated 
+as either = B5*0.6 + C5*0.4 or + = sumproduct(B$4:C$4,B5:C5). ColumnsE, F, andFF  Gd  are the 
+NAVs, calculated in the standard way, where cell E7 is= E6*(1 + B7/100) changing the re-+
+turns from whole numbers to percentages. During this period, the stock market was moving 
+steadily higher ahead of what was to be the Internet bubble. If the data used was 10 years
+later, bonds would have outperformed stocks. This simple method can be used for any num-
+ber of assets, provided you know the allocations that are assigned. The spreadsheet for 
+Table 24.2 can be found on the Companion Website asTSM Stock and Bonds Portfolio.
+FINDING OPTIMAL PORTFOLIO ALLOCATION
+USING EXCEL’S SOLVER
+Excel’s Solver is a remarkably simple tool for solving complex problems.r 4 If it cannot be
+found under Tools, then it will be necessary to select Add-Ins and follow the instructions 
+for installing this software. It is part of the Excel packa ge, but it is not set up during the 
+initial installation.
+4 The author would like to thank Evans Curtice, of Graham Capital Management, for his help in this 
+section.
+c24.indd   1109c24.indd   1109 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1110 TRADING SYSTEMS AND METHODS
+TABLE 24.2 Portfolio Evaluation of Stocks and Bonds Using a Spreadsheet
+Percentage Change NAVs
+Month S&P LBTI Stock + Bond S&P LBTI Stock + Bond
+AB C D E F G
+Allocation 0.60 0.40 100.00 100.00 100.00
+Jan-94 3.40 2.44 3.02 103.40 102.44 103.02
+Feb-94 −2.71 −4.03 −3.24 100.60 98.31 99.68
+Mar-94 −4.00 −4.22 −4.09 96.57 94.16 95.61
+Apr-94 1.28 −1.36 0.22 97.81 92.88 95.82
+May-94 1.64 −0.61 0.74 99.41 92.32 96.53
+Jun-94 −2.45 −0.09 −1.51 96.98 92.23 95.07
+Jul-94 3.60 3.03 3.37 100.47 95.03 98.28
+Aug-94 4.10 −0.53 2.25 104.59 94.52 100.49
+Sep-94 −2.45 −3.09 −2.71 102.03 91.60 97.77
+Oct-94 2.25 −0.43 1.18 104.32 91.21 98.92
+Nov-94 −3.64 0.48 −1.99 100.52 91.65 96.95
+Dec-94 1.48 2.42 1.86 102.01 93.86 98.75
+Jan-95 2.59 2.68 2.63 104.65 96.38 101.34
+Feb-95 3.90 2.88 3.49 108.74 99.16 104.88
+Mar-95 2.95 0.64 2.03 111.94 99.79 107.01
+Apr-95 2.94 1.78 2.48 115.24 101.57 109.66
+May-95 4.00 7.90 5.56 119.84 109.59 115.76
+Jun-95 2.32 1.06 1.82 122.62 110.75 117.86
+Jul-95 3.32 −1.64 1.34 126.70 108.94 119.43
+Aug-95 0.25 2.13 1.00 127.01 111.26 120.63
+Sep-95 4.22 1.73 3.22 132.37 113.18 124.52
+Oct-95 −0.36 2.93 0.96 131.90 116.50 125.71
+Nov-95 4.39 2.57 3.66 137.69 119.49 130.31
+Dec-95 1.93 2.67 2.23 140.34 122.68 133.21
+Jan-96 3.26 −0.02 1.95 144.92 122.66 135.81
+Feb-96 0.69 −4.82 −1.51 145.92 116.74 133.75
+Mar-96 0.79 −1.85 −0.27 147.07 114.59 133.40
+Apr-96 1.34 −1.72 0.12 149.04 112.61 133.55
+May-96 2.28 −0.04 1.35 152.44 112.57 135.36
+Jun-96 0.22 2.10 0.97 152.78 114.93 136.67
+Jul-96 −4.57 0.00 −2.74 145.79 114.93 132.92
+Aug-96 2.11 −1.34 0.73 148.87 113.39 133.89
+Sep-96 5.63 2.74 4.47 157.25 116.50 139.88
+Oct-96 2.76 3.94 3.23 161.59 121.09 144.41
+Nov-96 7.56 3.32 5.86 173.81 125.11 152.87
+Dec-96 −1.98 −2.34 −2.12 170.37 122.18 149.63
+Jan-97 6.25 −0.84 3.41 181.01 121.16 154.73
+Feb-97 0.78 −0.01 0.46 182.43 121.14 155.45
+Mar-97 −4.10 −2.44 −3.44 174.95 118.19 150.11
+Apr-97 5.97 2.34 4.52 185.39 120.95 156.89
+May-97 6.09 1.14 4.11 196.68 122.33 163.34
+Jun-97 4.48 1.94 3.46 205.49 124.71 169.00
+Jul-97 7.96 5.89 7.13 221.85 132.05 181.05
+Aug-97 −5.60 −2.87 −4.51 209.43 128.26 172.89
+Sep-97 5.48 2.84 4.42 220.90 131.90 180.54
+Oct-97 −3.34 3.34 −0.67 213.53 136.31 179.33
+AROR 21.88% 8.42% 16.46%
+ASTD 11.64% 9.15% 9.50%
+Ratio 1.88 0.92 1.73
+c24.indd   1110c24.indd   1110 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Diversifi cation and Portfolio Allocation 1111
+Solver allows the user to solve equations, subject to various conditions. For this 
+example, we would like to know how we should have allocated our investment during 
+the past year to a portfolio of S&P 500 futures, gold futures, Apple, and Microsoft. The 
+steps are:
+ 1. Align the data as in columns B–E, Table 24.3, starting in row 4. When using mixed as-
+sets, such as NYSE stocks and gold futures, there may be days when the NYSE was 
+open, but gold closed. On those days, the previous price of gold is carried forward. 
+Calculate the returns of columns B–E in columns F–I using p
+t / pt−1 − 1. Returns start 
+in row 5. Figure 24.4 shows the original prices used. MSFT is shown alone on the right 
+scale because its value is much lower than the other three members of the portfolio.
+ 2. Enter the initial, equally-weighted allocations in row 3, columns F–I, above the 
+returns.
+ 3. Enter the formula for the sum of those allocations (always 1.0) in row 4, column I.
+ 4. Calculate the weighted returns of the four assets in column J.
+ 5. Calculate the NAVs in column K.
+ 6. At the top of column J calculate the annualized standard deviation of the returns in 
+column J.
+ 7. At the top of column K calculate the annualized rate of return from column K.
+ 8. In cell L3 calculate the information ratio cell J3/K3. This is the value that will be used 
+to determine the success of the solution.
+The value of the returns and volatility, 20.0% and 14.6%, give a good ratio of 1.36, shown 
+in row 3, columns H–J. The Solver page can now be set up.
+Solver Settings
+By clicking on Data/Solver (Excel 2010) or Tools/Solver (earlier versions), the Solver 
+window will open. This has the following sections that must be fi lled in:
+ 1. Set Objective (or Target cell), a single value that will be used to decide the solution. 
+In this example, the target cell is L3, the information ratio.
+ 2. To (or Equal to) allows you to say that the maximum value (max) of the information 
+ratio is needed. 
+ 3. By changing cells, tells Solver that the solution can be found by varying the values of 
+the weighting factors in $F$3:$I$3.
+ 4. Subject to the constraints, allows us to enter the requirement that the sum of the 
+weighting factors must equal 1.0. This is done using a secondary window where the 
+cells, mathematical operator (=, <, >), and a constant can be entered. This portfolio 
+requires the cell $I$4, the operator “=”, and the constant 1. It also requires that each 
+c24.indd   1111c24.indd   1111 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1112 
+TABLE 24.3 Solver Set-Up
+AB C D E F G H I J K L
+Prices Returns Portfolio
+Date S&P GOLD AAPL MSFT S&P GOLD AAPL MSFT Returns NAVs Ratio
+Weights 0.250 0.250 0.250 0.250 14.6% 20.0% 1.3651
+10/29/2010 1158.75 1366.3 300.87 25.84 1.000 100
+11/1/2010 1162 1359.3 302.2 26.06 0.0028 −0.0051 0.0044 0.0085 0.0027 100.27
+11/2/2010 1171.75 1365.6 307 26.38 0.0084 0.0046 0.0159 0.0123 0.0103 101.30
+11/3/2010 1176.25 1346.3 308.53 26.32 0.0038 −0.0141 0.0050 −0.0023 −0.0019 101.11
+11/4/2010 1197.5 1391.8 315.03 26.37 0.0181 0.0338 0.0211 0.0019 0.0187 103.00
+11/5/2010 1201 1406.4 316.75 25.89 0.0029 0.0105 0.0055 −0.0182 0.0002 103.01
+11/8/2010 1199 1411.9 316.76 25.94 −0.0017 0.0039 0.0000 0.0019 0.0011 103.12
+11/9/2010 1190 1418.8 314.5 26.07 −0.0075 0.0049 −0.0071 0.0050 −0.0012 103.00
+11/10/2010 1193 1408 313.55 26.17 0.0025 −0.0076 −0.0030 0.0038 −0.0011 102.89
+11/11/2010 1190 1412 314.25 25.64 −0.0025 0.0028 0.0022 −0.0203 −0.0044 102.44
+11/12/2010 1174.5 1374.2 303.63 25.46 −0.0130 −0.0268 −0.0338 −0.0070 −0.0202 100.37
+c24.indd   1112c24.indd   1112 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Diversifi cation and Portfolio Allocation 1113
+21
+22
+23
+24
+25
+26
+27
+28
+29
+0
+10/29/201011/29/201012/29/20101/29/20112/28/20113/31/20114/30/20115/31/20116/30/20117/31/20118/31/20119/30/2011
+200
+400
+600
+800
+1000
+1200
+1400
+1600
+1800
+2000
+MSFT Price 
+S&P, Gold, and AAPL Prices 
+S&P
+Gold
+AAPL
+MSFT
+FIGURE 24.4 Prices of the four assets used in the Solver solution.
+of the cells F3, G3, H3, and I3 be set so that each cell is “> = 0”. This will prevent 
+negative weighting factors, which represent selling the asset rather than buying. If 
+the short sale solution was desired, then each of the 3 cells would be constrained as, 
+for example, F3 > = −1 and F3 < = 1. This would keep the weighting factors between 
+−1 and +1; otherwise they can take on any value.
+There are various options for the number of iterations to be performed, the technique 
+used, the maximum time allowed, and a record of various calculated values. The defaults 
+work well; therefore, none of these are necessary.
+Solver Results
+By clicking on the Solve button, the program returns an instantaneous answer. The cells 
+containing the allocations are changed, as are the portfolio returns, AROR, and infor-
+mation ratio, as shown below. The ratio has improved from 1.3651 to 1.9723 by heavily 
+weighting gold and Apple and allocating nothing to Microsoft. A plot of the original and 
+optimal NAVs are shown in Figure 24.5. Of course, this is all based on knowing what hap-
+pened during the past year. The much more diffi cult problem is deciding if these alloca-
+tions are likely to perform well in the following year.
+Returns (New Allocations) Portfolio
+S&P GOLD AAPL MSFT Returns Risk Ratio
+0.091 0.550 0.359 0.000 15.2% 30.0% 1.9723
+Using more data and a broader set of assets will always give a more robust solution, 
+but the solution assumes that these same allocations, that is, the same markets, will con-
+tinue to perform in the same way, relative to one another, as they did in the past. That 
+c24.indd   1113c24.indd   1113 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1114 TRADING SYSTEMS AND METHODS
+is not clear. In an attempt to stay in tune with market performance, many analysts will 
+recalculate the allocations periodically, using a limited amount of past data. One may 
+use the past 5 years and recalculate quarterly, while someone else will use 3 years and 
+recalculate monthly. There are no studies that show which of these, if any, has the best 
+forecasting ability.
+KAUFMAN’S GENETIC ALGORITHM SOLUTION 
+TO PORTFOLIO ALLOCATION (GASP)
+A portfolio allocation is a basic requirement for trading more than one market. Excel’s 
+Solver can be used to get an estimate of the proper allocations; however, it does not in-
+clude the cross-correlations in price movement, market liquidity, or a number of subtle 
+measurements that are needed by the professional manager handling large portfolios. 
+Portfolio optimization (specifi cally, mean-variance optimization) is the accepted 
+method used by many fi  nancial analysts to fi  nd the best allocations. It has been taught 
+in university graduate school fi nancial courses as the recommended solution. Many Wall 
+Street fi  rms apply this method and rebalance the portfolio quarterly, using as little as 
+one year of historic prices. This gives the allocation that maximizes the return ratio, and 
+places their expected returns on the optimal point on the effi cient frontier.
+Whether the need is to fi nd a portfolio of stocks that work well together, balance a 
+diverse mix of futures markets, or balance any combination of assets, it will require a 
+special computer program. Classic portfolio optimization deals with choosing the set of 
+stocks that fi  t best together, and positions are always long. It is called a passive portfolio 
+because there is no strategy involved, simply an allocation. Once a position is entered, it 
+90
+95
+100
+105
+110
+115
+120
+125
+130
+135
+10/29/2010
+11/19/2010
+12/10/2010
+12/31/2010
+1/21/2011
+2/11/2011
+3/4/2011
+3/25/2011
+4/15/2011
+5/6/2011
+5/27/2011
+6/17/2011
+7/8/2011
+7/29/2011
+8/19/2011
+9/9/2011
+9/30/2011
+10/21/2011
+NAVs Original
+Solver
+FIGURE 24.5 Results of optimal portfolio compared to the original 
+equally weighted portfolio.
+c24.indd   1114c24.indd   1114 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Diversifi cation and Portfolio Allocation 1115
+is held for a long time, until the next optimization is run or the portfolio is rebalanced. All 
+of the investment is fully used.
+This section discusses the major considerations and their solutions when the assets 
+are trading results of different stock and futures markets, rather than stock prices or 
+other cash data series. With trading results, there are periods when a strategy has no posi-
+tion; therefore, there are no returns. As we will see, this type of input presents a problem 
+for the traditional mean-variance method, such as used by Markowitz, which assumes 
+that there will always be prices, hence returns, each day. However, it is easily solved using 
+the Genetic Algorithm Solution to Portfolios (GASP) developed by Kaufman.
+Modern Portfolio Theory
+Chapter 20 gave a basic explanation of how to use a genetic algorithm to fi  nd the pa-
+rameter values of a trading system. Here, the genetic algorithm is used to fi  nd the best 
+allocation for each asset—stock, stock index, or futures market—in order to achieve the 
+best objective function.
+The problem of portfolio allocation is different for the active trader than for the pas-
+sive investor. In Modern Portfolio Theory,
+5 Markowitz shows how optimal diversifi cation 
+can be achieved by allocating a percentage of an investment to each stock using a mean-
+variance solution. Because of Markowitz and those who followed him, it is generally 
+accepted that a properly allocated, risk-adjusted portfolio of assets is needed to achieve 
+the highest return for a given level of risk. However, Markowitz did not address the prob-
+lem of using trading returns as a substitute for continuous prices. Returns from trading 
+present unique problems.
+A Special Case for Active Trading
+For those traders who use a systematic method of buying and selling, their returns re-
+fl ect those decisions. For them, an optimum portfolio based on the prices of the markets 
+traded makes no sense. The portfolio program may be treating two stocks that are rising 
+at the same time as highly correlated, while the trading system shows one of those stocks 
+long and the other short. Instead of a strong positive correlation for that time period, 
+there should be a strong negative correlation. Therefore, it is the daily returns of the trad-
+ing in each market that refl  ect the positions, not the price. Classic portfolio optimization 
+uses returns that are always calculated as the change in price over the observation period 
+(for example, daily or monthly). 
+5 Harry M. Markowitz, “Portfolio Selection,” Journal of Finance (1979), also Harry M. Markowitz, 
+Portfolio Selection  (New Haven: Yale University Press, 1959). The Markowitz model allows for 
+short sales represented by negative weighting factors, where the sum of all weighting factors is 1. 
+In this genetic algorithm, there will be only positive allocations, although negative and positive can 
+be implemented by allowing a random number between –1 and +1 to represent the weights rather 
+than a value between 0 and 1.
+c24.indd   1115c24.indd   1115 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1116 TRADING SYSTEMS AND METHODS
+In traditional portfolio analysis, called a mean-variance solution, the standard de-
+viation of the daily returns is used to represent risk. The covariance of each market with 
+respect to another, taken as pairs, represents the correlation and relative volatility of one 
+with respect to the other. This method is accurate for continuous price series, where the 
+daily price changes represent returns. However, when using trading returns instead of 
+continuous prices, the method fails.
+For example, when trading the S&P and bonds, a systematic method that uses two 
+moving averages has the following rules that create longs, short sales, and neutral situ-
+ations:
+ 1. Hold longs when the fast average and the slow average are both moving higher.
+ 2. Hold shorts when the fast average and the slow average are both moving lower.
+ 3. Exit all positions and do not enter new ones when the fast and slow averages are 
+moving in different directions.
+Problems with the Standard Deviation Calculation
+The previous trading rules result in a system that may be in the market only 50% of the 
+time. During the periods when there are no positions, the daily returns are zero. How 
+does this affect the standard deviation? Let us assume that a bond price series (as well as 
+a passive holding in bonds) has a daily standard deviation of 0.5%. If the trading system 
+just described is in the market for 50% of the time, then the standard deviation will be 
+only 0.25% because one-half the days have a zero return 
+Because the standard deviation is used to represent risk, a trading method that is in 
+the market less often will always appear to have less risk, and we would allocate larger 
+positions to it. For example, if the average trading returns from stock A and stock B were 
+both the same but stock A was in the market 50% of the time and stock B was in 25% of 
+the time, then the standard deviation for stock B returns would be 50% of the stock A 
+returns. It would therefore get positions that were twice the size of stock A. But, on a day 
+when they are both in the market, they both have the same risk. By doubling the size of 
+stock B we have distorted the portfolio rather than balanced it, and have more risk than 
+we expected. Using the classic method of allocation, we would trade larger positions in 
+the market that is least active, that is, the one with the most zero returns. To be fair, some 
+analysts would argue with this conclusion and say that the zero returns count, and any 
+two series with the same standard deviation have the same risk. Perhaps they should use 
+their allocations to trade their own portfolio. 
+The Problem with the Covariance Calculation
+The same intermittent returns are a problem for the covariance calculation. Embedded 
+in this method are the covariances between every pair of assets. If the data are prices 
+and they move up and down together, then the covariance between the two will be small; 
+if they move differently, the covariance will be greater. Suppose that the S&P and bonds 
+strategies were each in the market 50% of the total days, and that they were in at the same 
+c24.indd   1116c24.indd   1116 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Diversifi cation and Portfolio Allocation 1117
+time only 25%. How do you measure the similarity of returns when, in 75% of the days, 
+there were no returns for one of the two markets?
+Consider a more extreme case, where two strategies, one trending and one mean-
+reverting, are applied to the same market. When the market is trending, the trend system 
+is used, and when the market is sideways the mean-reverting system is used. The two 
+strategies both hold positions on only 3% of the total days, yet a correlation coeffi  cient, 
+or a covariance, is calculated using the returns of every day. The combined returns when 
+both strategies are trading would be overwhelmed by the far larger set of returns when 
+only one is trading. This would cause a jump in risk during actual trading that may not 
+have been accounted for. Yet it would be statistically correct.
+The standard deviation and covariance seem to miss the intent of the measurement, 
+which is to represent the risk of the two assets when they are active at the same time. Mod-
+ern Portfolio Theory arrives at a defi nitive, optimal allocation for any portfolio of assets. 
+If, by applying a different technique using a genetic algorithm, the solution gives a return 
+ratio higher than the mean-variance solution, we can show empirically that there must 
+have been some problem in the calculations when applied to intermittent trading returns.
+Other Problems with Infrequent Trading Activity
+Some trading methods may be very selective, waiting for the right combination of pat-
+terns to enter a position. When trading activity is low, for example, positions are held 
+only 10% to 20% of the time, the cumulative equity series appears to have alternating 
+periods of sharp increases (when generating trading profi  ts) and a horizontal line (when 
+out of the market). The net result is that the annualized returns are quite low relative to 
+the total portfolio, and the returns have a high standard deviation relative to the rate of 
+return. However, these strategies have a high return when they are in the market and of-
+fer important diversifi  cation to the portfolio. When applying a traditional mean-variance 
+portfolio solution, these strategies and returns are eliminated because they have low be-
+tas (returns relative to an index of all systems), even though they have the highest payout 
+(returns per day) when they are in the market during highly volatile periods.
+The Objective Function and Target Risk Level
+Before the problem can be solved, it is necessary to decide how to measure success. 
+The accepted approach is the return ratio, or information ratio, the annualized returns 
+divided by the annualized risk; however, there are many ways to measure risk.
+Risk measured by annualized volatility. Securities analysts have always measured 
+risk as the annualized volatility, the standard deviation of daily, monthly, or an-
+nual returns (if there is enough data), multiplied by the square root of the num-
+ber of periods in a year, 252 for daily, 12 for monthly. Using daily returns, which is 
+most common, requires that we accept the transformation to annualization using 
+252. Although this is a long-standing, accepted method, there should be some 
+concern that estimating annualized returns from daily returns can be inaccurate.
+c24.indd   1117c24.indd   1117 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1118 TRADING SYSTEMS AND METHODS
+Risk measured by the residuals of a linear regression. Another popular measure of 
+risk uses the residuals of a linear regression. This can be derived from the same 
+calculation that gets the annualized rate of return of the portfolio based on the 
+slope of the straight-line approximation. If there are 5 years of return history, 
+then the residuals would give the standard deviation of the return differences 
+above and below the straight-line fi  t for the 5 years. This results in a probability 
+of loss relative to the 5-year history, a convenient and useful value, which does 
+not need to be annualized as did the standard deviation.
+ The negative aspect of using residuals as a risk measurement is that the opti-
+mization process will fi nd the best allocation that keeps returns as close to the 
+straight line as possible. This may seem good when it prevents drawdowns, but 
+it also penalizes any prolonged gains that move returns far above the normal 
+returns, as represented by a straight line.
+Semivariance of daily drawdowns. One measure that stands out as not having the re-
+strictive qualities of either the standard deviation or the residuals is the semivari-
+ance of drawdowns. This measure uses the difference between the previous high 
+cumulative return and the current cumulative return, always as a positive number. 
+Therefore, there is a non-zero value on every day that is not a new high equity value. 
+There is no accounting for the pattern of profi  ts, only the losses. Because this repre-
+sents the probability of a drawdown of a specifi  c size over the full interval of returns, 
+it is not necessary to annualize the results. The portfolio optimization process will 
+try to limit the size of the drawdowns, but has no agenda with respect to the profi t 
+patterns—they do not have to be close to a straight line, nor do they need to be small.
+The objective function (OF) used in GASP , the genetic algorithm solution, will then be
+OF = AROR/σ
+D
+where  σD = the standard deviation of the daily drawdowns, or semivariance,
+σD = σ(EH − Ei), i = 1, n
+where EH = the high equity as of day i
+Ei = the current equity
+EH ≠ Ei
+  n  = the total days of equity
+The total items used for the standard deviation will be less than n by the number of days 
+on which there was a new high equity, E
+H = Ei.
+The target risk level  is the probability of a specifi  c loss, given as a standard devia-
+tion or a percentage of investment, over a specifi  c period of time. You may specify that 
+the portfolio must have a small chance, for example, 0.1% (one-tenth of 1%) of losing 
+10% during a 10-year period. The 10% loss is based on the measurement of risk, either 
+the standard deviation of the returns, possibly the standard deviation of drawdowns 
+c24.indd   1118c24.indd   1118 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Diversifi cation and Portfolio Allocation 1119
+(semivariance), or the Ulcer Index (see Chapter 23 for different risk measures). Both 
+the maximum and minimum target risk level will need to be specifi  ed. The minimum is 
+necessary because the program can always allocate a very small part of the investment 
+in order to keep risk low. That will normally cause the rate of return to be unacceptably 
+low. When searching for the optimal portfolio, a large number of unacceptable solutions 
+can be avoided by creating a range of risk tolerance.
+The Optimal Portfolio
+The optimal portfolio is the same whether using the classic mean-variance solution or a 
+genetic algorithm approach. It is always the allocation with the best objective function, 
+in our case, the highest return for the lowest possible risk, also called the information 
+ratio. 
+Without considering investor risk preference, where some investors will accept high-
+er risk in exchange for a smaller marginal return, any rational investor will take:
+ • Higher returns for the same risk.
+ • Lower risk for the same returns.
+The effi  cient frontier was introduced in Chapter 22, showing the curve that repre-
+sented the best choices of portfolios that satisfi  ed the objectives of the rational investor. 
+Figure 24.6 shows the effi cient frontier with the optimal portfolio marked as point  A. If 
+15
+10
+5
+Return
+Risk
+RF
+A
+FIGURE 24.6 The optimal portfolio located on the effi  cient frontier.
+c24.indd   1119c24.indd   1119 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1120 TRADING SYSTEMS AND METHODS
+the risk-free rate of return (RF) is 5.0%, then the optimal portfolio is located at the point 
+where a straight line, drawn from point RF, touches the effi  cient frontier. This will also 
+be the point where the return ratio is largest. Portfolios on the effi  cient frontier that are 
+higher and to the right of A have risk increasing faster than returns; those that are lower 
+and to the left of A  have returns declining faster than risk. Point A  will move farther to 
+the right as the risk-free rate of return increases.
+Portfolio Constraints
+Portfolio constraints represent practical considerations and limitations that are imposed 
+on the portfolio program. The most obvious of these constraints is liquidity. Some stocks 
+or futures markets are more active than others. The portfolio optimizer cannot be al-
+lowed to allocate too much to a thinly traded stock. That would result in slippage and a 
+poor execution far in excess of those transaction costs considered in the testing of the 
+strategy. A safe rule is not to exceed 1% of the average volume traded in one day; some 
+managers would say 3%. Trading less is always better.
+It is practical to specify liquidity constraints as absolute numbers, such as 500,000 
+shares of Microsoft or 5,000 contracts of S&P minis. Restricting allocation to a per-
+centage of the investment may not always translate into the right number of shares or 
+contracts.
+It may also be necessary to restrict negative allocations, or weights, which imply 
+that you would take the opposite positions in those assets. For example, a portfolio that 
+has both euros and gold may fi nd that euros have a better return ratio than gold and ap-
+preciate faster. The ideal allocation may be to place 5% of the investment into euros and 
+–3% into gold, effectively arbitraging euros and gold to net a better ratio. Some inves-
+tors may be fi  ne with this solution; however, most investors would prefer only positive 
+allocations.
+Constraining Diversifi cation
+Ideally, the portfolio allocation program should be allowed to mix and match any mar-
+kets in any percentage to create the best portfolio. However, in a real world there are 
+choices to be made. There is a practical reason for choosing between
+ 1. Optimizing a portfolio of all stocks at one time.
+ 2. Optimizing the returns of stocks within a sector or industrial group, then optimizing 
+the returns of the groups using the allocations from the fi rst step.
+Although a genetic algorithm solution is fast, time is always a factor. Separating the 
+assets into common groups, optimizing these smaller sets and creating a subportfolio 
+return series, then optimizing the results of those smaller portfolios turns out to be a 
+much faster process than a single, large optimization. Because the time to calculate ex-
+pands exponentially, 10 separate optimizations each with 10 assets is much faster than 
+c24.indd   1120c24.indd   1120 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Diversifi cation and Portfolio Allocation 1121
+one optimization with 100 assets. In addition, we have the opportunity to impose some 
+degree of common sense on a purely mechanical process.
+We may know more about the potential for correlated price movement than the 
+portfolio program can measure using the return streams, having lived through the 
+past few years of turmoil. All assets have the ability to be highly correlated in times 
+of extreme stress. If the price history does not have enough occurrences of the type 
+of events that cause common price movement, then the portfolio process will assign 
+allocations to similar assets that may be too large. When fi  nding a portfolio allocation 
+using only a recent time interval, the correlations may not appear strong; however, 
+infrequent events that move these stocks in the same direction are very important to 
+risk. There should be enough data, and it should be selected to include the high-risk 
+events.
+The Genetic Algorithm Solution
+The GASP program uses a genetic algorithm solution because it is fast, provides a non-
+linear approach, and can handle disjoint returns, common to trading performance. There 
+are six steps in the genetic algorithm solution:
+ 1. Initialization
+ 2. Calculation of the portfolio objective function
+ 3. Test for completion
+ 4. Propagation
+ 5. Mating
+ 6. Mutating
+After Step 6, the process returns to Step 2 and ends when Step 3 is satisfi ed.
+Preparation
+To begin the process of portfolio allocation, we fi  rst need the return series of each 
+asset. In a traditional stock portfolio, these can be the daily returns derived from the 
+price series using either p
+t/pt–1 – 1, or ln(pt/pt–1). For traders, in particular futures trad-
+ers, the return series are the daily profi  ts or losses of each strategy applied to each mar-
+ket, converted to a percentage change based on a designated investment which refl ects 
+the accumulated profi  ts and losses. Data may also be input as NAV series, which are 
+then easily converted to daily returns. Table 24.4 shows 5 assets representing the NAVs 
+of one strategy applied to 5 different markets, for example AAPL, GE, the euro futures, 
+10-year Treasury note futures, and crude oil futures. This data history begins arbitrarily 
+on 8/23/2000.
+Create common trading units. The fi nal portfolio will assign a percentage of the in-
+vestment to each asset based on the return series. That percentage should be applied to 
+the assets in the same way that the original returns were created. This is straightforward 
+c24.indd   1121c24.indd   1121 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1122 TRADING SYSTEMS AND METHODS
+for a portfolio of only stocks, but when mixing stocks and futures, you will need to know 
+the initial investment allocated to futures to assign the new allocation correctly. 
+If the returns of the assets were generated with different investments, the results 
+will try to equalize the risk. For example, if the return series for asset A  was based on 
+a $2 million investment, and the other four assets, B  through E, were each based on $1 
+million, then a fi  nal portfolio allocation would assign 11.1% to A and 22.2% to each of the 
+other assets in order to create equal investment risk. It recognizes that the volatility of 
+the returns of the $2 million asset is twice that of the other assets. Asset A  will then be 
+traded with half the amount as the other assets, which will make the net amounts equal 
+for all assets.
+To avoid confusion, it is easiest to assign equal, even-value investment amounts 
+when creating the returns for each system or market.
+Initializing the Pool
+The search for the best portfolio allocation begins by creating a pool of random port-
+folios, commonly called strings in genetic algorithm terminology. The pool can also be 
+thought of as a gene pool, because future portfolios will be created from it. The pool 
+should be as large as possible in order to increase the speed of the search. For portfolios 
+with fewer than 25 assets, a pool of 5,000 strings should be large enough. To understand 
+the number of combinations in a complete, sequential search of all portfolios, consider 
+TABLE 24.4 Returns Expressed as NAVs
+Step 1. Convert Input Returns to NAVs
+Date A B C D E
+8/23/2000 100.00 100.00 100.00 100.00 100.00
+8/24/2000 100.00 99.24 99.09 98.83 99.15
+8/25/2000 99.93 100.02 100.02 100.03 100.02
+8/28/2000 101.66 101.66 101.98 102.55 101.86
+8/29/2000 101.39 101.40 101.33 102.16 101.58
+8/30/2000 100.35 102.54 101.25 103.90 102.85
+8/31/2000 99.94 102.15 101.06 103.30 103.33
+9/1/2000 100.47 101.58 101.06 102.43 103.33
+9/5/2000 101.40 102.00 101.56 102.20 103.80
+9/6/2000 102.45 104.09 103.82 105.41 105.26
+9/7/2000 102.45 104.67 103.82 106.86 105.26
+9/8/2000 102.45 104.67 103.82 101.40 105.26
+9/11/2000 101.22 104.05 103.88 100.52 104.72
+9/12/2000 99.45 102.38 103.88 97.94 102.84
+9/13/2000 98.50 101.48 103.88 96.56 101.83
+9/14/2000 99.01 100.66 103.88 95.60 100.91
+9/15/2000 102.83 101.45 105.03 96.30 100.91
+9/18/2000 104.48 103.07 106.63 99.30 100.91
+c24.indd   1122c24.indd   1122 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Diversifi cation and Portfolio Allocation 1123
+the 5-asset example, which has 100 5, or 10 billion, combinations—and that is if the per-
+centage allocations are in whole percent, not fractions of a percent.
+Creating a Portfolio from Random Numbers
+Using the 5-asset example, one portfolio, or string, is created by:
+ 1. Finding a uniform random number between 0 and 1 for each of the 5 assets. In 
+Table 24.5, the Excel function RAND( ) is used for each of the assets A–E, and for 
+each of the portfolios, 1–18 in the pool.
+ 2. Adding the 5 random numbers for each portfolio to get the total, T, shown in the right 
+column.
+ 3. Dividing each of the random numbers for assets A–E by T to create a normalized per-
+centage, where the total of all random numbers equals 1. These numbers represent 
+the weighting factors, or initial allocations for each asset, shown in Table 24.6.
+ 4. Applying constraints. Not all portfolios will qualify. If the investment is large—$100 
+million, for example—and asset A  is a stock that must be limited to purchases less 
+than $10 million, then asset A cannot have a weighting factor greater than 10%. This 
+can be resolved by rejecting any portfolio that shows a weighting factor greater 
+than 0.10 under asset A . In Table 24.6 that would reject all but two portfolios, 7 
+and 16. Fortunately, the process of generating initial portfolios is very fast, and 
+TABLE 24.5 Generating Random Numbers to Create Weighting Factors
+Step 2. Generate Random Numbers between 0 and 1
+Portfolio A B C D E
+Total 
+A–E
+1 0.954 0.356 0.402 0.924 0.388 3.025
+2 0.642 0.091 0.501 0.010 0.010 1.255
+3 0.295 0.995 0.509 0.558 0.687 3.044
+4 0.581 0.204 0.943 0.408 0.175 2.312
+5 0.615 0.796 0.277 0.115 0.072 1.874
+6 0.726 0.073 0.069 0.376 0.184 1.428
+7 0.953 0.523 0.246 0.893 0.080 2.695
+8 0.329 0.667 0.169 0.211 0.626 2.001
+9 0.660 0.747 0.372 0.226 0.769 2.774
+10 0.833 0.893 0.536 0.010 0.850 3.123
+11 0.776 0.252 0.663 0.964 0.667 3.321
+12 0.578 0.873 0.299 0.100 0.447 2.296
+13 0.883 0.567 0.621 0.712 0.732 3.515
+14 0.606 0.025 0.798 0.227 0.219 1.875
+15 0.629 0.396 0.234 0.041 0.146 1.446
+16 0.713 0.531 0.515 0.852 0.942 3.553
+17 0.829 0.584 0.411 0.289 0.011 2.125
+18 0.812 0.215 0.444 0.159 0.724 2.354
+c24.indd   1123c24.indd   1123 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+1124 TRADING SYSTEMS AND METHODS
+rejecting 90% of them will not slow the process signifi  cantly. It would seem more 
+effi cient to generate a random number for asset A  using the Excel function Rand-
+between(0,0.10) to produce a value between 0 and .10; however, the rescaling after 
+the other random numbers have been generated might result in a value for A greater 
+than 10%.
+Group liquidity constraints must also be corrected. After each asset has been as-
+signed an allocation, another random number is selected between zero and the maximum 
+liquidity for an entire group. Then the assets within that group are scaled to that value. 
+Consider a group with liquidity set at 1,000 futures contracts. This group contains three 
+assets that have been assigned maximum liquidity of 550, 100, and 300 contracts based on 
+their individual system liquidity constraints; however, the total allocation for the group 
+that contains this system may be less than the group maximum. A random number is 
+then selected for the group liquidity. If, for example, the number 0.40 is selected and the 
+maximum group liquidity is 1,000, then all allocations in that group will be rescaled to 
+total 400. When rescaling, it is necessary to prevent the individual assets from exceeding 
+their maximum liquidity.
+Both maximum and minimum absolute risk is another constraint. Although the 
+objective function will be returns divided by risk, the amount of absolute risk will be 
+important in the results. Some investors will not accept a portfolio in which the risk 
+TABLE 24.6 Normalized Weighting Factors for Each Portfolio in the Pool
+Step 3. Normalize Random Values
+Portfolio A B C D E
+Total 
+A–E
+1 0.131 0.290 0.062 0.310 0.208 1.0
+2 0.150 0.125 0.291 0.290 0.145 1.0
+3 0.393 0.103 0.295 0.135 0.074 1.0
+4 0.304 0.130 0.132 0.385 0.049 1.0
+5 0.248 0.287 0.058 0.160 0.247 1.0
+6 0.330 0.171 0.280 0.057 0.163 1.0
+7 0.066 0.313 0.201 0.203 0.217 1.0
+8 0.380 0.043 0.143 0.423 0.012 1.0
+9 0.216 0.365 0.133 0.016 0.270 1.0
+10 0.277 0.049 0.129 0.261 0.284 1.0
+11 0.178 0.283 0.301 0.107 0.130 1.0
+12 0.172 0.086 0.204 0.288 0.250 1.0
+13 0.439 0.322 0.053 0.172 0.014 1.0
+14 0.305 0.063 0.063 0.217 0.352 1.0
+15 0.313 0.189 0.245 0.251 0.002 1.0
+16 0.098 0.247 0.359 0.255 0.041 1.0
+17 0.111 0.322 0.079 0.251 0.237 1.0
+18 0.214 0.165 0.225 0.139 0.257 1.0
+c24.indd   1124c24.indd   1124 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Diversifi cation and Portfolio Allocation 1125
+exceeds some predetermined value. In other cases, it is not possible to achieve returns 
+greater than, for example, 20% per annum, without having annualized risk in the range 8% 
+to 20%. Any random portfolio that produces a risk less than 8% or greater than 20% will be 
+rejected. The calculations for fi  nding these values are in the next section.
+Evaluating Each String in the Pool
+The evaluation process calculates the portfolio returns of each string and analyzes the re-
+sults in order to fi  nd the objective function. This is done immediately after the initial pool 
+is created, and it is done at the beginning of each cycle throughout the genetic algorithm 
+process. The objective function chosen for this test is the information ratio; therefore, it 
+will only be necessary to fi  nd the annualized returns and annualized standard deviation 
+of each portfolio in the pool. 
+The portfolio returns R on any day, i, are
+R
+i = w1R1i + w2R2i + w3R3i + w4R4i + w5R5i
+where  w1 + w2 + w3 + w4 + w5 = Σw = 1, and 0 ≤ wi ≤ 1
+ Ri = the portfolio return on day i
+rni = the daily return of asset n on day i
+This process is easily done on a spreadsheet, shown in Table 24.7 using either returns 
+or, in this case, the NAVs. For the fi rst row, on 8/23/2000, each of the NAVs is multiplied 
+by the weighting factor at the top of the column (using sumproduct) and is posted to that 
+row to the right. The fi  nal column shows the returns of that day. This is done for each 
+day to get a portfolio NAV series. Once the daily returns are created for the fi rst portfolio 
+(or any of the 5,000 strings in the pool), the annualized returns and annualized standard 
+deviation are calculated, shown as 1.85% and 1.23% per year. At the bottom of the column 
+Portfolio NAV is the AROR of 29.33% for these 18 days. At the bottom of the Returns 
+column is the annualized volatility of 19.15%, giving an information ratio (the objective 
+function OF
+1) of 1.53 for Portfolio 1. 
+To complete the evaluation step, the objective functions, OFp, must be calculated for 
+all p randomly generated portfolios in the pool. 
+Rescaling to a Target Volatility
+When using unit allocations, such as the number of futures contracts rather than a per-
+centage weighting factor, it is necessary to rescale each portfolio allocation to a target 
+volatility, or risk level. Trading too few contracts will yield a low risk and a low return. It 
+is necessary to specify the risk as a probability of loss equal to a percentage of the invest-
+ment. If the target volatility is 15%, and the risk evaluated after the random allocation 
+shows risk of only 5%, then all allocations should be multiplied by 3. Portfolio specifi ca-
+tions will allow individual portfolio risk to vary from the targeted risk by ±5% (specifi ed 
+by the user). After rescaling, it will be necessary to see if any of the assets exceed its 
+c24.indd   1125c24.indd   1125 12/7/12   5:56 PM12/7/12   5:56 PM
+Courtesy www.pdfbooksfree.pk

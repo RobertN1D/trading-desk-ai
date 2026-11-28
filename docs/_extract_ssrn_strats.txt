@@ -1,0 +1,208 @@
+2: Covered call
+2: Covered put
+2: Protective put
+2: Protective call
+2: Bull call spread
+2: Bull put spread
+2: Bear call spread
+2: Bear put spread
+2: Long synthetic forward
+2: Short synthetic forward
+2: Long combo
+2: Short combo
+2: Bull call ladder
+2: Bull put ladder
+2: Bear call ladder
+2: Bear put ladder
+2: Calendar call spread
+2: Calendar put spread
+2: Diagonal call spread
+2: Diagonal put spread
+2: Long straddle
+2: Long strangle
+2: Long guts
+2: Short straddle
+2: Short strangle
+2: Short guts
+2: Long call synthetic straddle
+2: Long put synthetic straddle
+2: Short call synthetic straddle
+2: Short put synthetic straddle
+2: Covered short straddle
+2: Covered short strangle
+3: Strap
+3: Strip
+3: Call ratio backspread
+3: Put ratio backspread
+3: Ratio call spread
+3: Ratio put spread
+3: Long call butterﬂy
+3: Modiﬁed call butterﬂy
+3: Long put butterﬂy
+3: Modiﬁed put butterﬂy
+3: Short call butterﬂy
+3: Short put butterﬂy
+3: “Long” iron butterﬂy
+3: “Short” iron butterﬂy
+3: Long call condor
+3: Long put condor
+3: Short call condor
+3: Short put condor
+3: Long iron condor
+3: Short iron condor
+3: Long box
+3: Collar
+3: Bullish short seagull spread
+3: Bearish long seagull spread
+3: Bearish short seagull spread
+3: Bullish long seagull spread
+3: Price-momentum
+3: Earnings-momentum
+3: Value
+3: Low-volatility anomaly
+3: Implied volatility
+3: Multifactor portfolio
+3: Residual momentum
+3: Pairs trading
+3: Mean-reversion – single cluster
+3: Mean-reversion – multiple clusters
+3: Single moving average
+3: Two moving averages
+3: Three moving averages
+3: Support and resistance
+4: Channel
+4: Event-driven – M&A
+4: Machine learning – single-stock KNN
+4: Statistical arbitrage – optimization
+4: Market-making
+4: Alpha combos
+4: Sector momentum rotation
+4: Sector momentum rotation with MA ﬁlter
+4: Dual-momentum sector rotation
+4: Alpha rotation
+4: R-squared
+4: Mean-reversion
+4: Leveraged ETFs (LETFs)
+4: Multi-asset trend following
+4: Bullets
+4: Barbells
+4: Ladders
+4: Bond immunization
+4: Dollar-duration-neutral butterﬂy
+4: Fifty-ﬁfty butterﬂy
+4: Regression-weighted butterﬂy
+4: Maturity-weighted butterﬂy
+4: Low-risk factor
+4: Value factor
+4: Carry factor
+4: Rolling down the yield curve
+4: Yield curve spread (ﬂatteners & steepeners)
+4: CDS basis arbitrage
+4: Swap-spread arbitrage
+5: Cash-and-carry arbitrage
+5: Dispersion trading in equity indexes
+5: Dispersion trading – subset portfolio
+5: Intraday arbitrage between index ETFs
+5: Index volatility targeting with risk-free asset
+5: VIX futures basis trading
+5: Volatility carry with two ETNs
+5: Hedging short VXX with VIX futures
+5: Volatility risk premium
+5: Volatility risk premium with Gamma hedging
+5: Volatility skew – long risk reversal
+5: Volatility trading with variance swaps
+5: Moving averages with HP ﬁlter
+5: Carry trade
+5: High-minus-low carry
+5: Dollar carry trade
+5: Momentum & carry combo
+5: FX triangular arbitrage
+5: Roll yields
+5: Trading based on hedging pressure
+5: Portfolio diversiﬁcation with commodities
+5: Skewness premium
+5: Trading with pricing models
+5: Hedging risk with futures
+5: Cross-hedging
+5: Interest rate risk hedging
+5: Calendar spread
+5: Contrarian trading (mean-reversion)
+5: Contrarian trading – market activity
+5: Trend following (momentum)
+6: Carry, equity tranche – index hedging
+6: Carry, senior/mezzanine – index hedging
+6: Carry – tranche hedging
+6: Carry – CDS hedging
+6: CDOs – curve trades
+6: Mortgage-backed security (MBS) trading
+6: Convertible arbitrage
+6: Convertible option-adjusted spread
+6: Municipal bond tax arbitrage
+6: Cross-border tax arbitrage
+6: Cross-border tax arbitrage with options
+6: Inﬂation hedging – inﬂation swaps
+6: TIPS-Treasury arbitrage
+6: Weather risk – demand hedging
+6: Energy – spark spread
+6: Buying and holding distressed debt
+6: Active distressed investing
+6: Planning a reorganization
+6: Buying outstanding debt
+6: Loan-to-own
+6: Distress risk puzzle
+6: Distress risk puzzle – risk management
+6: Mixed-asset diversiﬁcation with real estate
+6: Intra-asset diversiﬁcation within real estate
+6: Property type diversiﬁcation
+6: Economic diversiﬁcation
+6: Property type and geographic diversiﬁcation
+6: Real estate momentum – regional approach
+6: Inﬂation hedging with real estate
+6: Fix-and-ﬂip
+7: Money laundering – the dark side of cash
+7: Liquidity management
+7: Repurchase agreement (REPO)
+7: Pawnbroking
+7: Loan sharking
+7: Artiﬁcial neural network (ANN)
+7: Sentiment analysis – na¨ ıve Bayes Bernoulli
+7: Fundamental macro momentum
+7: Global macro inﬂation hedge
+7: Global ﬁxed-income strategy
+7: Trading on economic announcements
+20: the put option hedges the risk of the stock
+20: the call option hedges the risk of the
+208: The Practitioner’s Guide to
+243: Evidence from Australia
+282: a directional strategy where the trader proﬁts if the un-
+285: buying stock and writing (selling) a call option against
+286: a strategy that proﬁts from buying and selling an asset
+293: a trading strategy which achieves null Delta via, e
+293: a strategy that proﬁts based on the underlying secu-
+294: a strategy that relies on the fund manager’s skills
+294: strategies based on acquiring debt of a distressed
+296: a strategy (e
+301: a trading strategy based on fundamental
+302: see hedge
+304: a trading strategy that generates income, usually via some
+307: a trading strategy that starts with a null position, buys
+308: an allocation (betting) strategy based on maximizing the ex-
+309: ﬁnancing a distressed company via secured loans with
+311: a trading strategy based on a mean-reversion eﬀect
+312: a trading strategy based on momentum
+313: a trading strategy based on combining exposures to
+314: a trading strategy based on a systematic ap-
+316: a trading strategy based on the passive invest-
+318: a momentum strategy where the momentum in-
+321: a strategy that aims to exploit diﬀerences in the
+325: shorting stock and writing (selling) a put option against
+326: a trading strategy that aims to capitalize on an expected
+326: a trading strategy that derives a trading signal for
+329: see trading strategy
+330: a technical analysis strategy based on
+332: a set of instructions to achieve certain asset holdings by
+334: buying high value (high B/P ratio) stocks and selling low
+335: a trading strategy consisting of shorting VXX and
+335: a trading strategy that aims to maintain a
+336: a bond strategy that makes a bet on the yield
+336: a dollar-neutral strategy

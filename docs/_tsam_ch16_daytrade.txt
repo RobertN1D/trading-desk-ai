@@ -1,0 +1,857 @@
+Day Trading 751
+225 contract, which has a pit session from 7:00 A.M. to 3:00 P.M. Chicago time. While that
+allows it to trade alongside other currency contracts, the time change from Chicago to 
+Tokyo means that the Japanese are asleep. Then any price changes in the USDJPY refl ect 
+how we see the Japanese reacting to our economic news, not how the Japanese actually 
+respond. 
+Table 16.2 compares the Nikkei 225 traded on the CME in Chicago with the same con-
+tract traded on SIMEX in Singapore. During the 1990s, the overnight gap on the CME con-
+tract was 
+larger than the daily trading range, indicating that prices jumped on the open 
+to adjust to trading during the previous Japanese business day. More recently, the CME 
+has included the night hours in their data, causing the two markets to appear the same. 
+However, to take advantage of trading during the Japanese business day from Chicago,
+you would need to trade from 6:30 P.M. to 1:30 A.M. because the time change is 11 hours.
+The S&P , also shown in Table 16.2, compares the pit session for the large contract
+to the popular emini contract. In this case the big S&P contract has kept the same hours 
+since 1983 while the emini contract trades from 6 P.M. until the next day at 4:15 P.M., New 
+York time. The gap represents the price move during the 1 hour, 45 minutes  when the 
+market is closed.
+Table 16.3 gives a broader view of overnight gaps. Overall, it shows that gaps are 
+getting smaller. During this period, most of the markets show signifi  cant increases in the 
+TABLE 16.2  Overnight Gaps as a Percentage of the Daily 
+Trading Range for Nikkei (CME and SIMEX) and 
+S&P (pit session and Globex emini)
+Nikkei S&P
+Year CME SIMEX Pit eMini
+1994 98.0 36.3 20.1 1 9.9
+1995 144. 2 26.6 21.7 14.4
+1996 123.9 25.1 24.7 4.3
+19971 29.5 26.0 23.4 3.9
+1998 109.6 27.6 27.1 2.7
+1999 101.4 28.8 25.9 3.0
+2000 86.6 36.1 24.9 4.1
+2001 84.7 33.9 27.3 5.4
+2002 81.5 35.9 27.6 3.9
+2003 84.2 39.4 25.8 4.4
+2004 57.0 42.9 25.6 3.2
+2005 47.9 10.7 21.0 3.4
+2006 33.6 4.4 23.2 2.8
+2007 21.9 13.8 31.4 2.6
+2008 21.9 7.9 33.2 3.6
+2009 29.6 9.1 37.2 3.4
+2010 13.5 1 0.7 36.9 4.1
+2011 8.2 9.0 40.5 2.7
+c16.indd   751c16.indd   751 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+TABLE 16.3  Gap Openings as a Percentage of the Trading Range for Selected Futures and Stocks, 1994–2011
+Futures Markets Stock Markets
+Index Rates Currency Energy Ags
+Year SP NQ CAC Notes Sh Stlg EUR JPY Brent Cattle Sugar BAC GOOG GE ABX
+1994 19.9 32.5 8.5 24.7 9.4 9.5 21.5 22.4 22.0 24.2 23.0 23.9
+1995 14.4 31.5 7.3 25.7 9.5 7.6 22.2 1 9.6 22.8 19.8 19.3 25.5
+1996 4.3 27.5 33.2 7.2 22.9 9.4 8.5 22.2 21.8 22.0 25.5 21.9 26.8
+1997 3.9 24.5 43.5 9.1 23.7 8.4 8.7 24.1 19.0 20.4 25.7 26.3 30.8
+1998 2.7 17.8 19.8 6.8 23.8 8.1 8.1 26.9 17.8 27.7 25.6 26.2 32.5
+1999 3.0 6.1 26.6 4.6 21.5 13.1 8.6 25.4 21.4 24.7 26.3 22.2 31.5
+2000 4.1 3.8 24.1 7. 1 20.3 7.2 7.2 23.6 18.2 26.8 20.6 23.4 2 6.2
+2001 5.4 5.6 26.3 11.7 24.2 9.5 10.1 20.4 22.2 23.1 24.7 23.7 24.2
+2002 3.9 5.4 2 5.6 12.9 24.7 1 0.4 1 0.3 27.4 23.5 23.6 23.9 30.1 27.4
+2003 4.4 5.4 2 3.6 13.1 22.2 11.4 11. 6 20.0 33.6 27.2 22.2 27.8 24.5
+2004 3.2 4. 6 28.6 9.5 18.6 9.4 8.7 1 6.6 26.1 25.6 25.6 1.7 2 6.4 31.8
+2005 3.4 4.5 29.8 9.4 17.2 8.5 9.8 15.5 26.7 27.8 24.1 1. 9 24.9 30.4
+2006 2.8 3.2 2 6.6 6.8 17.2 9.1 1 0.4 12.1 21.7 35.2 24. 8 2.7 2 3.3 29.8
+20072 . 6 3.0 32.0 12.4 1 9.3 9.6 12.6 10.4 1 3.1 37.6 26.8 3.1 24. 9 31.5
+2008 3.6 4.2 31.1 1 3.8 19.4 14.2 1 6.8 11.3 14.7 14.7 31.5 5.7 32.2 30.8
+2009 3.4 3.8 22.0 10.3 16.3 10.7 8.8 11.7 14. 3 11.2 37.0 2.8 35.2 35.4
+2010 4.1 4.4 24.6 10.3 18.0 11.3 10.3 10.2 12.1 1 0.2 2 9.4 3.5 30.6 34.2
+2011 2.7 3.4 22.4 9.6 17.7 7. 0 10.3 8.5 12.8 7.8 32.1 3.3 38.0 32.4
+Price SP NQ CAC Notes Sh Stlg EUR JPY Brent Cattle Sugar BAC GOOG GE ABX
+First  846 1562 2222 47.1 8 86.83 1.366 1.514 29.941 4 3.30 12.47 12.74 17 9.93 8.11 23.42
+2011 1303.1 2 317 3935 119.06 98.743 1.386 1.213 109.36 114.22 28.10 12.82 563.83 19.674 8.65
+752
+c16.indd   752c16.indd   752 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Day Trading 753
+underlying price (given at the bottom of the table). Higher prices mean greater volatility,
+which would be seen in the trading range, but not as much of an increase in the overnight 
+gap. Markets where the gap has clearly declined are the S&P , NASDAQ, Brent, Cattle, and 
+sugar. The Europeans, the CAC and Short Sterling, have maintained at relatively the same 
+level, as have the currencies. The stock market shows remarkable consistency.
+What does it mean? The idea of a gap opening as a signi fi cant trading signal seems
+less likely in today’s futures markets. Because stock market earnings as well as company 
+press releases occur after market hours, the reaction is seen on the next open, and gaps 
+may still be a goo d trading signal. This does not e liminate the opportunities cause d by 
+price shocks, which may occur during the trading day following an economic report. It 
+does mean that there are few shocks that occur when the market is not trading.
+TRADING USING PRICE PATTERNS
+A trade that lasts from 1 to 3 days can be improved if short-term patterns or cycles can be 
+found, such as those in Figure 16.1. For example, in a trending market there are outstand-
+ing weekly and weekend patterns. It is common to fi nd that Monday’s move is a continua-
+tion of that trend. By Tuesday (or sometimes Wednesday), the strength of new buyers or 
+sellers has faded, and the market reverses due to lack of activity and some profi t taking.
+It often stays in this state through Wednesday or early Thursday when it again resumes
+the trend. Friday afternoon may see a minor reversal of trend as some traders take profi ts 
+and reduce risk for the weekend. In a si deways market, the Friday and Monday direc-
+tions differ from the direction during the prior week and often differ from each other.
+Variations on Support and Resistance
+Support and resistance levels are most important to the short-term trader. If prices start 
+to move up, slow down, and fi nally reverse, it is natural to consider the highest price as a 
+resistance point. Prices are thought to have been stretched to their extreme at that level. 
+Any subsequent attempt to approach the previous high price will be met with profes-
+sional selling in anticipation of prices stopping again at the same point or slightly lower.
+In addition, it is common for the traders to place orders above the previous hi gh prices 
+and enter new long positions or c loseout shorts in t he event o f an upwar ds breakout 
+through resistance.
+This method, very popular among fl oor traders and active speculators, tends to cre -
+ate and then reinforce the support and resistance price levels until they defi ne a c lear
+trading range. Within a 1- to 3-day period, these ranges can be narrow and yet effectively 
+contain price movement. During the life of the tradin g range, it will continue to narrow 
+as the levels become clear to more traders and the anticipation of a reversal at those lev-
+els becomes imminent. This is similar to an ascending or descending triangle, where the 
+price pattern continues to narrow; only in this case the time frame is much shorter than 
+that of traditional charting.
+c16.indd   753c16.indd   753 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+754 TRADING SYSTEMS AND METHODS
+There are many combinations of the day ’s open, high, and low, along with yester -
+day’s high, low, and close, that can be used to create a trading strategy. A good summary 
+was shown in Figure 16.1. We can also create a strategy that uses the idea of support o r 
+resistance near the middle of the trading day, where volume and volatility often drop to
+low points for the day and prices have a good chance of reversing direction. If they con-
+tinue to make new lows or new highs after midday, then we expect prices to continue in
+that direction for the rest of the day. The rules for this strategy, which we will call TSM 
+Midday Support and Resistanc e (available on the Companion Website), using 15 or 30 
+minute bars, are:
+ 1. Defi  ne “afternoon” beginning at 12:00P.M. local time.
+ 2. Record the high and low from the open until 12:00 P.M.
+ 3. Record the highest close and lowest close from the open until 12:00 P.M.
+ 4. If we are in the afternoon, then
+a. If there is no position or we are short, and the closing price of the bar is in the 
+lower 
+25% of the morning high-low range, then cover shorts and go long.
+b. If there is no position or we are long, and the closing price of the bar is in the high-
+est 25% of the morning high-low range, then exit longs and go short.
+c. If we are long and prices break below the low of the morning range, then exit 
+longs and go short.
+d. If we are s hort and prices ma ke a new high above the morning range, t hen exit 
+shorts and go long.
+This strategy takes advantage of both support and resistance as well as an intraday 
+breakout, limited to the afternoons. Trades can be held into the next day, which can 
+greatly increase the profi  ts per trade. Figure 1 6.2 shows trading signals generated fo r 
+the S&P futures during April and May 2011. Trades marked as MDlong and MDshort are
+breakouts during the afternoon, and trades marked MDsup and MDres are reversals
+based on failing to break support and resistance levels. In its basic form, using 12:00 P.M.
+as midday and a 25% trigger zone for support and resistance decisions, this strategy 
+showed gains of $268 per trade (1 contract each, no costs ) on 8,404 trades from Janu-
+ary 2000 throu gh mid-May 2011. There was no attempt to improve results by chan ging 
+either the midday time or tri gger zone, nor were any other rules tried other than those 
+shown a bove. The purpose was to s how that t here are certain principles un derstood 
+by traders that can be turned into a profi  table strate gy. Having said that, the S&P is a 
+likely choice to be successful because it has more noise and volatilit y than other mar-
+kets, contributin g to its ability to reverse at a support or resistance level. Other more 
+trending markets may do better without the midday reversal rule but with the afternoon 
+breakout. Similarly, the opening range breakout capitalizes on a more popular approach 
+and is discussed later in this chapter. Adding a trend fi  lter would also improve results of 
+interest rate and FX markets.
+c16.indd   754c16.indd   754 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Day Trading 755
+The Taylor Trading Technique
+In 1950, George Douglass Taylor published his book method of day trading which he had
+been using for many years in both the stock and grain markets.2 While this preceded
+the availability of a computer , the method was fully systematic an d clearly written in
+his book. The system is intrinsically cyclic, anticipatin g 3-day movements in the grains. 
+These 3 days can vary in pattern when they are within an uptrend or downtrend. Taylor’s 
+explanation of his method is thorough and includes many valuable thoughts for traders 
+interested in workin g with the market full time. The summary and analysis presented 
+here cannot replace a reading of the original material. It should also be interesting that 
+a 3-day cycle continues to be a successful pattern for short-term tradin g and that this 
+method, and variations, have had a resurgence of popularity in recent years.
+Taylor developed his approach to trading through a belief that there is a basic rhythm 
+in the market. The dominant pattern is seen to be a 3-day repetition with occasional , al-
+though regular, intervals of 4- to 5-day patterns. Taylor’s cycles are based on continuous 
+trading days without regard to weekends and holidays. The 3-day cycle varies slightly if 
+prices are in an uptrend or downtrend. The uptrend is defi ned as having higher tops and
+bottoms over some selected time period such as a week, month, or season. A downtrend
+is the reverse. During an uptrend the following sequence can be expected:
+ 1 . A buying day objective,A  where prices stop declinin g and a purchase can be made 
+before a rally begins.
+FIGURE 16.2 Sample of S&P trades using the TSM Midday Support and Resistance strategy, 
+April and May 2011.
+2 The Taylor Trading Technique, by George Douglass Taylor (1950), has been reprinted by Traders 
+Press, P .O. Box 6206, Greenville, SC, 29606 in 1994.
+c16.indd   755c16.indd   755 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+756 TRADING SYSTEMS AND METHODS
+ 2. A selling day objective,A  at which the long position is closed out.
+ 3. A short sale day objective,A  where prices meet resistance and can be sold prior to a 
+reversal.
+Following the third day, after a short position is entered, the cycle begins again with 
+a buying day objective.a  Because an uptrend has been identifi ed, Taylor has given extra 
+latitude to the long position with part of the day between the liquidation of the long (2), 
+and entering a new short (3) reserved to allow the upwards momentum to exhaust itself. 
+Downtrends are t he opposite, expecting some a dded time for the downwards move to 
+fi nish before the rally begins.
+The actual objectives are extremely short-term support and resistance levels, usually 
+only the prior day’s high and low prices or occasionally the high and low of the 3-da y 
+cycle, which may be the same prices. On a buying day, the objective is a test or penetra-
+tion of the prior day’s low price, but only if it occurs fi  rst, before a test of the prior highs. 
+Taylor’s method is then a short-term mean-reverting technique, which looks for prices 
+to reverse 
+direction continuously. His belief was t hat speculation caused these erratic,
+sometimes large, cyclic variations above and below the long-term trend.
+Taylor placed great emphasis on the order of occurrence of the high and low on each 
+day. In order to buy, the low must occur fi rst. If this is a buying day in an uptrend, a long posi-
+tion is entered after any lower opening, whether or not the prior low is reached. Taylor rea-
+soned that because an uptrend is generally stronger toward the close, the fi rst opportunity 
+must 
+be taken on a buying day. However, if a high occurs fi rst and prices then decline, near-
+ing the lows toward the end of the trading day, no long position is entered. This pattern indi-
+cates a lower open the following day that will provide a better opportunity to buy. During a 
+downtrend, the violations of the lows, or penetrations toward the close, are more common. 
+By waiting until the next day to purchase, the 3-day cycle is shifted to favor the short sale.
+Consider the same problem with regard to closing out a long and entering a new 
+short during an uptrend. If on the same day that the long was entered prices rallied sharp-
+ly, touching or penetrating prior highs, a higher opening would be expected the next day, 
+at which time the long position would be closed out. Because of the uptrend, a small
+setback and another test of the hi
+ghs might be expected. It would then require another 
+day to ensure that the strength was exhausted. If the high of the selling da y was tested 
+on the open of the short sale day, a new short would be entered immediately. If the short
+sale day opened lower and fi nished higher, no position would be taken.
+Shorter reactions to price moves are expected when a lon g position is entered on
+a buy day, or on the next open, during a downtrend. If prices rally sharply on the same 
+day, the position is closed out at a profi t. This is important to remember because trading 
+against the trend does not offer the latitude of waiting for the best moment; time is work-
+ing against the position.
+Reading Taylor’s Book
+Taylor called this techni que his book metho d because he recorded all the information 
+necessary for trading in a small 3″ × 5″ spiral notebook that he carried. The organization
+c16.indd   756c16.indd   756 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Day Trading 757
+of the book is shown in Table 1 6.4, an example that uses the November 1 975 soybean 
+contract. Of course in Taylor’s book, there would be only one month per page due to the 
+limitations of the page size. The fi  rst 5 columns contain the date and day (together), fol-
+lowed by the open, high, low, and closing prices. The fi rst 10 days are used to determine 
+where the cycle begins. Scanning the daily lows, circle the lowest of the fi rst 10 days, in 
+this case March 1 9. Then work backwards and forwards, circling every third low price. 
+These are buying days. The sequences of 2 in-between days are circled in th e High col-
+umn and indicate the selling day and the short sale day, respectively. This example is 
+especially simple because it assumes a consistent uptren d and shows no variation from 
+the 3-day cycle.
+TABLE 16.4 Taylor’s Book, November 1975 Soybeans
+1975 Open High Low Clos e D R BH BU Net
+March
+M 10 540 x542 535 540½
+T 11 435 560¼ x535 560¼  7 18¾ 0
+W 12 560 x572 552 571½ 37
+H 13 568 x577 559 560½
+F 14 553 559 ✓ 549 549½ 28 0 10 +2¾
+M 17 548 ✓ 560 548 548 11
+T 18 555 x558 538 538½
+W 19 530 546 x529 545¼ 29 0 9
+H 20 543 ✓ 555 540 547½ 26
+F 21 547 ½ ✓ 567½ 547½ 567½ −1½
+M 24 573 581 ✓ 561 573 6½ 13½ 0
+T 25 573 x575 564 574 14
+W 26 577 ✓ 594 574 594
+H 275 875 90 ✓ 579 585 15 0 0 +31½
+M 31 592 ✓ 603½ 589 595½ 24½
+April
+T 1 599 x599 5845 91½
+W  2 589 591½ ✓ 575 575¾ 24 0 9
+H  3 570 ✓ 573 5655 66¾ 0
+F  4 570 ✓ 578 567 576¾ −12
+M  7 577 577 ✓ 562 565¾ 16 0 5
+T  8 566 ✓ 579½ 563 568¼ 17½
+W  9 565 ✓ 574 561½ 573½
+H 10 571 575 ✓ 556 561¾ 18 1 5½
+F 11 560 x564½ 558 563½ 8½ −9
+M 14 561x 568 555½ 561½
+T 15 565 569½ ✓ 560½ 563½ 7½ 1½ 0
+W 16 562 x566 553 559¼ 5½
+H 17 560 ✓ 565 558 563½
+F 18 563 563 ✓ 557 559 8 0 1 −1
+c16.indd   757c16.indd   757 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+758 TRADING SYSTEMS AND METHODS
+To judge the opportunities for buying and selling, the next columns, marked D and 
+R, indicate the number of points in the decline from the short sale to the buying day and
+the number of points in the rally from the buying day to the selling day. In both columns,
+the differences are taken using the highs and lows only. These values represent the maxi-
+mum number of points t hat could have been made in t hose trades, provided the highs 
+and lows occurred in the proper order. An ✕  or a ✓ in t he circle next to the high or low 
+means that the opportunity to buy or sell occurred fi  rst (if an ✕) or last (if a ✓ ). In the 
+case of the fi rst, the trade would have been entered that day and in the other case, Taylor 
+would have waited.
+The next two co lumns, BH  andH  BU, show the risk and opportunity of that day’s 
+prices to the buying objective. BH means aH  buying day higha  and is entered with the num-
+ber of points that the day traded above the prior day’s high (the short sale day), and BU
+shows the opportunity to buy under, by recording the number of points by which the day 
+sold under the low of the prior day—t he area to buy if the low occurred fi rst. If neither 
+situation occurred, zeros were entered.
+A wide column on the right was used to indicate the net weekly change in direction 
+by taking the difference between the prior Friday’s closing price and the current Friday’s 
+price. This should be used to compare with the trading performance.
+By observing columns D and R in Table 1 6.4, it can be seen that there was ample
+opportunity for profi ts on both the long positions and short sales, with only one case of 
+a zero entry on April 3. The trades that would have been entered or liquidated can be ap-
+proximated using the BH andH  BU columns and theU ✕  and ✓  notations. For consistency, 
+it might be assumed that the ✓  indicates that a position was ta ken on the next open. In
+either case, the results would have been good.
+Taylor’s daily method requires care in monitoring the market, which only a full-
+time trader can do. The order of the highs and lows must be watched as well as wheth-
+er the new low is going to penetrate or fail to penetrate t he prior lows. In addition, it 
+would be helpful to combine this method with a good trend-identifi  cation technique 
+as well as o bserve seasona l patterns to improve t he choice o f the overri ding mar ket 
+direction.
+Taylor’s 3-Day Trading Method
+For those who cannot watch the market constantly, Taylor offers a rigid 3-Day Trading 
+Method, which is a modifi  cation of his more com prehensive book method . The c ycles 
+remain the same, but the buying and selling objectives are entere d into t he market in 
+advance. This method is expected to work on balance, as are other well-defi ned systems.
+What is primarily lost by this approach is the order of occurrence of the highs and lows; 
+otherwise, the concept of the system remains intact.
+It is interesting that this technique profi ts from penetration of support and resistance 
+levels by assuming there will be no follow-throu gh when the ri ght patterns occur. Most
+other methods take the approach that trading in the direction of the breakout is the safer 
+alternative. It is one of the few examples of such an approach and could only succeed in 
+the short term, where noise, rather than fundamentals, dominate price behavior.
+c16.indd   758c16.indd   758 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Day Trading 759
+INTRADAY BREAKOUT SYSTEMS
+The 1990s were the crowning years for intraday breakout systems. With the advances in 
+computer speed, user-friendly software, and the availability of electronic data feeds at a 
+reasonable cost, the very popular N-day breakout metho dr  became the equally popular 
+N-bar breakout method. Entry and exit signals could occur during the trading session
+based on new highs and lows of the previous 10 bars, rather than a new daily high or low.
+Traders also discovered that the risk could be shockingly large if there were reversals 
+during the day caused by wide price swings—new highs, followed by new lows, followed 
+by new highs again. Trades were held overnight, and the
+ N-bar calculations continued NN
+across days.
+Even though the strategies discussed earlier in this chapter include intraday break-
+outs, they are not pure breakout systems. In the followin g section the basic openin g 
+range breakout will be explained, followed by variations and examples.
+Opening Range Breakout
+The Opening Range Breakout,3 by far the most popular of the intraday breakout meth-
+ods, gives the underlying entry and exit signals based on how far prices move from the 
+opening price of the day. The trader is then buying when prices move up from the open 
+by, for example, 8 32∕8 3  in bonds, or 25 basis points in cattle. If prices then declined to 8 ticks
+below the open, the long position would be reversed to a short. This approach uses the 
+opening price as the pivot point for the day, claiming that price direction, relative to that
+point is important. All trades are exited on the close of the day.
+It is a lso reasonable to use t he close of the previous day as t he pivot point. Most 
+traders watch today’s prices to see if they are higher or lower than the prior close, which 
+connects today’s price patterns to the previous day. In its basic form, the Opening Range
+Breakout treats one day as independent of all previous price movements. This seems un-
+necessarily restrictive. Toby Crabel, in his extensive study of intraday patterns, has found
+that combinations of inside days, low volatility, bull and bear hooks, and other patterns
+that precede the current day, all contribute to a selection process that improves trading. 
+Table 16.5 shows Crabel ’s comparison of an opening range breakout with and without 
+using a prece ding inside day.4 The improvement is si gnifi cant. However, this was done
+in 1990.
+Updating Crabel’s Opening Range Breakout
+It is not possible to implement the Opening Range Breakout exactly as Crabel’s program
+works, but we can look at the most important features, the breakout size, the inside day,
+3 See Toby Crabel, Day Trading with Short Term Price Patterns and Openin g Range Breakout 
+(Greenville, SC: Traders Press, 1990).
+4 Toby Crabel, “Opening Range Breakout, Part 4,” Technical Analysis of Stocks & Commodities 
+(February 1989).
+c16.indd   759c16.indd   759 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+760 TRADING SYSTEMS AND METHODS
+and holding the trade overnight. A program that does that is available on the Companion 
+Website as T SM Opening Range Breakou t. In addition, the program a llows the fi xed-
+point breakout to be replaced by one that is based on recent market volatility, adding an 
+adaptive feature to the strategy.
+Using different intraday bars and data periods, all ending February 2011, four futures 
+markets were tested, crude oil, gold, 30-year bonds, and the large S&P . Because it is not 
+clear what the size of the breakout should be, although it is unlikely to be the size used in 
+1990, each market was tested over a range of fi  xed-point breakouts. While this optimiza-
+tion tends towards overfi tting the data, a result that improves all or most of the previous
+results, and shows profi ts over a broad range o f tests, can be consider robust. This is
+discussed fully in Chapter 21,
+Using crude oil as an example, the test used 5-minute bars from March 2009 through 
+February 2011, with breakouts varying from $0.05 to $1.00/bbl. Remembering that crude 
+has been trading near $100/bbl with high volatility during this period, results are still excel-
+lent after a lapse of 20 years. In the leftmost panel, the basic rules areno overnight position 
+and all days (no inside day restriction), and all breakout sizes showed profi ts (without
+costs). When the breakout point size is small the profi  ts per contract (Prof/Tr(( ) is too small,rr
+but as the breakout size increases, the profi  ts per contract approach $100. (See Table 16.6.)
+In the middle panel, holding the trade overnight increases the profi  ts per contract in 
+some cases, especially with small breakout criteria, but overall shows a lower profi t fac-
+tor (ProfFact(( ), a measure of reward to risk. The last panel is the most interestin g. Hold-
+ing trades overnight and trading only after an inside day, the number of trades are greatly 
+TABLE 16.5 Opening Range Breakout, % Profi table Trades
+Market Breakout Any Day (%) Inside Day (%)
+Bonds Open +16 ticks 60 76
+Open +8 ticks 55 74
+Open –8 ticks 56 62
+Open –16 ticks 56 66
+S&P 500 Open +160 points 68 61
+Open +80 points 55 57
+Open –80 points 49 48
+Open –160 points 49 45
+Soybeans Open +10 cents 60 70
+Open +5 cents 56 67
+Open –5 cents 58 69
+Open –10 cents 63 76
+Cattle Open +50 points 65 55
+Open +25 points 58 55
+Open –25 points 58 60
+Open –50 points 63 73
+Source: Toby Crabel.:
+c16.indd   760c16.indd   760 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+TABLE 16.6 Crude Oil, 5-Minute Data, Opening Range Breakout Tests (no costs)
+Each panel shows the Net PL, number of trades, percentage of profi  table trades, win/loss ratio, profi  t per trade (contract), and profi  t factor (gross
+profi  ts divided by gross losses).
+Crude 
+5m No Overnight, No Inside Day Overnight, No Inside Day Overnight, Inside Day
+Breakout Net PL Trades
+Prof 
+Tr W/L
+Prof/
+Tr ProfFac t Net PL Trades
+Prof 
+Tr W/L
+Prof/
+Tr ProfFact N et PL Trades
+Prof 
+Tr W/L Prof /Tr ProfFact
+1.00 18060 221 4 6.15 1.66 81.72 1.4 8 14720 222 41.44 1. 53 66.311 . 08 23320 25 44.00 1.95 932.80 1.53
+0.95 22290 2344 9.571 . 59 95.26 1.59 13750 238 41.18 1.52 57.77 1.071 9690 27 4 0.74 2. 08 729.26 1.43
+0.90 19720 253 49.01 1.4 6 77.94 1.4 3 22740 250 43.60 1.45 90.96 1.12 22 040 27 4 0.74 2. 04 816.30 1.49
+0.85 24090 262 51.15 1.39 91.95 1.521 5830 266 43.23 1.42 59.511 . 08 20990 29 41.38 2.027 2 3.79 1.43
+0.80 21930 284 51.41 1.31 77. 22 1.40 30140 280 43.93 1.47 1 07.64 1.1 6 32160 29 48.28 1.82 1108.971 . 82
+0.75 20010 3045 0.66 1.26 65.82 1.32 38510 296 43.58 1.53 130.10 1.20 31960 314 8.39 1.911 030.97 1.7 9
+0.70 24890 323 52.63 1.17 77. 06 1.36 33100 320 42.811 . 541 03.44 1.1 6 39680 31 51.611 . 941 2 80.00 2.06
+0.65 25680 346 54.62 1.09 74.22 1.34 36230 340 40.88 1.68 106.56 1.17 41 080 33 48.48 2.211 244.85 2.08
+0.60 19890 382 52.88 1.07 52.07 1.22 19480 382 39.01 1.69 50.99 1.08 47160 43 46.51 2.58 1096.74 2.2 4
+0.55 16950 423 50.35 1.13 40.07 1.1 6 14630 426 38.26 1.71 34.341 . 06 47340 47 42.55 2.95 1007.23 2.19
+0.50 12430 468 48.50 1.142 6.56 1.10 14580 470 36.38 1.83 31.021 . 06 29060 55 36.36 2.71 528.36 1.55
+0.45 13080 511 4 8.34 1.14 2 5.60 1.10 19890 512 34.96 1.99 38.85 1.07 39380 59 37.29 3.08 667.46 1.83
+0.40 2310 5874 5.66 1.19 3.941 . 01– 1 3060 602 33.22 1. 93 –21.69 0.96 47480 61 37.70 3.40 778.36 2.06
+0.35 6280 656 44.36 1.26 9.571 . 04 5210 662 32.63 2.09 7.871 . 02 51000 63 39.68 3.26 809.52 2.1 5
+0.30 12390 7624 3.44 1. 36 16.26 1.06 1850 752 30.85 2.25 2.46 1.01 55720 73 35.624 . 047 63.29 2.24
+0.25 14590 878 41.80 1.47 1 6.621 . 072 1 390 8522 8.872 . 62 25.11 1. 07 61740 73 38.36 4.01 845.75 2.49
+0.20 15810 1061 37.61 1.75 14.90 1.07 27450 1044 25.38 3.17 26.29 1.08 62160 89 32.58 4.96 698.43 2.4 0
+0.15 25030 1355 32.77 2.23 18.47 1.10 28210 1326 21.87 3.84 21.27 1.08 65820 107 28.04 6.41 615.1 4 2.50
+0.10 18160 1872 25.21 3.13 9.70 1.06 23130 1842 17.37 5.03 12.56 1.06 57160 149 22.15 7.44 383.62 2.12
+0.05 14800 2945 16.98 5.10 5.03 1.05 7970 2928 11.17 8.10 2.72 1.02 51060 235 14.47 11.31 217.28 1.9 1
+761
+c16.indd   761c16.indd   761 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+762 TRADING SYSTEMS AND METHODS
+reduced but both the profi  ts per contract and the profi  t factor soar. Then an inside day 
+is clearly a strong selection requirement, but only 10% of the days satisfy this condition, 
+w
+hich is small.
+Consider the three other markets that were tested, gold, Treasury bonds, and the 
+S&P . Table 16.7 shows only the profi  ts per contract. For gold and bonds, holding the 
+position overnig
+ht increased the size of the returns at about the same number of trades. 
+However, the profi ts are sti ll too small. When the inside day condition is added, profi ts 
+increase signifi  cantly in all markets along with a general reduction in trades to about 10% 
+of the original number.
+If you consider that intraday trading may give at least one new signal each day, any 
+method that helps select the better trades is we lcome. The intraday trading profi le of 
+many small profi ts and losses allows you to be more se lective without fear of missing
+the one big trade of the year, which is a pro blem typical of a long-term trend-following 
+system. If you had 250 trades per year, 2,500 in 10 years for each market, you could ran-
+domly skip 50% of the trades, or stand aside at any time, and not be concerned about lost 
+opportunity. If reduced volatility is the key to selection, there are other possibilities that
+mig
+ht not restrict the number of trades as severely.
+Raschke Trades Crabel
+Linda Raschke, one of the stars of intraday trading, working with Laurence Connors, 
+takes her own approach to Crabel’s range contraction.5 Raschke isolates the inside day 
+concept, focusing on a 4-day interval, NR 4, where the 4th day has a smaller high-low
+range than the preceding 3 days. It does not have to be an inside day. The trading rules 
+are t
+hen:
+ 1. On the day following the NR4 day, place a buy stop 1 tick above the high of the NR4
+day and a sell stop 
+1 tick below the low of the NR4 day.
+ 2. If a new signa l occurs— for example, a buy—an d prices reverse on t he same day, 
+moving through the level of the sell stop, close out the long and sell short.
+ 3. Use a trailing stop to avoid giving back profi ts.
+ 4. If not profi table in 2 days, then exit the trade on the close of the second day.
+This method can be tested usin g TSM Raschke Opening Range Breakout, available 
+on the Companion Website. The only missin g feature is the trailin g stop, which was not 
+defi ned.
+Adding Volatility
+There are two ways that trade selection could be improved: by making the breakout entry 
+criterion more fl exible and by fi ltering the trades when the shorter-term volatility is less
+5 Laurence A. Connors and Linda Bradford Raschke , Street Smarts: High Probability Short-Term
+Trading Strategies (Malibu, CA: M. Gordon Publishing Group, 1995).
+c16.indd   762c16.indd   762 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+TABLE 16.7 Profi ts per Contract for Gold, U.S. 30-Year Bonds, and S&P for Three Conditions
+Gold U.S. 30-Year Bonds S&P 500
+Breakout
+No
+Options Overnight
+O/N +
+Inside Breakout
+No
+Options Overnight
+O/N +
+Inside Breakout
+No
+Options Overnight
+O/N +
+Inside
+3.00 4.68 2.82 117.48 1.00 −18.29 35.89 192.11 1 0.0 −21.14 −40.58 −22.22
+2.80 3.55 9.00 134.64 0.95 −7.33 37.75 126.02 9.5 −21.14 −40.58 −22.22
+2.60 8.87 16.40 65.80 0.90 −6.53 38.76 308.65 9.0 −23.06 −28.62 12.2 9
+2.40 9.74 18.48 92.00 0.85 −13.55 38.02 560.17 8.5 −23.06 −28.62 12.2 9
+2.20 12.09 14.15 40.53 0.80 −1.42 38.54 45 0.55 8.0 −20.25 −29.64 −58.33
+2.00 5.84 11.05 46.19 0.75 −11.13 40.42 404.85 7.5 −20.25 −29.64 −58.33
+1.80 9.03 13.36 66.53 0.70 −9.05 40.68 332.66 7.0 −14.88 −9.97 142. 09
+1.60 6.55 12.92 57.06 0.65 −22.78 38.85 360.60 6.5 −14.88 −9.97 142. 09
+1.40 6.11 14.81 21.62 0.60 −17.86 38.07 304.75 6.0 −15.61 −14.96 143.42
+1.20 3.10 13.86 11.38 0.55 −16.98 38.83 204.76 5.5 −15.61 −14.96 143.42
+1.00 1.69 8.48 60.65 0.50 −6.86 38.39 112.95 5.0 −19.13 −29.622 1 6.67
+0.80 3.78 5.04 68.07 0.45 −3.01 38.651 08.80 4.5 −19.13 −29.62 216.67
+0.60 1.14 4.7 2 58.53 0.40 −3.75 39.26 156.54 4.0 −17.53 −20.84 144.11
+0.40 1.09 2.18 25.66 0.35 −3.41 38.79 169.26 3.5 −17.53 −20.84 144.11
+0.20 −0.11 2.93 39.38 0.30 4.42 38.10 133.59 3.0 −16.61 −25.72 1 35.86
+0.25 5.89 36.44 14 6.46 2.5 −16.61 −25.72 135.86
+0.20 3.28 34.641 61.35 2.0 −21.19 −25.24 4 5.02
+0.15 1. 88 31.33 51.85 1.5 −21.19 −25.24 45. 02
+0.10 0.90 28.23 52.79 1.0 −23.01 −26.03 27.05
+0.05 −3.14 20.63 21.57 0.5 −23.01 −26.03 27.05
+763
+c16.indd   763c16.indd   763 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+764 TRADING SYSTEMS AND METHODS
+than the longer-term volatility. A breakout that uses the same fi xed value for the thresh-
+old will not work over time. The breakout value must change over time. Retesting and 
+changing it periodically rarely works. It is better to fi nd a way that automatically adapts 
+to changing price levels and underlying volatility.
+A volatility breakout can be created using the following rules:
+ 1. Find the average true range of the past n bars. This test will use 20 bars, but it is best 
+to use the number of bars in a day, a way of removing the daily cycle from the process.
+ 2. Multiply the average true range by a factor. That result is added to or subtracted from 
+the open to create the breakout thresholds. The following test uses a maximum fac-
+tor of 2.0, but that could have been as large as 4.0.
+Results are shown in Table 1 6.8, which can be compared to Table 1 6.6. There are 
+more trades in this new test, but the general shape of returns is similar. Most important,
+this method will adapt to changing market conditions. The volatility breakout feature is 
+an option in the program TSM Opening Range Breakout, available on the Companion 
+Website.
+If lower volatility is more desirable, then trades can be fi  ltered using historic volatil-
+ity, which is described as having more autocorrelation than price; that is, volatility has 
+more persistence t
+han price. To take advantage of the expansion and contraction of his-
+toric volatility and to emphasize the consistency with Crabel’s method, trades would only 
+be entered if the 6-day historic volatility is less than the 100-day historic volatility, where 
+historic volatility over the past n days is measured as
+=
+⎛
+⎝
+⎜
+⎛⎛
+⎝⎝
+⎞
+⎠
+⎟
+⎞⎞
+⎠⎠
+HV P
+PlniVV iPP
+in−PP
+Once the trade has qualifi ed, all other rules are the same. Note that this will reduce the 
+number of trades by 50%.
+Breakout Ranges Based on Time
+Instead of a breakout that occurs when prices move a fi  xed number of points away from
+the opening price, or a threshold based on volatility, a popular variation is to establish 
+an opening range based on the fi rst 60 minutes of tradin g.6 Based on the hi gh and low
+established after the fi rst hour of trading, a new high or low would signal a long or short 
+position. This is a trade-off between avoiding the erratic movements of early trading and 
+entering as early as possible into a price move. 
+Combined with the First Hour Breakout is a calculation of the day’s trading range 
+used for reversing your position or taking profi ts. The projected range high is calculated
+as the average daily range added to today’s low price after the fi  rst hour of trading; the
+6 Malcolm McNutt, “First-Hour Breakout System ,” Technical Analysis of Stocks & Commodities
+(July 1994).
+c16.indd   764c16.indd   764 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+TABLE 16.8 Crude Opening Range Breakout Using Volatility to Determine the Breakout Criteria
+Crude 
+5m No Overnight, No Inside Day Overnight, No Inside Day Overnight, Inside Day
+Breakout N et PL Trades
+Prof 
+Tr
+Prof/
+Tr ProfFact Net PL Trades
+Prof 
+Tr
+Prof/
+Tr ProfFact N et PL Trades
+Prof 
+Tr
+Prof/
+Tr ProfFact
+2 20840 486 49.6 43 1.18 41980 492 37.8 85 1.17 64020 59 37.3 1085 2.69
+1.9 19950 518 48.6 39 1.16 35000 526 37.1 67 1.14 7 3110 61 37.7 11 99 3.21
+1.8 19520 542 48.3 36 1.15 27830 552 37.0 50 1.11 55020 65 35.4 846 2.23
+1.7 1 8290 577 47.1 32 1.13 31050 580 36.2 54 1.12 53540 71 35.2 754 2.14
+1.6 23210 604 47.4 38 1.16 42680 604 35.3 71 1.1 6 56210 71 35.2 792 2.24
+1.5 23840 642 46.9 37 1.1 6 35860 636 34.4 56 1.13 57490 73 35.6 788 2.28
+1.4 1 5910 694 44.7 23 1.09 33590 678 33.0 50 1.12 59000 75 36.0 787 2.33
+1.3 13440 741 43.6 18 1.07 42350 714 32.2 59 1.15 60670 77 35.1 788 2.39
+1.2 144 50 790 42.9 18 1.08 37620 774 31.1 49 1.12 63170 77 35.1 820 2.50
+1.1 5160 866 40.6 6 1.021 7 980 848 29.0 21 1.06 61560 83 34.9 742 2.42
+1 9460 922 39.5 10 1.04 22390 906 27.6 25 1.07 61960 87 33.3 712 2.41
+0.9 18550 999 38.0 19 1.08 22910 9842 6.0 23 1.07 62970 93 32.3 677 2.4 3
+0.8 12990 1104 36.0 121 . 06 21190 1088 24.3 19 1.06 63780 99 30.3 644 2.44
+0.7 1 9830 1223 34.5 16 1.08 31790 12022 3.6 26 1.09 62520 115 26.1 544 2. 34
+0.6 17620 1406 31.9 13 1.072 6550 1384 21.7 1 9 1.07 62810 133 24.8 472 2. 32
+0.5 18960 1636 28.1 121 . 072 0730 1606 19.2 1 3 1.05 65730 137 24.1 4 80 2.44
+0.4 24 660 1895 25.1 13 1.08 29090 1862 17. 0 16 1.07 56460 171 19.9 330 2.09
+0.3 16600 2313 21.2 7 1.05 18290 2288 14.4 8 1.044 9460 207 16.4 2 39 1.87
+0.2 1 8910 2871 17.4 7 1.06 16190 2844 11. 5 6 1.04 50550 253 13.4 2 00 1.90
+0.1 6930 3747 13.6 21 . 02 –42 50 3712 8.9 –1 0.99 48680 335 10.4 14 5 1.82
+765
+c16.indd   765c16.indd   765 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+766 TRADING SYSTEMS AND METHODS
+low is that same range calculation subtracted from the high of the fi  rst hour. Both a pro-
+gram and indicator for testing this method, TSM 1st Hour Breakout are available on the 
+Companion Website. In the practical application of this method, the fi rst-hour range must
+be penetrated by at least 20 points for the S&P . If the fi  rst-hour range is nearly as large as 
+the average 10-day range, which is used for the exit target, then substitute the anticipated 
+high and low for buy and sell signals, rather than a breakout of the fi rst-hour range. Other 
+risk controls are also recommended, such as a trailing stop, a fi xed stop, and reversal if 
+prices change direction and the opposite signal is given.
+Raschke and Connors’ Version of the First-Hour Breakout
+In order to clarify the switching from abuy daya  to a sell short day, Raschke and Connors 
+created their own indicator called Momentum Pinball.7 The underlying indicator, called 
+the LBR/RSI™, is a 3-day RSI of a 1-day rate of change; therefore, the rate of change 
+(which makes price changes more sensitive) reduces the lag in the indicator. For a buya
+signal,
+ • On the previous day, the indicator must have a value less than 30.
+ • On the current day, place a buy stop above the high of the fi  rst hour’s trading range.
+ • Once fi  lled, place a sell stop at the low of the fi  rst hour’s trading range.
+ • If the trade gets stopped out, reenter if prices reverse and penetrate the original buy-
+ing threshold.
+ • If the trade is profi table at the end of the day, carry it overnight.
+ • If the next open moves in the profi  table direction, exit on the open.
+Sell signals are the opposite of buy signals, with the indicator posting a value greater 
+than 70 to set up the trade. While this is clearly an opening range breakout, the use of a 
+3-day momentum ties back to Taylor. Figure 16.3 shows an example of this method applied 
+to the emini S&P during December 2010. The top panel shows the 30-minute S&P bars, the 
+bottom panel has daily bars, and the middle is the indicator based on the daily bars.
+Testing this method on the emini S&P for 2000 through May 2011, the results showed 
+a gain of $703 per contract on 1734 trades (no costs were used). Considering the method 
+was published in 1995, that is quite good. We should expect markets that are more trend-
+in
+g than the S&P to perform better. A program, TSM Momentum Pinball, is available on
+the Companion Website to allow more testing.
+Mark Fisher’s Opening Range Breakout
+In The Logical Trader,8 Mark Fisher, an independent trader and founder of the lar gest
+clearing fi rm at the New York Mercantile Exchange, presents the most in-depth descrip-
+tion of an intraday trading method yet published. The method itself, primarily an opening 
+7 Laurence A. Connors and Linda Bradford Raschke , Street Smarts: High Probability Short-Term 
+Trading Strategies (Malibu, CA: M. Gordon Publishing Group, 1995).
+8 Mark B. Fisher, The Logical Trader (Hoboken, NJ: John Wiley & Sons, 2002).
+c16.indd   766c16.indd   766 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Day Trading 767
+range breakout, is much more complex, with many additions developed over years of 
+practical experience. And, while the techniques may be applicable to many day traders , 
+some of the trades will target very small profi ts, only possible for a fl oor trader with very 
+low costs and little slippa ge, but not practical for most screen traders. This summary 
+only addresses the introductory concepts.
+Fisher begins by defi ning the time interval to be used as the opening range. For stocks
+that interval is usually 20 minutes , and for futures somewhere between 5 and 30 min-
+utes, depending on the market. At this point, the method is essentially an openin g range 
+breakout based on time. Because these are expected to be day trades, the time needed 
+to recognize the opening range is kept short to allow the trade to capture as much of the 
+daily price move as possible. It would be best to use no more than 5-minute bars for this 
+approach. Because of the short opening range time interval, an additional requirement is 
+that signals are confi  rmed by having prices remain above the breakout lines by half the
+time of the opening range. Therefore, for a 20-minute opening range, the price must stay 
+above the high of that range for 10 minutes before you can buy.
+We will call the high and low of the opening rangeORH and H ORL, and the time need-
+ed to establish the opening range as OR. Another range based on a percent of the opening 
+range ORH –H ORL (for example, 100%) is used to draw a line above ORH and belowH ORL,
+called +A++  and −A− . Another set of lines based on a different percentage of ORH –H ORL (for 
+example, 150%) are called +C and C −C; therefore +C andC −C are above and belowC +A++  and
+−A− . Using these calculations, there are fi ve initial trading scenarios for buying (they are 
+opposite for selling):
+1. Buy when prices move above +A++  and remain above +A++  for a time equal to ½ × OR.
+2. Close out the long trade if prices fall one tick below ORL.
+FIGURE 16.3  Using the LBR/RSI™ indicator to trade a fi rst-hour breakout.
+c16.indd   767c16.indd   767 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+768 TRADING SYSTEMS AND METHODS
+3. Sell short if prices fall below −C and remain below that value forC ½ × OR.
+4. Once reversed to short, a stop-loss is placed one tick above ORH.
+5. If prices do not prove profi  table within a time interval equal to 1 × OR, then exit the
+trade.
+Figure 16.4 shows the sequence possible beginning with a buy signal. I f +A++  is pen-
+etrated fi rst, your trading bias is bullish; if prices reverse and fall through −C, then your 
+bias becomes bearish. Although the time needed to confi rm an anticipated trade is given
+as ½ × OR, and the time to confi  rm an existing trade is 1× OR, these times can be chosen 
+by each trader. In the case of confi  rming a trade, the time might be 1.5 or 2.0 × OR.
+Chosen carefully, prices will consistently fi  nd support and resistance a t ORH andH
+ORL once +A++ , −A− , +C, or −C have been penetrated. The selection ofC  OR,f  the time interval, 
+OR OR122 OR12
+BUY SELL
+13 43 56
++C
++A
+–A
+– C
+ORH
+ORL
+c/o
+FIGURE 16.4 Fisher’s buy-and-reverse scenario.
+c16.indd   768c16.indd   768 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+Day Trading 769
+is most important because the size of the opening range is the basis for the As and Cs andCC
+the confi  rmation of a trade.
+Profi t-Taking and Resets
+As with all day trading, profi t-taking plays an important role. The erratic movement of in-
+traday prices encourages profi  t-taking whenever there is an extended move; although not
+specifi cally discussed, profi  t targets can be also be set using a multiple of ORH f – ORL.
+After a long position has been closed out by reaching a profi  t target, and prices fall back 
+below +A++  for some time interval, a long can be reset when +A++  is broken again with a stop 
+placed 1 tick below ORL.
+Pivot Ranges
+In order to establish a bullish or bearish bias for the day, an additional pivot range is 
+calculated based on the previous day’s movement.
+Daily pivot price (DPP(( t) = (High(( t–1 + Lowt–1 + Closet–1)/3
+Average high-low (AHL(( t) = (High(( t–1 + Lowt–1)/2
+Daily price differential (DPD(( t) = DPPt – AHLt
+Daily pivot high = DPPt + DPDt
+Daily pivot low = DPPt – DPDt
+The daily pivot range can be used as a bullish or bearish bias. If the previous close 
+was above today’s pivot range high, then prices are considered bullish; if below the pivot 
+low then it is bearish. To confi  rm a bullish bias, today’s price movement must fi nd sup-
+port at the daily pivot low and not trade below that level. If prices break through the pivot 
+low, they are expected to make a signifi cant move lower; therefore, the pivot range acts 
+as strong support and resistance. Price movement that breaks the pivot range as well as 
+other support and resistance levels is considered more signifi cant.
+Importance of Key Ranges
+Once you have found the best time to establish the opening range, then calculated the A
+and C levels, and fi nally theC  pivot range, you have a number of ke y levels that provide 
+strong indication of support and resistance for the day. Penetration of those levels, and 
+confi rmation based on staying through those levels, are the primary buy and sell signals; 
+however, these key levels are often a point of indecision. Prices can hesitate at the mo-
+ment of penetration; it is also common to move throu
+gh those key levels and then retreat. 
+Fisher’s time confi rmation recognizes this problem. 
+Another entire set of rules has been written to fade these su pport and resistance 
+levels. That is , a downward penetration of a support leve l (−A− , −C, or pivot low ) that 
+fails is likely to be followed by a minor rally, perhaps back to the bottom of the openin g 
+range, ORL. These trades can provide frequent opportunities to enhance trading returns;
+c16.indd   769c16.indd   769 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk
+
+---PAGE---
+
+770 TRADING SYSTEMS AND METHODS
+however, profi  ts can be small on days with low volatility. Screen traders will need to as-
+sess for themselves whether their cost structure and execution abilit y allows them to 
+take advantage of these opportunities.
+Filtering the Opening Range Breakout
+Larry Williams, in his day trading seminar,9 offers improvements to t he classic opening 
+range breakout, applied to the S&P 500, using his own fi  lters to select a better set of 
+trades. He begins with a modifi  cation of his %R%%  oscillator (also the 10-day raw stochastic),
+()
+() ()
+= −IndexII Close (−% R t ((
+Highest ( Lowest (
+t
+t
+To set up a buy signal in the S&P,
+ • % R Index%%  must be below 20% and today’s close must be lower than the close 7 days x
+ago.
+ • Today’s close must be higher than the previous close or the previous two closes to 
+avoid buying into falling prices.
+ • Toda y must not be an inside day.
+When adapted to bonds, and perhaps other interest rate mar kets, Williams wants more 
+trend, therefore today’s close must be higher than the close 4 days ago.
+A second S&P method exploits a different set of patterns, capitalizing on the ten-
+dency to rally on Mondays and Tuesdays:
+ • The previous day must not be an inside day with a close greater than the low of the 
+day before (2 days ago) or the day before that (3 days ago).
+ • Today ’s close must be less than the close 6 days ago.
+For bonds, today’s close must be greater than the close 15 days ago.
+The actual buy signal comes when prices penetrate a band formed by adding 20% of 
+the previous day’s trading range to today’s opening price. Williams also believes in the
+benefi t of fi ltering trades using traditional seasonality. While they admittedly do not work 
+all the time, they make the trader aware of the potential risk and provide a helpful edge.
+Afternoon Breakouts and Midday Reversals
+Early breakouts are most popular, but breakouts after midday also indicate a new price
+direction that should continue for the rest of the da
+y. Because this cuts the potential 
+profi t by halving the time for the market to move, holding the trade overnight is essential.
+The drop in volume and volatility at midday in most markets allows for the possibil-
+ity of a reversal (if midday is also near the low or hi gh of the day ) or, if a breakout, a 
+9 James T. Holter, “Delivering the Day-Trading Experience,”Futures (August 2001).
+c16.indd   770c16.indd   770 12/7/12   5:54 PM12/7/12   5:54 PM
+Courtesy www.pdfbooksfree.pk

@@ -1,0 +1,142 @@
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+Here: ρi is the pair-wise historical correlation between the futures labeled by i and
+VXX; Cij is the N× N sample covariance matrix for the N futures (σ2
+i = Cii is the
+historical variance for the futures labeled by i); and σX is the historical volatility of
+VXX. Some wi may turn out to be negative. This is not necessarily an issue, but
+one may wish to impose the bounds wi≥ 0. Further, one may wish the strategy to
+be dollar-neutral, which would amount to imposing the constraint
+N∑
+i=1
+wi = 1 (433)
+which the optimal hedge ratios (432) generally do not satisfy. Also, instead of
+minimizing the tracking error, one may wish to minimize the variance of the entire
+portfolio. And so on. The portfolio can be rebalanced monthly or more frequently.
+7.4 Strategy: Volatility risk premium
+Empirical evidence indicates that implied volatility tends to be higher than realized
+volatility most of the time, which is known as the “volatility risk premium”. 133
+Simply put, most of the time options are priced higher than the prices one would
+expect based on realized volatility, so the idea is to sell volatility. E.g., the trader
+can sell straddles based on S&P 500 options. As a possible proxy for volatility risk
+premium, the trader can, e.g., use the diﬀerence between VIX at the beginning of
+the current month and the realized volatility (in %, as VIX is quoted in %) of S&P
+500 daily returns since the beginning of the current month. If the spread is positive,
+the trader sells the straddle. If the volatility spikes (which usually happens if the
+market sells of), the strategy will lose money. It is proﬁtable in sideways markets.134
+7.4.1 Strategy: Volatility risk premium with Gamma hedging
+The ATM straddles in the above strategy are Delta-neutral. 135 So, this is a “Vega
+play”, i.e., the trader is shorting Vega. If the underlying (S&P 500) moves, the
+short straddle is no longer Delta-neutral: if the underlying goes up (down), Delta
+becomes negative (positive). So a variation of this strategy is to use Gamma hedging
+to keep the strategy close to Delta-neutral, which is achieved by buying (selling) the
+underlying if it moves up (down). Then this becomes a “Theta play”, i.e., the
+133 For some pertinent literature, see, e.g., [Bakshi and Kapadia, 2003a], [Bollerslev, Gibson and
+Zhou, 2011], [Carr and Wu, 2009], [Carr and Wu, 2016], [Christensen and Prabhala, 1998], [Eraker,
+2009], [Ge, 2016], [Miao, Wei and Zhou 2012], [Prokopczuk and Simen, 2014], [Saretto and Goyal,
+2009], [Todorov, 2010].
+134 Also, index options are better suited for this strategy than single-stock options as index
+options typically have higher volatility risk premia (see Subsection 6.3).
+135 Some of the Greeks for options are: Θ = ∂V/∂t (Theta), ∆ = ∂V/∂S (Delta), Γ = ∂2V/∂S 2
+(Gamma), ν =∂V/∂σ (Vega). Here: V is the value of the option; t is time; S is the price of the
+underlying; σ is the implied volatility.
+83
+Electronic copy available at: https://ssrn.com/abstract=3247865
+
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+strategy now aims to capitalize on the Theta-decay of the value of the sold options.
+So, the price of this is the cost of the Gamma hedging, which reduces the P&L. As
+the underlying moves more and more away from the strike of the sold put and call
+options, the Gamma hedge becomes more and more expensive and eventually will
+exceed the collected option premia, at which point the strategy starts losing money.
+7.5 Strategy: Volatility skew – long risk reversal
+OTM put options with the underlying at S0 = K + κ tend to be priced higher than
+OTM call options with the underlying at S0 = K− κ (here K is the strike price,
+and κ > 0 is the distance from the strike). I.e., with all else being equal, the implied
+volatility for puts is higher than for calls. 136 The long risk reversal strategy (see
+Subsection 2.12), where the trader buys an OTM call option and sells an OTM put
+option, captures this skew. However, this is a directional strategy – it loses money
+if the price of the underlying drops below Kput− C, where Kput is the strike price
+of the put, and C > 0 is the premium of the put minus the premium of the call.
+7.6 Strategy: Volatility trading with variance swaps
+One issue with trading volatility using options is the need to (almost continuously)
+Delta-hedge the position to avoid directional exposure, 137 which practically can be
+both cumbersome and costly. To avoid the need for Delta-hedging, one can make
+volatility bets using variance swaps. A variance swap is a derivative contract whose
+payoﬀ P (T ) at maturity T is proportional to the diﬀerence between the realized
+variance v(T ) of the underlying and the preset variance strike K:
+P (T ) = N× (v(T )− K) (434)
+v(T ) = F
+T
+T∑
+t=1
+R2(t) (435)
+R(t) = ln
+[ S(t)
+S(t− 1)
+]
+(436)
+Here: t = 0, 1, . . . , T labels sample points (e.g., trading days); S(t) is the price of
+the underlying at time t; R(t) is the log-return from t−1 to t; F is the annualization
+factor (thus, if t labels trading days, thenF = 252); and N is the “variance notional”,
+which is preset. Note that in Eq. (435) the mean of R(t) over the period t = 1 to
+t = T is not subtracted, hence T in the denominator.138 Long (short) variance swap
+136 For some pertinent literature, see, e.g., [Bondarenko, 2014], [Chambers et al , 2014], [Corrado
+and Su, 1997], [Damghani and Kos, 2013], [DeMiguel et al , 2013], [Doran and Krieger, 2010],
+[Doran, Peterson and Tarrant, 2007], [Fengler, Herwartz and Werner, 2012], [Flint and Mar´ e,
+2017], [Jackwerth, 2000], [Kozhan, Neuberger and Schneider, 2013], [Liu and van der Heijden,
+2016], [Mixon, 2011], [Zhang and Xiang, 2008].
+137 See Subsection 7.4.1 for a Delta-hedging strategy (a.k.a. “Gamma scalping”).
+138 If the mean is subtracted, then the denominator would be T− 1 instead.
+84
+Electronic copy available at: https://ssrn.com/abstract=3247865
+
+Copyright c⃝ 2018 Zura Kakushadze and Juan Andr´ es Serur. All Rights
+Reserved.
+is a bet that the future realized volatility will be higher (lower) than the current
+implied volatility. Long (short) variance swaps can therefore be used instead of,
+e.g., long (short) straddles to go long (short) volatility. For instance, the dispersion
+strategy of Subsection 6.3 can be executed by selling a variance swap on an index and
+buying variance swaps on the index constituents (cf. selling and buying straddles).139
+8 Foreign Exchange (FX)
+8.1 Strategy: Moving averages with HP ﬁlter
+In Subsection 3.12 we discussed a trading strategy for stocks wherein the trading
+signal is based on 2 intersecting (shorter and longer) moving averages. A similar
+approach can be applied to FX as well. However, FX spot rate time series tend
+to be rather noisy, which can lead to false signals based on moving averages. To
+mitigate this, before computing the moving averages, the higher-frequency noise can
+ﬁrst be ﬁltered out, e.g., using the so-called Hodrick-Prescott (HP) ﬁlter. 140 Then,
+the remaining lower-frequency trend component (as opposed to the raw spot rate)
+can be used to compute the moving averages and generate the trading signal (see,
+e.g., [Harris and Yilmaz, 2009]). The HP ﬁlter is given by:
+S(t) = S∗(t) + ν(t) (437)
+g =
+T∑
+t=1
+[S(t)− S∗(t)]2 + λ
+T−1∑
+t=2
+[S∗(t + 1)− 2S∗(t) + S∗(t− 1)]2 (438)
+g→ min (439)
+Here: the objective function g is minimized w.r.t. the set of T values of S∗(t), t =
+1, . . . , T; S(t) is the FX spot rate at time t; S∗(t) is the lower-frequency (“regular”)
+component; ν(t) is the higher-frequency (“irregular”) component, which is treated as
+noise; the ﬁrst term in Eq. (438) minimizes the noise, while the second term (based
+on the discretized second derivative of S∗(t)) penalizes the variation in S∗(t); and λ
+is the smoothing parameter. There is no “fundamental” method to ﬁx λ. Sometimes
+(but not always) it is set to λ = 100×n2, where n is the data frequency measured on
+139 For some literature on variance swaps, see, e.g., [A¨ ıt-Sahalia, Karaman and Mancini, 2015],
+[Bernard, Cui and Mcleish, 2014], [Broadie and Jain, 2008], [Bossu, 2006], [Carr and Lee, 2007],
+[Carr and Lee, 2009], [Carr, Lee and Wu, 2012], [Demeterﬁ et al , 1999], [Elliott, Siu and Chan,
+2007], [Filipovi´ c, Gourier and Mancini, 2016], [Hafner and Wallmeier, 2007], [H¨ ardle and Silyakova,
+2010], [Jarrow et al , 2013], [Konstantinidi and Skiadopoulos, 2016], [Leontsinis and Alexander,
+2016], [Liverance, 2010], [Martin, 2011], [Rujivan and Zhu, 2012], [Schoutens, 2005], [Wystup and
+Zhou, 2014], [Zhang, 2014], [Zheng and Kwok, 2014].
+140 A.k.a. the Whittaker-Henderson method in actuarial sciences. For some pertinent literature,
+see, e.g., [Baxter and King, 1999], [Bruder et al , 2013], [Dao, 2014], [Ehlgen, 1998], [Harris and
+Yilmaz, 2009], [Harvey and Trimbur, 2008], [Henderson, 1924], [Henderson, 1925], [Henderson,
+1938], [Hodrick and Prescott, 1997], [Joseph, 1952], [Lahmiri, 2014], [Mcelroy, 2008], [Weinert,
+2007], [Whittaker, 1923], [Whittaker, 1924].
+85
+Electronic copy available at: https://ssrn.com/abstract=3247865
