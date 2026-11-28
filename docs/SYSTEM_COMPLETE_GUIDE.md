@@ -227,8 +227,6 @@ Arms look like `mh-fade@90s`. Mesh uses σ-adaptive mom floors: quiet tape relax
 
 ## 8. Adaptive edge (G/L sizing)
 
-Fixed `$2` is **legacy fallback** only (`scalp.target_*` when adaptive edge off).
-
 With `[adaptive_edge] enabled`:
 
 | Symbol | Meaning |
@@ -238,7 +236,7 @@ With `[adaptive_edge] enabled`:
 | **Geometry** | SL/TP pads from dollar budgets via symbol tick value |
 | **Soft bank** | Early bank near `soft_bank_frac × G` |
 | **Scale-out** | Optional ~½ at `scale_out_frac × G` |
-| **Expand** | High path survival can extend TP so winners aren’t clipped at a fixed dollar |
+| **Expand** | High path survival can extend TP so winners keep running |
 
 ---
 

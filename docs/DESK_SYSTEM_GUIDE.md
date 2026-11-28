@@ -91,11 +91,9 @@ Hard gates: `require_live_confirmation`, lot cap `0.01`, `min_reward_risk ≥ 1`
 
 ---
 
-## 5. Adaptive edge (not a $2 cap)
+## 5. Adaptive edge
 
-Fixed `$2` target / max-loss is **legacy fallback** only (`scalp.target_profit_usd` when `adaptive_edge.enabled = false`).
-
-With adaptive edge on:
+Per-trade **L** / **G** from `[adaptive_edge]` in `desk.toml`:
 
 | Idea | Meaning |
 |------|---------|
@@ -104,9 +102,7 @@ With adaptive edge on:
 | **Geometry** | SL/TP pads from dollar budgets via symbol tick value / contract specs |
 | **Soft bank** | Bank early near `soft_bank_frac × G` |
 | **Scale-out** | Optional ½ at `scale_out_frac × G`; runner continues |
-| **Expand** | If path survival is high (`expand_on_survive`), TP can extend so winners are not clipped at a fixed dollar |
-
-Config section: `[adaptive_edge]` in `desk.toml`.
+| **Expand** | If path survival is high (`expand_on_survive`), TP can extend so winners keep running |
 
 ---
 

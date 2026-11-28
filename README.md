@@ -9,7 +9,7 @@ Watches a full multi-symbol book, ranks proposals with AdaptiveBrain, sizes risk
 | Mode | `shadow` (hard default) |
 | Lot | Max **0.01** hard cap |
 | Opens | Full strategy book — best-of-best across mesh + roster (pair cooloff / heal still apply) |
-| Sizing | **Adaptive edge** — variable G/L (not a fixed $2 profit target) |
+| Sizing | **Adaptive edge** — G/L from costs, tape noise, equity %, confidence |
 | Dashboard | http://127.0.0.1:8793/ (bind from `config/desk.toml`) |
 | State | `%LOCALAPPDATA%\mt5-scalp-desk\` |
 
@@ -63,13 +63,8 @@ Hard opens are **not** locked to twin/breakout@45. Continuous mesh + named roste
 - **Heal:** pair-scoped cooloff / quarantine (`pair:arm|symbol`) — **not** bare-arm global freezes that once iced an arm book-wide after one symbol’s loss
 - Scar recovery lifts floor-smashed metal momentum cells; shallow risk-cap / DOA hygiene cuts update WR/EWMA without stacking hard scars like thesis failures
 
-### Adaptive edge (not a $2 target)
-Per-trade **L** (risk) and **G** (reward) come from round-trip cost cover, tape noise, equity %, and confidence (`[adaptive_edge]` in `config/desk.toml`).
-
-| | |
-|:--|:--|
-| Primary | Adaptive G/L — variable; soft-bank / scale-out are fractions of **G** |
-| Legacy | `scalp.target_profit_usd = 2` only when `adaptive_edge.enabled = false` |
+### Adaptive edge
+Per-trade **L** (risk) and **G** (reward) come from round-trip cost cover, tape noise, equity %, and confidence (`[adaptive_edge]` in `config/desk.toml`). Soft-bank / scale-out are fractions of **G**.
 
 ### Exit hygiene
 - Metal trail / peak-regret / DOA cuts for never-green and giveback paths
@@ -114,7 +109,7 @@ Opens the dashboard at the bind in `config/desk.toml` (default **http://127.0.0.
 | Knob | Value |
 |------|--------|
 | Mode | **shadow** |
-| Target / edge | **Adaptive edge** — variable G/L from costs / tape / equity / confidence |
+| Edge | **Adaptive edge** — G/L from costs / tape / equity / confidence |
 | Risk | R≥1; L/G from `[adaptive_edge]`; lot ≤ **0.01** |
 | Selection | Continuous mesh → **best-of-best** across the full strategy book |
 | Hold | Roughly 35s–6m (config `min_hold` / `max_hold`) |

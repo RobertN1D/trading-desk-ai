@@ -154,7 +154,7 @@ Do not reorder for shiny ablations before fill truth.
 ## 9) What is already “good enough” to rely on today
 
 - Shadow-only + no MT5 orders.
-- Adaptive G/L (not fixed $2 religion).
+- Adaptive G/L from costs / tape / equity.
 - Cost-aware net on close (spread path); archive stores gross/costs/net going forward.
 - Soft ≠ hard authority for quarantine / Bayes.
 - Purged walk-forward + I1 gate that correctly **FAIL**s on current sample.

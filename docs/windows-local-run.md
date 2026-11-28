@@ -52,7 +52,7 @@ enabled = true
 sidecar_url = "http://127.0.0.1:8765"
 ```
 
-Keep `max_lot_size = 0.01`, `pick_best_of_best = true`, and `[adaptive_edge] enabled = true` (primary sizing). Legacy `scalp.target_profit_usd = 2.0` is only the fallback when adaptive edge is off.
+Keep `max_lot_size = 0.01`, `pick_best_of_best = true`, and `[adaptive_edge] enabled = true`.
 
 ## 4. Run the engine + open the dashboard
 
