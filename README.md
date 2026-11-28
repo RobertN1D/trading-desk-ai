@@ -1,105 +1,175 @@
-# mt5-scalp-desk
+# Shadow Desk
 
-Multi-symbol MT5 scalp desk (**Rust engine** + **Python MT5 sidecar** + **shadow dashboard**).
+**Shadow-only MT5 scalp desk** — Rust engine + Python tick sidecar + local dashboard.
 
-**Complete system guide (learn / heal / exits / ops):** [`docs/SYSTEM_COMPLETE_GUIDE.md`](docs/SYSTEM_COMPLETE_GUIDE.md) · HTML: [`docs/SYSTEM_COMPLETE_GUIDE.html`](docs/SYSTEM_COMPLETE_GUIDE.html)  
-**Capability overview:** [`docs/DESK_SYSTEM_GUIDE.md`](docs/DESK_SYSTEM_GUIDE.md)  
-**Research / improvement agenda:** [`docs/RESEARCH_IMPROVEMENT_AGENDA.md`](docs/RESEARCH_IMPROVEMENT_AGENDA.md)
+Watches a full multi-symbol book, ranks proposals with AdaptiveBrain, sizes risk/reward with adaptive edge, and records would-have fills with costs. **Never places broker orders by default.** Live mode is rejected at startup.
 
-**Default = shadow:** watch ticks, run strategies, pick best-of-best, show would-have trades & $ P/L. **Never** sends orders to MT5. Live mode is hard-gated.
+| | |
+|:--|:--|
+| Mode | `shadow` (hard default) |
+| Lot | Max **0.01** hard cap |
+| Opens | Greenpack allowlist only: **`mh-twin@45s`** + **`mh-breakout@45s`**, book-wide |
+| Sizing | **Adaptive edge** — variable G/L (not a fixed $2 profit target) |
+| Dashboard | http://127.0.0.1:8793/ (bind from `config/desk.toml`) |
+| State | `%LOCALAPPDATA%\mt5-scalp-desk\` |
 
-## Locked trading defaults (Robert, 2026-11-08)
+Deep dive: [`docs/SYSTEM_COMPLETE_GUIDE.md`](docs/SYSTEM_COMPLETE_GUIDE.md) · [`docs/SYSTEM_COMPLETE_GUIDE.html`](docs/SYSTEM_COMPLETE_GUIDE.html) · [`docs/DESK_SYSTEM_GUIDE.md`](docs/DESK_SYSTEM_GUIDE.md)
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+  MT5[MetaTrader 5] --> SC[Python sidecar :8765]
+  SC --> ENG[tg-engine]
+  Stub[Stub / Replay feed] --> ENG
+  ENG --> Scan[Scanner]
+  Scan --> Strat[Strategies + mesh]
+  Strat --> Brain[AdaptiveBrain rank]
+  Brain --> Risk[Risk / exposure / defense]
+  Risk --> Exec[ShadowExecution]
+  Exec --> Store[Archive + SQLite + checkpoint]
+  Store --> UI[Shadow Desk UI :8793]
+```
+
+| Piece | Role |
+|-------|------|
+| `bridge/python_sidecar` | MT5 ticks only (`/health`, `/subscribe`, `/ticks`) — no trade endpoints |
+| `tg-scanner` | Spread / confidence / window momentum / σ |
+| `tg-strategy` | Named roster + micro-horizon mesh |
+| `tg-learn` | AdaptiveBrain — EV gates, heal, pair-scoped cooloff/quarantine, scar recovery |
+| `tg-risk` | R≥1, lot≤0.01, daily loss, exposure, defense / halt |
+| `tg-exec` | Shadow fills, adaptive G/L geometry, metal exit hygiene, gap-clamped SL |
+| `tg-persist` | Lean SQLite + ZSTD archive (ticks / signals / trades) |
+| `tg-api` | **Shadow Desk** dashboard + `/api/desk` + `/health` — no order routes |
+| `bin/tg-engine.exe` | Prebuilt engine for Windows (no cargo needed day-to-day) |
+
+---
+
+## What it does now
+
+### Full-book best-of-best
+Ranks across the watchlist (DXA, metals, majors, oil) — not XAU-only. Diversity caps keep clones from flooding learning (`max_open_positions`, per-symbol / family / side limits).
+
+**Watchlist (no crypto):** `.DXA-`, `XAUUSD`, `XAGUSD`, `EURUSD`, `GBPUSD`, `USDJPY`, `AUDUSD`, `USDCAD`, `USDCHF`, `UKOIL.sp`
+
+### Greenpack opens
+Only two mesh arms may open on any symbol:
+
+- `mh-twin@45s`
+- `mh-breakout@45s`
+
+Everything else can still emit and teach via soft/phantom paths; hard opens stay on the allowlist.
+
+### AdaptiveBrain
+- Scores by calibrated p̂, EV, Hedge cells, regime, exploration
+- Entry gates (confidence, EV, score, Brier / calib, loss streak, …)
+- **Heal:** pair-scoped cooloff / quarantine (`pair:arm|symbol`) — **not** bare-arm global freezes that once iced twin@45 book-wide after one symbol’s loss
+- Scar recovery lifts floor-smashed bankable cells; shallow risk-cap / DOA hygiene cuts update WR/EWMA without stacking hard scars like thesis failures
+
+### Adaptive edge (not a $2 target)
+Per-trade **L** (risk) and **G** (reward) come from round-trip cost cover, tape noise, equity %, and confidence (`[adaptive_edge]` in `config/desk.toml`).
+
+| | |
+|:--|:--|
+| Primary | Adaptive G/L — variable; soft-bank / scale-out are fractions of **G** |
+| Legacy | `scalp.target_profit_usd = 2` only when `adaptive_edge.enabled = false` |
+
+### Exit hygiene
+- Metal trail / peak-regret / DOA cuts for never-green and giveback paths
+- Hard SL fills **gap-clamped** at the stop (not a gapped print past L)
+- Soft-bank and optional scale-out vs adaptive **G**
+
+### Honest lab meter
+Shadow PnL is a **research meter** (side fills, costs, miss-TP model) — not broker cash. Weekend / idle / flat tape may print **no fills**; that is expected, not a hang.
+
+---
+
+## Quick start (Windows + MT5)
+
+**Needs:** Windows 10/11, MetaTrader 5 **logged into the broker**, Python 3 on PATH.
+
+```powershell
+cd path\to\trading-desk-ai
+Set-ExecutionPolicy -Scope Process Bypass
+.\Setup-Python.ps1
+.\Start-Desk.ps1
+```
+
+Opens the dashboard at the bind in `config/desk.toml` (default **http://127.0.0.1:8793/**).
+
+```powershell
+.\Stop-Desk.ps1
+```
+
+`Start-Desk.ps1` starts the sidecar if needed, patches persist paths to this PC’s `%LOCALAPPDATA%\mt5-scalp-desk\`, and launches `bin\tg-engine.exe`.
+
+| Path | Purpose |
+|------|---------|
+| `bin\tg-engine.exe` | Prebuilt desk |
+| `config\desk.toml` | Mode, universe, brain, adaptive edge, API bind |
+| `bridge\python_sidecar\` | MT5 tick feed (`:8765`) |
+| `%LOCALAPPDATA%\mt5-scalp-desk\` | Brain checkpoint, runtime state, archive, logs |
+
+---
+
+## Defaults (current)
 
 | Knob | Value |
 |------|--------|
-| Mode | **shadow** (default) |
-| Target / edge | **Adaptive edge** — per-trade G/L from costs, tape noise, equity %, confidence (variable; not a fixed $2 profit target) |
-| Edge filter | Catch any positive edge that clears confidence / spread filters |
-| Risk | **Never lose more than winning** — R≥1; L/G from `[adaptive_edge]` (legacy `scalp.target_profit_usd = 2` only if adaptive edge is off) |
-| Hold | **1–5 minutes** (tunable) |
-| Selection | Continuous multi-strategy → **best-of-best only** |
-| Lot | **Max 0.01** hard cap |
-| Watchlist | `.DXA-`, `XAUUSD`, `EURUSD`, `GBPUSD`, `XAGUSD`, `USDJPY`, `UKOIL.sp` (no crypto) |
-| Dashboard | http://127.0.0.1:8790/ |
-| Persist | `%LOCALAPPDATA%/mt5-scalp-desk/` — `brain_checkpoint.json`, `runtime_state.json`, `archive/{ticks,signals,trades}` |
+| Mode | **shadow** |
+| Target / edge | **Adaptive edge** — variable G/L from costs / tape / equity / confidence |
+| Risk | R≥1; L/G from `[adaptive_edge]`; lot ≤ **0.01** |
+| Selection | Continuous mesh → **best-of-best**; greenpack opens only |
+| Hold | Roughly 35s–6m (config `min_hold` / `max_hold`) |
+| Equity lab | Shadow experiment equity via `TG_EQUITY` / `starting_equity_usd` |
+| Alerts | Optional `alerts.webhook_url` (empty by default) |
 
-## Crate map
+---
 
-| Crate | Role |
-|-------|------|
-| `tg-core` | Domain, config (`TradingMode::Shadow`), traits, `ShadowIntent` / blotter types |
-| `tg-feed` | `StubFeed` + HTTP `SidecarFeed` (`/ticks` only) |
-| `tg-scanner` | Confidence / spread scanner |
-| `tg-strategy` | Base roster + micro-horizon mesh (no crypto-thrust) |
-| `tg-risk` | R≥1, lot≤0.01, daily loss, `max_risk_per_trade_pct`, kill switch |
-| `tg-allocator` | Slot/size only — **AdaptiveBrain owns ranking** |
-| `tg-exec` | **`ShadowExecution`** — net PnL after costs; zero broker I/O |
-| `tg-persist` | Lean SQLite + ZSTD archive (signals/trades/ticks) |
-| `tg-api` | Dashboard + `/api/desk` on **:8790** (no order routes) |
-| `tg-engine` | Shadow loop |
-| `bridge/python_sidecar` | MetaTrader5 ticks (no order endpoints) |
-
-## Quick start (stub feed — any OS)
-
-```bash
-cargo check --workspace
-cargo test --workspace
-TG_CYCLES=80 TG_POLL_MS=50 TG_SHADOW_FAST=1 cargo run -p tg-engine -- config/desk.toml
-# Dashboard: http://127.0.0.1:8790/
-```
-
-## Windows beside open MT5 (real ticks, still no orders)
-
-See [`docs/windows-local-run.md`](docs/windows-local-run.md) in Project Context, or:
-
-```powershell
-# Terminal A — sidecar
-cd bridge\python_sidecar
-pip install -r requirements.txt
-pip install MetaTrader5
-python sidecar.py
-
-# config/desk.toml → bridge.enabled = true, trading_mode = "shadow"
-
-# Terminal B — engine
-$env:TG_CYCLES="0"
-cargo run -p tg-engine -- config/desk.toml
-```
-
-**Dashboard:** http://127.0.0.1:8790/
-
-### Adaptive edge (not a $2 cap)
-
-Per-trade **L** (risk) and **G** (reward) are sized from round-trip cost, tape noise, equity %, and confidence (`[adaptive_edge]` in `config/desk.toml`). SL/TP pads follow those dollar budgets via symbol tick value. Soft-bank / scale-out are fractions of **G**; strong survival can extend TP past initial G so winners are not clipped at $2. Legacy `scalp.target_profit_usd = 2` is only a fallback when `adaptive_edge.enabled = false`.
-
-### Research / replay (shadow only)
-
-```powershell
-# OOS scorecard + I1 pre-live gate (never unlocks live by itself)
-cargo run -p tg-persist --example research_report -- $env:LOCALAPPDATA\mt5-scalp-desk\archive
-cargo run -p tg-persist --example walk_forward -- $env:LOCALAPPDATA\mt5-scalp-desk\archive
-# Offline brain WF — hard-only retrain; add --promote only if gates PASS
-cargo run -p tg-persist --example offline_brain_wf -- $env:LOCALAPPDATA\mt5-scalp-desk\archive
-cargo run -p tg-persist --example exit_search -- $env:LOCALAPPDATA\mt5-scalp-desk\archive
-
-# Moving-tape proof when MT5 is flat (weekend): synthetic StubFeed
-$env:TG_REPLAY="1"; $env:TG_CYCLES="40"; $env:TG_API_OPTIONAL="1"
-cargo run -p tg-engine -- config/desk.toml
-
-# Flatten drill (shadow force-close once)
-$env:TG_FLATTEN_DRILL="1"
-```
-
-Alerts append to `%LOCALAPPDATA%/mt5-scalp-desk/alerts.log` (optional `alerts.webhook_url` in `desk.toml`).
-
-## Zero order paths (confirm)
+## Zero order paths
 
 1. Sidecar exposes only `/health`, `/subscribe`, `/ticks`
 2. Engine uses `ShadowExecution` — logs `SHADOW open/close`; never calls MT5 trade APIs
-3. HTTP API has no place-order routes (`/`, `/api/desk`, `/health` only)
-4. `trading_mode = "live"` is rejected at startup
+3. HTTP API has no place-order routes
+4. `trading_mode = "live"` is **rejected at startup**
 
-## Explicit non-goals
+---
 
-- No live trading, no auto-unpause spend, no real order placement
-- No dumping into existing Python/MT5 repos
+## Develop / rebuild (optional)
+
+```powershell
+cargo check --workspace
+cargo test --workspace
+cargo build -p tg-engine --release
+Copy-Item target\release\tg-engine.exe bin\tg-engine.exe -Force
+```
+
+Stub / fast shadow (no MT5):
+
+```bash
+TG_CYCLES=80 TG_POLL_MS=50 TG_SHADOW_FAST=1 cargo run -p tg-engine -- config/desk.toml
+```
+
+Research helpers (shadow archive only): `tools\Replay-LastDays.ps1`, `tools\Run-WalkForward.ps1`, `tools\Run-Counterfactual.ps1` — see [`START_HERE.md`](START_HERE.md).
+
+---
+
+## Docs
+
+| Doc | Contents |
+|-----|----------|
+| [`START_HERE.md`](START_HERE.md) | Portable pack runbook |
+| [`docs/SYSTEM_COMPLETE_GUIDE.md`](docs/SYSTEM_COMPLETE_GUIDE.md) | Learn / heal / exits / ops |
+| [`docs/DESK_SYSTEM_GUIDE.md`](docs/DESK_SYSTEM_GUIDE.md) | Capability overview |
+| [`docs/windows-local-run.md`](docs/windows-local-run.md) | Manual sidecar + engine notes |
+| [`FOR_YOUR_BUDDY.txt`](FOR_YOUR_BUDDY.txt) | Short share blurb |
+
+---
+
+## Non-goals
+
+- No live autotrading, no broker order placement in the default path
+- No claim that shadow dollars equal account P&L
+- No crypto in the default universe

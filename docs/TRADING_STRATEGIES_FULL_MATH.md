@@ -459,8 +459,8 @@ Impulse/momentum · Twin-tick · Micro-breakout · Spread-compress · Range-fade
 
 ## 8. Sources
 
-1. Kakushadze, Z. & Serur, J.A. (2018). *151 Trading Strategies*. SSRN:3247865 (`C:\Users\16139\Downloads\ssrn-3247865.pdf`).  
-2. Kaufman, P.J. (2013). *Trading Systems and Methods*, 5th Edition. Wiley (`C:\Users\16139\Downloads\TSaM.pdf`).  
+1. Kakushadze, Z. & Serur, J.A. (2018). *151 Trading Strategies*. SSRN:3247865.  
+2. Kaufman, P.J. (2013). *Trading Systems and Methods*, 5th Edition. Wiley.  
 3. Kakushadze (2016). *101 Formulaic Alphas*.  
 4. Jegadeesh & Titman (1993); Moskowitz, Ooi & Pedersen (2012); Asness, Moskowitz & Pedersen (2013).  
 5. Avellaneda & Stoikov (2008); Kelly (1956); Markowitz (1952).
