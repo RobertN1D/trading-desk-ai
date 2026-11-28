@@ -106,26 +106,10 @@ fn shallow_risk_cap_cut(reason: &str, pnl: f64) -> bool {
     reason.starts_with("cut_loss") && pnl > -0.80
 }
 
-/// Greenpack allowlist: only twin@45 + breakout@45 survived live samples.
-/// Applies book-wide (metal, FX, oil, DXA) so best-of-best is cross-symbol.
-fn bankable_arm(name: &str) -> bool {
-    mesh_horizon_secs(name) == Some(45)
-        && matches!(family_key(name), "mh-twin" | "mh-breakout")
-}
-
+/// Scar-recovery eligible metal momentum mesh arms — not an open allowlist.
+/// Mass-lifting every floored cell re-flooded DOA; keep lift scoped to impulse/breakout/twin.
 fn bankable_metal_arm(name: &str) -> bool {
-    bankable_arm(name)
-}
-
-/// Arms banned at approve/rank — anything outside the greenpack allowlist.
-#[allow(dead_code)] // kept for tests / call-site clarity
-fn weak_metal_arm(name: &str) -> bool {
-    !bankable_arm(name)
-}
-
-#[allow(dead_code)]
-fn weak_fx_arm(name: &str) -> bool {
-    !bankable_arm(name)
+    matches!(family_key(name), "mh-impulse" | "mh-breakout" | "mh-twin")
 }
 
 /// Horizon-aware phantom TTL — short mesh arms must not be graded on a 300s clock.
@@ -2204,14 +2188,6 @@ impl AdaptiveBrain {
                 start_tax
             ));
         }
-        // Book-wide greenpack: only twin@45 / breakout@45 may open on any symbol
-        // (closes the UKOIL/.DXA- hole where neither metal nor FX diet applied).
-        if !bankable_arm(&sig.strategy_name) {
-            return Err(format!(
-                "arm {} blocked — greenpack allowlist (twin@45 / breakout@45)",
-                sig.strategy_name
-            ));
-        }
         // Scar-unfreeze / DOA stack diet — all symbols (not metal-only).
         {
             let recent: Vec<_> = self.heal.recent.iter().rev().take(16).collect();
@@ -3040,12 +3016,6 @@ impl AdaptiveBrain {
             if self.is_cooled(strat, sym) {
                 self.avoided_this_cycle
                     .push(format!("{strat}@{sym} cooldown"));
-                continue;
-            }
-            // Book-wide greenpack — drop non-allowlist on every symbol (incl oil/DXA).
-            if !bankable_arm(strat) {
-                self.avoided_this_cycle
-                    .push(format!("{strat}@{sym} greenpack-diet"));
                 continue;
             }
             let pair = format!("{strat}|{sym}");
@@ -4065,16 +4035,13 @@ mod tests {
     }
 
     #[test]
-    fn bankable_allowlist_only_twin_breakout_45() {
-        assert!(bankable_arm("mh-twin@45s"));
-        assert!(bankable_arm("mh-breakout@45s"));
-        assert!(weak_metal_arm("mh-impulse@60s"));
-        assert!(weak_metal_arm("mh-breakout@60s"));
-        assert!(weak_metal_arm("mh-twin@60s"));
-        assert!(weak_metal_arm("spread-compress"));
-        assert!(!weak_fx_arm("mh-twin@45s"));
-        assert!(weak_fx_arm("mh-impulse@45s"));
-        assert!(weak_fx_arm("liquidity-poke"));
+    fn bankable_metal_scar_lift_is_momentum_mesh_not_allowlist() {
+        assert!(bankable_metal_arm("mh-twin@45s"));
+        assert!(bankable_metal_arm("mh-breakout@60s"));
+        assert!(bankable_metal_arm("mh-impulse@90s"));
+        assert!(!bankable_metal_arm("mh-fade@45s"));
+        assert!(!bankable_metal_arm("spread-compress"));
+        assert!(!bankable_metal_arm("liquidity-poke"));
     }
 
     #[test]

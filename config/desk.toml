@@ -5,7 +5,7 @@ require_live_confirmation = true
 allow_demo_submit = false
 
 [universe]
-# Full book — best-of-best ranks across symbols; greenpack arms only can open.
+# Full book — best-of-best ranks across symbols / strategies.
 symbols = [
   ".DXA-",
   "XAUUSD",
@@ -70,8 +70,8 @@ kelly_fraction = 0.25
 kelly_enable = true
 calibration_penalty_weight = 0.28
 micro_horizons_enable = true
-# Greenpack opens only @45s — don't emit longer horizons that rank-diet drops.
-micro_horizons_secs = [45]
+# Full mesh horizons (BrainConfig default) — rank/approve select across the book.
+micro_horizons_secs = [45, 60, 90, 120, 180]
 micro_horizons_max_emit = 2
 # 0.80 froze mesh (~0.71 emits); soft path allows 0.70+ when entry_p+EV are strong
 # Soft path (conf≥min−0.08 + strong EV) still applies; 0.78 froze mesh emits ~0.73
@@ -147,7 +147,6 @@ bind = "127.0.0.1:8793"
 [bridge]
 sidecar_url = "http://127.0.0.1:8765"
 enabled = true
-
 
 
 

@@ -8,7 +8,7 @@ Watches a full multi-symbol book, ranks proposals with AdaptiveBrain, sizes risk
 |:--|:--|
 | Mode | `shadow` (hard default) |
 | Lot | Max **0.01** hard cap |
-| Opens | Greenpack allowlist only: **`mh-twin@45s`** + **`mh-breakout@45s`**, book-wide |
+| Opens | Full strategy book — best-of-best across mesh + roster (pair cooloff / heal still apply) |
 | Sizing | **Adaptive edge** — variable G/L (not a fixed $2 profit target) |
 | Dashboard | http://127.0.0.1:8793/ (bind from `config/desk.toml`) |
 | State | `%LOCALAPPDATA%\mt5-scalp-desk\` |
@@ -54,19 +54,14 @@ Ranks across the watchlist (DXA, metals, majors, oil) — not XAU-only. Diversit
 
 **Watchlist (no crypto):** `.DXA-`, `XAUUSD`, `XAGUSD`, `EURUSD`, `GBPUSD`, `USDJPY`, `AUDUSD`, `USDCAD`, `USDCHF`, `UKOIL.sp`
 
-### Greenpack opens
-Only two mesh arms may open on any symbol:
-
-- `mh-twin@45s`
-- `mh-breakout@45s`
-
-Everything else can still emit and teach via soft/phantom paths; hard opens stay on the allowlist.
+### Full strategy book
+Hard opens are **not** locked to twin/breakout@45. Continuous mesh + named roster compete via AdaptiveBrain rank → `approve_entry`. Pair-scoped cooloff / symbol quarantine / disabled arms still apply; scar recovery only *lifts* floored metal momentum cells (impulse/breakout/twin), it does not ban the rest of the book.
 
 ### AdaptiveBrain
 - Scores by calibrated p̂, EV, Hedge cells, regime, exploration
 - Entry gates (confidence, EV, score, Brier / calib, loss streak, …)
-- **Heal:** pair-scoped cooloff / quarantine (`pair:arm|symbol`) — **not** bare-arm global freezes that once iced twin@45 book-wide after one symbol’s loss
-- Scar recovery lifts floor-smashed bankable cells; shallow risk-cap / DOA hygiene cuts update WR/EWMA without stacking hard scars like thesis failures
+- **Heal:** pair-scoped cooloff / quarantine (`pair:arm|symbol`) — **not** bare-arm global freezes that once iced an arm book-wide after one symbol’s loss
+- Scar recovery lifts floor-smashed metal momentum cells; shallow risk-cap / DOA hygiene cuts update WR/EWMA without stacking hard scars like thesis failures
 
 ### Adaptive edge (not a $2 target)
 Per-trade **L** (risk) and **G** (reward) come from round-trip cost cover, tape noise, equity %, and confidence (`[adaptive_edge]` in `config/desk.toml`).
@@ -121,7 +116,7 @@ Opens the dashboard at the bind in `config/desk.toml` (default **http://127.0.0.
 | Mode | **shadow** |
 | Target / edge | **Adaptive edge** — variable G/L from costs / tape / equity / confidence |
 | Risk | R≥1; L/G from `[adaptive_edge]`; lot ≤ **0.01** |
-| Selection | Continuous mesh → **best-of-best**; greenpack opens only |
+| Selection | Continuous mesh → **best-of-best** across the full strategy book |
 | Hold | Roughly 35s–6m (config `min_hold` / `max_hold`) |
 | Equity lab | Shadow experiment equity via `TG_EQUITY` / `starting_equity_usd` |
 | Alerts | Optional `alerts.webhook_url` (empty by default) |
