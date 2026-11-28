@@ -159,7 +159,7 @@ Research helpers (shadow archive only): `tools\Replay-LastDays.ps1`, `tools\Run-
 | [`docs/SYSTEM_COMPLETE_GUIDE.md`](docs/SYSTEM_COMPLETE_GUIDE.md) | Learn / heal / exits / ops |
 | [`docs/DESK_SYSTEM_GUIDE.md`](docs/DESK_SYSTEM_GUIDE.md) | Capability overview |
 | [`docs/windows-local-run.md`](docs/windows-local-run.md) | Manual sidecar + engine notes |
-| [`FOR_YOUR_BUDDY.txt`](FOR_YOUR_BUDDY.txt) | Short share blurb |
+| [`GET_STARTED.md`](GET_STARTED.md) | Clone → run in four steps |
 
 ---
 
