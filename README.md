@@ -13,9 +13,9 @@ Multi-symbol MT5 scalp desk (**Rust engine** + **Python MT5 sidecar** + **shadow
 | Knob | Value |
 |------|--------|
 | Mode | **shadow** (default) |
-| Target | ≈ **$2** profit per scalp |
-| Edge | Catch any positive edge that clears confidence / spread filters |
-| Risk | **Never lose more than winning** — R≥1; stop ≤ $2 when target is $2 |
+| Target / edge | **Adaptive edge** — per-trade G/L from costs, tape noise, equity %, confidence (variable; not a fixed $2 profit target) |
+| Edge filter | Catch any positive edge that clears confidence / spread filters |
+| Risk | **Never lose more than winning** — R≥1; L/G from `[adaptive_edge]` (legacy `scalp.target_profit_usd = 2` only if adaptive edge is off) |
 | Hold | **1–5 minutes** (tunable) |
 | Selection | Continuous multi-strategy → **best-of-best only** |
 | Lot | **Max 0.01** hard cap |
